@@ -1,6 +1,6 @@
 # Hisaab functional test report
 
-Tested 20 November 2026 against the live app at https://hisaab-hazel.vercel.app/?today=2026-11-15 with Playwright (Chromium), at 1440x900 and 375x812, in light and dark colour schemes. Every result below was observed in the browser by script, not inferred from the code. Scripts and raw output are in `(a local file)` (`qa1.mjs`, `qa2.mjs`, `qa1.txt`, `qa2.txt`, plus JSON results).
+Tested 20 November 2026 against the live app at https://hisaab-hazel.vercel.app/?today=2026-11-15 with Playwright (Chromium), at 1440x900 and 375x812, in light and dark colour schemes. Every result below was observed in the browser by script, not inferred from the code. Scripts and raw output are in `the session scratch folder\final\qa\` (`qa1.mjs`, `qa2.mjs`, `qa1.txt`, `qa2.txt`, plus JSON results).
 
 Summary: no blockers. 3 major and 14 minor bugs. The core ledger (balances, totals, KPIs, overdue, running balance, receipt and reminder links, print, export, JSON import, navigation, persistence) works.
 
