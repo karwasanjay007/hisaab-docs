@@ -12,7 +12,7 @@ PASS [6-today] days-since-last-payment figures match ?today (11-15: 8/8, 12-15: 
 PASS [9-bonus overdue] overdue list of 8 sorted by days since last payment: 105:61d 104:44d 108:43d 102:42d 106:27d 103:27d 107:24d 101:21d
 PASS [9-bonus search] name "Sunita" -> 9000000102 only; phone 9000000105 -> that row only
 PASS [9-bonus CSV] hisaab-lakshmi-provision-store-fictional-entries.csv: entry CSV: 38 rows, credit sum 18280, payment sum 6460 match; header "date,name,phone,type,amount,note,has_screenshot"
-PASS [9-bonus language] selected "हिंदी": Indic characters 16 -> 1897
+PASS [9-bonus language] selected "हिंदी": Indic characters 16 -> 1913
 INFO [4-customer page order] Sunita Devi entries appear newest first (950, 1500, 340, 120, 1200, 1500)
 INFO [2-hidden data] 12 customers, 80 entries; overpaid 7164508469 = -450, no entries 8045128664 = 0; sum all 31000, sum positive 33045
 PASS [2-hidden total] #total-outstanding "₹31,000

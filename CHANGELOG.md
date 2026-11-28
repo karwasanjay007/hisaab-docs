@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.3.0 | Today's version, on the live link | This branch, `main` |
+| 1.5.3.1 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -26,6 +26,15 @@ What today's version has that the first release did not:
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
 
 The entries below are newest first.
+
+## Version 1.5.3.1 (28 November 2026)
+
+- The Hindi and Telugu texts, the two languages the specification asks for, were checked by translating them
+  back into English, and 23 were corrected: 10 in Hindi and 13 in Telugu.
+- The overdue list's subtitle now says "longest without paying first" in both, and the Telugu message for a
+  settled account says nothing is due instead of "account finished".
+- Everyday shop words replace formal ones, such as "advance" and "export". No number, limit or placeholder
+  changed.
 
 ## Version 1.5.3.0 (28 November 2026)
 

@@ -167,8 +167,9 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 - A real phone in a shop owner's hand; the tests run in a browser set to phone sizes.
 - A real spoken entry. Voice is tested with a stand-in for the browser's speech service.
 - Reading the amount from a real UPI screenshot. It is tested on generated pictures only.
-- A native speaker's read of the translations and of the newest notices, the backup reminder among them, in
-  eleven languages.
+- A native speaker's read of the translations. The Hindi and Telugu texts were checked by translating them
+  back into English and corrected, but no native speaker has read them yet; the other nine languages, and the
+  newest notices such as the backup reminder, have had neither.
 - Step 7 of the README's "Try it" (opening the app with no connection) was not tried again by hand on the
   live link; steps 1 to 6 were.
 - Other browsers than the one the tests drive.
