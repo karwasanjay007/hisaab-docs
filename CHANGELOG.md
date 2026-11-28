@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.2.2 | Today's version, on the live link | This branch, `main` |
+| 1.5.3.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -21,10 +21,20 @@ What today's version has that the first release did not:
 | Checks on what is typed | A date cannot be lost on an edit; a full or blocked browser store is said plainly |
 | Layout | A chat-style layout on phone and desktop: quick entry bar, "+" menu, right panel |
 | Look | The brand colours and fonts |
-| Offline | Fonts and the QR library served from the site, so both work without a connection |
+| Offline | All twelve languages, the fonts and the QR library kept from the first visit, and the screenshot reader after its first use |
+| Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
 
 The entries below are newest first.
+
+## Version 1.5.3.0 (28 November 2026)
+
+- All twelve languages work with no signal after one visit; none has to be opened online first.
+- The screenshot reader works with no signal once it has been used one time with a signal.
+- A backup reminder: when the shop has entries and no backup was made in 7 days, the home screen says "Make a
+  backup: your ledger lives only on this device.", with "Backup now" and "Not now" (hidden for three days).
+- Shop settings show "Last backup: {date}" or "No backup yet" under the export buttons.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v24`).
 
 ## Version 1.5.2.2 (28 November 2026)
 

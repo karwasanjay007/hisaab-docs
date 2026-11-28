@@ -1,6 +1,6 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
 reminder with a pay link in one tap.
@@ -12,7 +12,7 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.2.2 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.5.3.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 | Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 32 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 
 ## Try it in two minutes
@@ -86,6 +86,8 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Backup file and a sample shop | A JSON backup to download; a sample shop in one tap |
 | N/A | Chat-style layout | Quick entry as one bar at the bottom with a "+" menu of every action; a right panel on wide screens |
 | N/A | Works offline after one visit | Yes; fonts and the QR library come from the site itself |
+| N/A | Backup reminder | After 7 days with entries and no backup, a notice on the home screen with "Backup now"; "Last backup: {date}" in Shop settings |
+| N/A | Every language and the screenshot reader offline | All twelve languages from the first visit; the screenshot reader after its first use with a signal |
 | N/A | Says so when a change could not be kept | Notices for a full or blocked browser store, with a backup button |
 
 Each feature with its acceptance criteria and the test that proves it is in [the epics](docs/epics.md).
@@ -116,10 +118,12 @@ Each feature with its acceptance criteria and the test that proves it is in [the
   you tap. It opens WhatsApp, the phone's message app or a UPI app with the customer's name, the shop name, the
   balance and the pay link filled in, and you press Send there.
 - **The screenshot reader comes from a CDN.** When you choose a payment screenshot, the browser fetches the
-  reader from `cdn.jsdelivr.net`. The picture itself is read in the browser.
+  reader from `cdn.jsdelivr.net` and keeps a copy, so it also works with no signal. The picture itself is read
+  in the browser.
 - **Voice uses the browser's speech service.** When you press the microphone, the browser handles the audio,
   and in most browsers that means it goes to the browser maker's service.
 - **Clearing the browser's data removes the ledger.** So does removing the site's data on that device. Download
-  the **Backup file (JSON)** first; it holds everything except the screenshots.
+  the **Backup file (JSON)** first; it holds everything except the screenshots. The home screen reminds you
+  when no backup was made in 7 days.
 - **The pay page keeps nothing.** The shop, the amount and the UPI ID travel in the part of the link after `#`,
   which a browser does not send to a server.

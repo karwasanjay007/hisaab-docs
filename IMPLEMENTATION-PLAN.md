@@ -1,6 +1,6 @@
 # Hisaab: implementation plan
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 How a developer runs Hisaab, tests it and releases it, and the order it was built in. What each file does is in
 [the architecture](ARCHITECTURE.md#the-files).
@@ -14,7 +14,7 @@ Hisaab is static files. There is nothing to install or build for the app itself.
    `npx serve -l 4173`.
 3. Open `http://localhost:4173/`. The first visit shows an empty shop. Press "Load sample shop" to look around.
 
-Serve it; do not open `index.html` from the disk. The sample shop, the nine newer languages and the offline
+Serve it; do not open `index.html` from the disk. The sample shop, the language files and the offline
 worker are fetched from the site, and the worker starts only on https or on localhost.
 
 To see the figures as they were on a given day, add the date to the address:
@@ -70,7 +70,7 @@ change pass.
 ## Release it
 
 1. **Raise the offline cache name.** In `sw.js`, raise the number in the cache name with every release (today
-   `hisaab-v23`). Without it a returning visitor can keep old files. A new file of the app is also added to the
+   `hisaab-v24`). Without it a returning visitor can keep old files. A new file of the app is also added to the
    list the worker keeps ([offline](ARCHITECTURE.md#offline)).
 2. **Set the version.** Put the new number on the first line of `VERSION`.
 3. **Run every test locally**, the two Node scripts first. All must pass.

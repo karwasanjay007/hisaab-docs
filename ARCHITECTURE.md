@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -88,6 +88,7 @@ the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.j
 | `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, whole rupees. Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
+| `backup.js`, `backup.css` | The backup reminder: the notice at the end of the Customers card, "Last backup" under the export buttons, the key `hisaab.backup`. Hooks: `render`, `export` |
 | `styles.css` | Base styles, light and dark, print |
 | `polish.css` | Layout fixes for long labels at every width |
 | `brand.css` | Brand colours and fonts: Fraunces for headings, Inter for body text |
@@ -111,22 +112,24 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v23`; older
-caches are deleted when a new worker takes over.
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v24`; older
+caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
   uses the last copy when the network fails. A page request with no copy gets `index.html`.
-- On install it precaches 47 entries: the page, `pay.html`, every script and style sheet in the table above,
-  `sample-data.json`, the manifest, the two SVG files, `vendor/qrcode.min.js`, `fonts/fonts.css` and the 16
-  font files.
-- The `i18n/` files are not precached. Each is cached the first time it is fetched.
+- On install it precaches 61 entries: the page, `pay.html`, every script and style sheet in the table above,
+  `sample-data.json`, the manifest, the two SVG files, `vendor/qrcode.min.js`, `fonts/fonts.css`, the 16
+  font files and the 12 `i18n/` files, so every language works offline from the first visit.
+- The screenshot reader (Tesseract.js, its worker, its core and its language data, from `cdn.jsdelivr.net`)
+  is asked for from the network first, and each good answer is kept in a second cache, `hisaab-reader-v1`. A
+  new release does not delete it, so after one use with a signal the reader also works offline.
 
 | Works offline after one visit online | Does not work offline |
 | --- | --- |
-| Opening the app with its data, recording, editing, search, balances, overdue | Reading the amount from a screenshot: the reader comes from a CDN and is never cached. The picture is still attached |
+| Opening the app with its data, recording, editing, search, balances, overdue | Reading the amount from a screenshot before the reader was used once with a signal. The picture is still attached |
 | The QR code and the statement | Voice entry: the browser's speech service needs the internet |
-| Import and export | A newer language that was never used online: the app shows English |
-| English, Hindi and Telugu, and any newer language already used once | Delivery of a reminder: WhatsApp and SMS need their own connection |
+| Import and export | Delivery of a reminder: WhatsApp and SMS need their own connection |
+| All twelve languages, and reading a screenshot's amount once the reader was used with a signal | |
 
 ## Security and privacy
 
@@ -134,8 +137,8 @@ caches are deleted when a new worker takes over.
   another host except the one named below.
 - What leaves the device, and when:
   1. When a screenshot is chosen, the browser fetches the screenshot reader (Tesseract.js 5.1.1) from
-     `cdn.jsdelivr.net`, and the reader fetches its own engine and language data. The picture itself is read
-     in the browser.
+     `cdn.jsdelivr.net`, and the reader fetches its own engine and language data; the service worker keeps a
+     copy for use offline. The picture itself is read in the browser.
   2. When the microphone button is pressed, the browser's speech service is used. In most browsers this sends
      the spoken audio to the browser maker.
   3. When the owner taps a link, another app or tab opens: WhatsApp (`https://wa.me/...`), SMS (`sms:`), the
@@ -159,7 +162,7 @@ The app follows the device's light or dark setting until the owner chooses, and 
 
 Twelve languages. English, Hindi and Telugu are inside `app.js`; Bengali, Marathi, Tamil, Gujarati, Kannada,
 Malayalam, Punjabi, Odia and Urdu are each one file in `i18n/`, fetched when chosen. Each language file has
-256 text keys in six groups: `core` 159, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19.
+261 text keys in seven groups: `core` 159, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
 A missing key falls back to English. The messages of `guard.js` exist in English, Hindi and Telugu only.
 
 Urdu is written right to left: `compact.js` sets `dir="rtl"` on the page, and mirrors the arrow keys and the

@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -22,16 +22,16 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
 | [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 31 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 7 | 28 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 34 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 26 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 23 |
-| **Total** | **77** | **306** |
+| **Total** | **78** | **312** |
 
-70 of the 306 criteria are checked by hand; the rest name the script that checks them.
+67 of the 312 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -196,8 +196,8 @@ As a shop owner I know what the screenshot reader needs, so that I am not surpri
 | ID | Given | When | Then | Test |
 |---|---|---|---|---|
 | AC-E3.F3.1 | I open the app and never choose a screenshot | The page loads | No file is asked from any other site | `tests/local-assets.mjs` |
-| AC-E3.F3.2 | I choose a screenshot for the first time | The message "Reading the amount from the screenshot..." shows | The reader is fetched from `cdn.jsdelivr.net`; the picture itself is read in the browser | checked by hand |
-| AC-E3.F3.3 | The phone is offline | I choose a screenshot | The picture is attached and I type the amount myself | checked by hand |
+| AC-E3.F3.2 | I choose a screenshot for the first time | The message "Reading the amount from the screenshot..." shows | The reader is fetched from `cdn.jsdelivr.net` and kept in the browser cache `hisaab-reader-v1`; the picture itself is read in the browser | `tests/offline-all.mjs` |
+| AC-E3.F3.3 | The phone is offline and the reader was never used with a signal | I choose a screenshot | The picture is attached and I type the amount myself | checked by hand |
 | AC-E3.F3.4 | The language is not English, Hindi or Telugu | I choose a screenshot | The reader looks for English text only | checked by hand |
 
 ## E4 Shop overview
@@ -579,6 +579,19 @@ As the shop owner, I want to look around with a sample and then name my own shop
 | AC-E8.F7.3 | Shop settings | The owner types a "Shop name" and presses "Save settings" | "Settings saved." shows and the top bar carries the new name | checked by hand |
 | AC-E8.F7.4 | Shop settings, "Shop UPI ID (for pay links)" | A value that is not of the form name@bank is saved | "Enter a UPI ID like shopname@okbank, or leave it empty." shows and the old value stays | `tests/gaps.mjs` |
 
+### E8.F8 A reminder to make a backup
+
+As a shop owner, I want to be reminded to make a backup, so that my ledger is not lost with the phone.
+
+| ID | Given | When | Then | Test |
+| --- | --- | --- | --- | --- |
+| AC-E8.F8.1 | A new shop, or the sample shop just loaded | The home screen shows | No backup notice shows, and under the export buttons Shop settings say "No backup yet" | `tests/backup.mjs` |
+| AC-E8.F8.2 | The shop has entries and no backup was made in 7 days or more (counted from the first day with entries when there was never one) | The home screen shows | At the end of the Customers card: "Make a backup: your ledger lives only on this device.", with "Backup now" and "Not now" | `tests/backup.mjs` |
+| AC-E8.F8.3 | The notice shows | The owner presses "Not now" | The notice is hidden; two days later it is still hidden, and three days later it is back | `tests/backup.mjs` |
+| AC-E8.F8.4 | The notice shows | The owner presses "Backup now" | The backup file `hisaab-<shop>.json` downloads with every entry, the notice goes, and Shop settings say "Last backup: {date}" | `tests/backup.mjs` |
+| AC-E8.F8.5 | A backup was made with "Backup file (JSON)" | Six days pass, then seven | The date is kept the same way; after six days there is no notice, after seven it is back | `tests/backup.mjs` |
+| AC-E8.F8.6 | The notice shows, at 375 px, in each language | The page is measured | The notice sits in the page and covers nothing; the total and the customer rows are the same as without it; nothing scrolls sideways; in Urdu the notice is in Urdu | `tests/backup.mjs` |
+
 ## E9 Several shops and the shop profile
 
 Goal: one device can hold more than one shop, each with its own ledger, and each shop can carry its owner's name, address and logo.
@@ -776,7 +789,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files are kept in the browser cache named `hisaab-v23`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v24`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline
@@ -787,8 +800,8 @@ As a shop owner, I want to record a sale where there is no signal.
 | --- | --- | --- | --- | --- |
 | AC-E12.F2.1 | One visit with a signal | The signal is lost and the page is opened again | The ledger opens with its total and its customers | `tests/offline.mjs` |
 | AC-E12.F2.2 | No signal | The owner opens "UPI QR code" on a customer who owes | The QR code is drawn | `tests/offline.mjs` |
-| AC-E12.F2.3 | No signal | The owner chooses a payment screenshot | The picture is attached to the entry; the amount is not read from it, because the reader comes from another site | checked by hand |
-| AC-E12.F2.4 | No signal | The owner picks one of the nine other languages that was never used on this device | The app stays in English; a language used once before with a signal still works | checked by hand |
+| AC-E12.F2.3 | The screenshot reader was used once with a signal | With no signal the owner chooses a payment screenshot | The reader loads from the browser cache `hisaab-reader-v1` and reads the same amount as online | `tests/offline-all.mjs` |
+| AC-E12.F2.4 | One visit with a signal, and no language chosen yet | With no signal the owner picks each of the twelve languages | Each shows its own text, with no "could not be loaded" message and no page error | `tests/offline-all.mjs` |
 
 ### E12.F3 Install
 

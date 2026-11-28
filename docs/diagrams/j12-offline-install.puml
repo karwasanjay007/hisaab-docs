@@ -12,7 +12,7 @@ end box
 == One visit with a connection ==
 O -> B : open the live link
 H -> W : register the service worker once the page has loaded
-W -> C : keep a copy of the app's own files: pages, scripts, styles,\nfonts, the QR library, the pay page and the sample shop
+W -> C : keep a copy of the app's own files: pages, scripts, styles,\nfonts, all twelve languages, the QR library, the pay page and the sample shop
 == Install ==
 opt the owner installs it
   O -> B : choose "Install" or "Add to Home screen" in the browser's menu
@@ -25,5 +25,5 @@ W -> C : take the last copy kept
 C --> B : the app's files
 H -> S : read the same shop, language and theme
 H --> O : the same customers and totals; entries can be recorded\nand a QR code still draws
-note over H, C : not available without a connection: reading a screenshot's amount,\nvoice entry, and a language never used while online
+note over H, C : not available without a connection: voice entry, and reading a\nscreenshot's amount before the reader was used once online
 @enduml

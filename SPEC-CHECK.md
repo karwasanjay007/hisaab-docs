@@ -1,6 +1,6 @@
 # Hisaab: specification check
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 Hisaab was built against a written specification. Each requirement is listed here with whether Hisaab meets
 it, how, and the test that shows it. The tests run in a fresh browser against the live link; their latest

@@ -1,0 +1,30 @@
+PASS a fresh shop shows no backup notice
+PASS the settings line says there is no backup yet | No backup yet
+PASS the sample shop just loaded shows no notice
+PASS the key remembers the first day with entries | {"since":"2026-11-15"}
+PASS an entry is recorded on the later day | 38 -> 39
+PASS with no backup for 7 days and more, the notice shows
+PASS the notice says why
+PASS the notice has "Backup now" and "Not now"
+PASS the notice covers nothing the tests read | none
+PASS the notice sits in the page, not over it | position static
+PASS "Not now" hides the notice until three days on | {"since":"2026-11-15","snooze":"2026-11-26"}
+PASS two days later it is still hidden
+PASS three days later it is back
+PASS "Backup now" downloads the backup file | hisaab-lakshmi-provision-store-fictional.json, 39 entries
+PASS after the backup the notice goes
+PASS the settings line shows today's date | Last backup: 26 Nov 2026
+PASS the key holds the date of the backup
+PASS six days after a backup there is no notice
+PASS seven days after a backup the notice is back
+PASS the backup button itself records the date
+PASS total and customer rows are the same with and without backup.js | ₹11,820 11820
+PASS en at 375 px: the notice shows and nothing scrolls sideways | 0 px over | Make a backup: your ledger lives only on
+PASS en at 375 px: shop settings fit | Last backup: 3 Dec 2026
+PASS hi at 375 px: the notice shows and nothing scrolls sideways | 0 px over | बैकअप बना लें: आपका खाता सिर्फ़ इसी डिवा
+PASS hi at 375 px: shop settings fit | पिछला बैकअप: 3 दिस॰ 2026
+PASS ur at 375 px: the notice shows and nothing scrolls sideways | 0 px over | بیک اپ بنا لیں: آپ کا کھاتہ صرف اسی ڈیوا
+PASS ur at 375 px: shop settings fit | آخری بیک اپ: 3 Dec 2026
+PASS the notice is in Urdu when Urdu is chosen
+PASS no page error | none
+ALL PASS (29 checks)

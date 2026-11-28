@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -257,7 +257,7 @@ A customer shows a payment screenshot. The owner keeps it with the entry and let
 5. The reader returns the text it found in the picture.
 6. When an amount is found, the form fills it and says "Read Rs {amt} from the screenshot. Check it before
    saving." An amount you typed yourself is not overwritten.
-7. When nothing can be read, or there is no internet, it says "Could not read an amount from this picture. Type
+7. When nothing can be read, or there is no internet and the reader was never used online, it says "Could not read an amount from this picture. Type
    it in."
 8. Check "Amount (₹)" and press "Save entry".
 9. The entry is saved in the browser with the small picture.
@@ -365,8 +365,8 @@ The shop has no signal on some days. The owner opened Hisaab once with a connect
 
 1. Open the live link with a connection.
 2. Once the page has loaded, the service worker is registered.
-3. It keeps a copy of the app's own files in the browser: pages, scripts, styles, fonts, the QR library, the pay
-   page and the sample shop.
+3. It keeps a copy of the app's own files in the browser: pages, scripts, styles, fonts, all twelve language
+   files, the QR library, the pay page and the sample shop.
 4. To install, choose "Install" or "Add to Home screen" in the browser's menu. Hisaab has no install button
    of its own: the menu item and its wording are the browser's, and differ from one browser to another.
 5. "Hisaab" then opens in its own window with its own icon.
@@ -377,8 +377,8 @@ The shop has no signal on some days. The owner opened Hisaab once with a connect
 10. The same shop, language and theme are read from the browser.
 11. The same customers and totals are on the screen. Entries can be recorded and a QR code still draws.
 
-Three things need a connection: reading the amount from a screenshot, voice entry, and a language that was
-never used while online.
+Two things need a connection: voice entry, and reading the amount from a screenshot before the reader was used
+once while online. After that one use, the reader works offline too.
 
 **What to check**
 

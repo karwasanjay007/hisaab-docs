@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.2, the version on the live link.
+This page describes version 1.5.3, the version on the live link.
 
 ## Status
 
@@ -32,7 +32,7 @@ a pass.
 | `final` | QR, remind all, undo of an import, search, CSV | All pass |
 | `gaps` | Mobile and UPI checks, import of amounts and dates, CSV import | All pass |
 | `critic` | A screenshot kept when Save is pressed at once; one clean balance per row | All pass, 14 checks |
-| `contrast` | Text contrast after each action | All pass |
+| `contrast` | Text contrast after each action, in both themes | All pass |
 
 ### Features
 
@@ -53,6 +53,8 @@ a pass.
 | `guard` | Notices for a full or blocked browser store; picture limits | All pass, 48 checks |
 | `assist` | Theme button, navigation, skip link, unknown name in quick entry | All pass, 38 checks |
 | `offline` | One visit online, then offline: the app opens and the QR draws | All pass |
+| `offline-all` | All twelve languages offline after one visit; the screenshot reader offline after one use | All pass |
+| `backup` | The backup reminder: when it shows, "Not now", "Backup now", the last backup date, every language at 375 px | All pass |
 | `local-assets` | Fonts and the QR library come from the site; no other host asked | All pass, 13 checks |
 
 ### Layout and look
@@ -141,12 +143,10 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 
 - **One browser, one ledger.** The data is in the browser of one device. It does not follow the owner to
   another phone, and it is lost if that browser's data is cleared, unless a backup file was exported first.
-  The backup file does not hold the screenshots.
-- **Nine languages need one online use.** Bengali, Marathi, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia
-  and Urdu each load when first chosen. Before that they are not available offline, and the app stays in
-  English with a message.
-- **The screenshot reader needs a connection.** Offline, the picture is still attached; the amount is typed
-  by hand.
+  The home screen reminds the owner when no backup was made in 7 days. The backup file does not hold the
+  screenshots.
+- **The screenshot reader needs one online use.** Until it has been used once with a signal, offline the
+  picture is still attached and the amount is typed by hand.
 - **Voice depends on the browser.** The microphone button shows only where the browser has speech
   recognition, and it needs the internet. Typing the same sentence always works.
 - **Some features know three languages only.** Voice and screenshot reading work in English, Hindi and Telugu.
@@ -167,7 +167,8 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 - A real phone in a shop owner's hand; the tests run in a browser set to phone sizes.
 - A real spoken entry. Voice is tested with a stand-in for the browser's speech service.
 - Reading the amount from a real UPI screenshot. It is tested on generated pictures only.
-- A native speaker's read of the translations and of the newest notices in eleven languages.
+- A native speaker's read of the translations and of the newest notices, the backup reminder among them, in
+  eleven languages.
 - Step 7 of the README's "Try it" (opening the app with no connection) was not tried again by hand on the
   live link; steps 1 to 6 were.
 - Other browsers than the one the tests drive.

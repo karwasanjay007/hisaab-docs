@@ -83,6 +83,12 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     absent: follow the device
   }
 
+  entity "hisaab.backup" as backupk <<key>> {
+      last : string <<NULL>> (YYYY-MM-DD, last backup file)
+      since : string <<NULL>> (YYYY-MM-DD, first day with entries)
+      snooze : string <<NULL>> (YYYY-MM-DD, notice hidden until)
+  }
+
   entity "hisaab.guard" as guardk <<key>> {
     value : "1"
     written and removed at once
@@ -91,9 +97,10 @@ package "Browser storage: localStorage (each device)" <<browser>> {
 }
 
 package "Browser cache (service worker)" <<browser>> {
-  entity "hisaab-v23" as cache <<file>> {
+  entity "hisaab-v24" as cache <<file>> {
     the site's own files: pages, scripts, styles,
-    fonts, icons, QR library, sample-data.json
+    fonts, icons, QR library, sample-data.json,
+    the twelve language files
     no ledger data
   }
 }
@@ -142,6 +149,7 @@ entry -[hidden]down- shops
 wa -[hidden]down- lang
 lang -[hidden]right- theme
 theme -[hidden]right- guardk
+wa -[hidden]right- backupk
 lang -[hidden]down- cache
 cache -[hidden]right- shopfile
 shopfile -[hidden]down- csvE

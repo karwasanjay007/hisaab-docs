@@ -1,0 +1,23 @@
+PASS all twelve language files are in the cache after one visit | 12
+PASS offline reload shows the ledger
+PASS the language box offers twelve languages | en hi te bn mr ta gu kn ml pa or ur
+PASS offline: en shows its own text | save button "Save entry"
+PASS offline: hi shows its own text | save button "एंट्री सेव करें"
+PASS offline: te shows its own text | save button "ఎంట్రీ సేవ్ చేయండి"
+PASS offline: bn shows its own text | save button "এন্ট্রি সেভ করুন"
+PASS offline: mr shows its own text | save button "नोंद सेव्ह करा"
+PASS offline: ta shows its own text | save button "பதிவைச் சேமி"
+PASS offline: gu shows its own text | save button "એન્ટ્રી સેવ કરો"
+PASS offline: kn shows its own text | save button "ಎಂಟ್ರಿ ಸೇವ್ ಮಾಡಿ"
+PASS offline: ml shows its own text | save button "എൻട്രി സേവ് ചെയ്യുക"
+PASS offline: pa shows its own text | save button "ਐਂਟਰੀ ਸੇਵ ਕਰੋ"
+PASS offline: or shows its own text | save button "ଏଣ୍ଟ୍ରି ସେଭ୍ କରନ୍ତୁ"
+PASS offline: ur shows its own text | save button "اندراج محفوظ کریں"
+PASS no page errors while switching languages offline
+PASS online: the reader reads the amount | field "120" | Read Rs 120 from the screenshot. Check it before saving.
+reader cache: npm/tesseract.js@5.1.1/dist/tesseract.min.js npm/tesseract.js@v5.1.1/dist/worker.min.js npm/tesseract.js-core@v5.1.1/tesseract-core-simd-lstm.wasm.js npm/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz
+PASS the reader script, worker and core are kept in hisaab-reader-v1 | 4 files
+PASS offline: the reader script loads from the cache
+PASS offline: the reader runs | field "120" | Read Rs 120 from the screenshot. Check it before saving.
+PASS offline: the reader reads the same amount as online | field "120"
+ALL PASS (21 checks)
