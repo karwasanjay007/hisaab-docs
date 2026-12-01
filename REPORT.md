@@ -75,6 +75,22 @@ a pass.
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
 [the epics](docs/epics.md).
 
+## Screens from the live link
+
+Taken from the live link with `tests/screens-live.mjs` in the app repository, with `?today=2026-11-15`; each step is also
+checked by the tests above.
+
+| Step | Screen |
+| --- | --- |
+| A first visit: an empty ledger, with "Load sample shop" on the first screen | ![First visit](evidence/screens/hs-1-first-visit.png) |
+| The sample shop: total outstanding ₹11,820, Ravi ₹670 | ![Sample shop](evidence/screens/hs-2-sample-shop.png) |
+| Ravi's page: entries newest first, the reminder, the UPI link and QR code | ![Ravi's page](evidence/screens/hs-3-ravi-page.png) |
+| The WhatsApp reminder the Remind link opens: name, balance, UPI pay link | ![Reminder](evidence/screens/hs-4-reminder-message.png) |
+| A payment with a screenshot, still there after a reload | ![Payment screenshot](evidence/screens/hs-5-payment-with-screenshot.png) |
+| Another shop pasted into the import box | ![Import](evidence/screens/hs-6-import-another-shop.png) |
+| That shop after the import: its own customers and total | ![After import](evidence/screens/hs-7-after-import.png) |
+| A phone at 375 px in the dark theme, with Hindi labels | ![Phone, dark, Hindi](evidence/screens/hs-8-phone-dark-hindi.png) |
+
 ## Requirement and feature map
 
 Every requirement of the specification and every feature beyond it. R1 to R9 are required, B1 to B7 optional

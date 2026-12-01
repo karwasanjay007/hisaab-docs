@@ -6,7 +6,7 @@ Everything Hisaab does, as a reader can check it. An epic is one subject. Under 
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
 does (When) and what must happen (Then). The last column names the test that proves the row. Tests are plain
 scripts in the `tests/` folder of the code; "checked by hand" means the row was tried on the live link and no
-script covers it. `tests/seed.mjs` is a helper the tests share, not a test.
+script covers it. `tests/seed.mjs` is a helper the tests share, not a test, and `tests/screens-live.mjs` takes the screens in the report.
 
 How to run the tests is in [the implementation plan](../IMPLEMENTATION-PLAN.md#test-it); the latest results on
 the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
