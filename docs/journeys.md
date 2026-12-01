@@ -157,8 +157,8 @@ the owner sends the same message another way.
 12. The answer is kept in the browser for that number.
 13. The page then reads "Checked: this number is on WhatsApp." or "Not on WhatsApp. Send by SMS, or change the
     number."
-14. While the shop has no UPI ID of its own, a notice says "Reminders now ask customers to pay the demo UPI ID
-    hisaab.demo@upi, not your shop." with the link "Set your shop's UPI ID".
+14. While the shop has no UPI ID of its own, Shop settings says "Demo UPI ID in use. Put your shop's own UPI ID
+    here before sending real reminders."
 
 **What to check**
 

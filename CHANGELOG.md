@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.4.0 | Today's version, on the live link | This branch, `main` |
+| 1.5.4.1 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -27,6 +27,11 @@ What today's version has that the first release did not:
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it |
 
 The entries below are newest first.
+
+## Version 1.5.4.1 (1 December 2026)
+
+- The note about the demo UPI ID is in Shop settings only: "Demo UPI ID in use. Put your shop's own UPI ID here before sending real reminders." The notice under the customer
+  list and on the customer page is gone. Until the shop sets its own UPI ID, reminders still use the demo one.
 
 ## Version 1.5.4.0 (1 December 2026)
 

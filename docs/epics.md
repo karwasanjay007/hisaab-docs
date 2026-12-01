@@ -304,7 +304,7 @@ As a shop owner I set my own UPI ID once, so that every pay link pays my shop.
 | AC-E5.F3.1 | "Shop settings" is open | I type a UPI ID such as shopname@okbank and press "Save settings" | Every reminder and pay link uses that UPI ID | `tests/gaps.mjs` |
 | AC-E5.F3.2 | "Shop settings" is open | I save a UPI ID that is not of the form name@bank | It is not saved and the message reads "Enter a UPI ID like shopname@okbank, or leave it empty." | `tests/gaps.mjs` |
 | AC-E5.F3.3 | No shop UPI ID is set | I read a reminder | The pay links use the demo ID `hisaab.demo@upi` | `tests/critic.mjs` |
-| AC-E5.F3.4 | No shop UPI ID is set | I look under the customer list or on a customer page | A notice reads "Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop." with the link "Set your shop's UPI ID" | `tests/review-fixes.mjs` |
+| AC-E5.F3.4 | No shop UPI ID is set | I open Shop settings, or look at the customer list and a customer page | Shop settings reads "Demo UPI ID in use. Put your shop's own UPI ID here before sending real reminders."; no notice is shown beside the reminders | `tests/review-fixes.mjs` |
 | AC-E5.F3.5 | The notice is showing | I save my own UPI ID | The notice is gone and the reminder links are otherwise the same | `tests/review-fixes.mjs` |
 
 ### E5.F4 The UPI QR code

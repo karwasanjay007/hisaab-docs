@@ -68,7 +68,7 @@ optional features are marked "Optional", and its one rule about the date is mark
 | The customer gets a pay link they can tap, and I can show a UPI QR code to scan | Reminders and getting paid |
 | If a number is not on WhatsApp I can send the same message by SMS, to a contact I choose, or copy it | Reminders and getting paid |
 | When I add a customer I can check that the number is on WhatsApp, so reminders reach them | Reminders and getting paid |
-| I am told plainly while reminders point at the demo UPI ID and not my shop's own | Reminders and getting paid |
+| Shop settings tells me plainly while reminders point at the demo UPI ID and not my shop's own | Reminders and getting paid |
 | I can print or save a customer's statement as a PDF, with a QR to pay | Customer page, statement and tools |
 | On a customer's page I see the totals, the days since the last payment and the balance over time, and I can call, open a chat, change the number or delete the customer with undo | Customer page, statement and tools |
 | I can type an entry as one sentence, such as "Sunita 500 udhaar", and the form is filled for me to check | Quick entry, typed and by voice |
@@ -134,8 +134,8 @@ requirement is checked in [the specification check](SPEC-CHECK.md).
 - A customer is identified by the 10 digit phone number. Numbers are Indian mobile numbers, and reminders are
   sent to +91.
 - The owner has WhatsApp on the device, or can send an SMS.
-- The owner sets the shop's own UPI ID before sending real reminders. Until then a demo UPI ID is used and the
-  app says so.
+- The owner sets the shop's own UPI ID before sending real reminders. Until then a demo UPI ID is used and Shop
+  settings says so.
 - Voice entry and reading an amount from a screenshot need the internet. Everything else works without it.
 - The browser keeps what the app stores. An owner who clears the browser's data, or uses a private window, loses
   the ledger unless a backup file was exported.

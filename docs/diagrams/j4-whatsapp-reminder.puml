@@ -30,6 +30,6 @@ O -> C : answer "Yes, the chat opened" or\n"No, it said the number is\nnot on Wh
 C -> S : keep the answer\nfor this number
 C --> O : "Checked: this number is on WhatsApp."\nor "Not on WhatsApp. Send by SMS,\nor change the number."
 opt the shop has no UPI ID of its own
-  C --> O : "Reminders now ask customers\nto pay the demo UPI ID\nhisaab.demo@upi, not your shop."\nwith "Set your shop's UPI ID"
+  C --> O : Shop settings: "Demo UPI ID in use.\nPut your shop's own UPI ID here\nbefore sending real reminders."
 end
 @enduml

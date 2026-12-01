@@ -83,7 +83,7 @@ the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.j
 | `extras.js`, `extras.css` | Note shortcut chips, the overdue total line, the date the figures are for. Hook: `render` |
 | `customer.js`, `customer.css` | "More for this customer": totals, call, WhatsApp chat, change phone number, delete with undo. Hook: `render` |
 | `names.js` | A customer's name written in the script of the nine newer languages. It sets `Hisaab.nameIn`, which `app.js` calls |
-| `sendways.js` | "Other ways to send" a reminder (SMS, choose a contact, copy), the demo UPI notice, the sample number note. Hook: `render` |
+| `sendways.js` | "Other ways to send" a reminder (SMS, choose a contact, copy), the sample number note. Hook: `render` |
 | `wacheck.js` | The WhatsApp check of a customer's number. Hooks: `render`, `imported` |
 | `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, whole rupees. Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |

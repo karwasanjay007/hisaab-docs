@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.4.0, the version on the live link.
+This page describes version 1.5.4.1, the version on the live link.
 
 ## Status
 
@@ -70,7 +70,7 @@ a pass.
 | `layout` | The layout in every language and width | All pass, 7 checks |
 | `nav` | Every navigation item opens its own view | All pass |
 | `brand` | The look at 375 and 1280 px, light and dark; text size; tap targets | All pass, 184 checks |
-| `review-fixes` | Search box, labels under the total, Record label, demo UPI notice | All pass, 16 checks |
+| `review-fixes` | Search box, labels under the total, Record label, no demo UPI notice beside the reminders | All pass, 94 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
 [the epics](docs/epics.md).
@@ -171,7 +171,7 @@ live link proves it. "Yes" means the feature is there and no live record covers 
   Native digits are for Hindi and Telugu. The notices about a full browser store and about whole rupees are
   in English, Hindi and Telugu, and show in English in the other nine languages.
 - **The demo UPI ID.** Until the shop sets its own UPI ID in Shop settings, reminders and QR codes ask
-  customers to pay `hisaab.demo@upi`. The app says so beside the reminder.
+  customers to pay `hisaab.demo@upi`. Shop settings says so.
 - **A line in the app says more than is true.** The foot of the navigation reads "Your ledger stays on this
   phone. Nothing is sent anywhere." The ledger does stay, but two features contact another party when used;
   the exact account is under [Privacy](README.md#privacy).

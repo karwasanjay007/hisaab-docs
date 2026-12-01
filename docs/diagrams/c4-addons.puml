@@ -11,7 +11,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
   Component(profile, "Shop profile", "profile.js, profile.css", "Owner, address and logo; Balance over time on the customer page. Hooks: render, statement, imported, export")
   Component(extras, "Extras", "extras.js, extras.css", "Note shortcuts, the overdue total line, the date the figures are for. Hooks: render; reads overdue rows")
   Component(customer, "Customer tools", "customer.js, customer.css", "Totals, Call, WhatsApp chat, change phone number, delete customer with Undo. Hooks: render; changes the shop")
-  Component(sendways, "Other ways to send", "sendways.js", "The reminder as SMS, to a chosen contact, or copied; demo UPI notice. Hooks: render; reads the reminder")
+  Component(sendways, "Other ways to send", "sendways.js", "The reminder as SMS, to a chosen contact, or copied. Hooks: render; reads the reminder")
 
   Component(names, "Names", "names.js", "A customer's name in the script of the nine newer languages. Sets nameIn, uses translit")
   Component(assist, "Assist", "assist.js", "Says which theme and which view; skip link; offers to add an unknown name. Reads the language, the text and the quick entry result")

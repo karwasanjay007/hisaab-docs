@@ -1,101 +1,97 @@
 PASS 375 light: F1 the search box is 44 px or more, empty shop | 44
 PASS 375 light: F1 the search box is 44 px or more, sample shop | 44
 PASS 375 light: F4 the reminder links are there and carry the pay link as before | 8
-PASS 375 light: F4 a notice beside the customer list names the demo address | ["Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID"]
-PASS 375 light: F4 its link goes to Shop settings, is 44 px and is not a reminder link | [{"text":"Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID","href":"#/s/settings","linkH":44,"remind":false,"font":14.4}]
-PASS 375 light: F4 no horizontal scroll with the notice | 0
-PASS 375 light: F4 the customer page has the notice beside the reminder button | [{"text":"Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID","href":"#/s/settings","linkH":44,"remind":false,"font":14.4}]
+PASS 375 light: F4 no demo-address notice beside the customer list | []
+PASS 375 light: F4 no demo-address notice on the customer page | []
 PASS 375 light: F4 the count of reminder links is unchanged on the customer page | 8 vs 8
-PASS 375 light: F4 the link opens Shop settings with the UPI field
+PASS 375 light: F4 Shop settings has the UPI field and its setup note
 PASS 375 light: F4 no notice once the shop has its own UPI ID | ravistores@okbank 0
 PASS 375 light: F4 the count of reminder links is the same with and without the notice | 8 vs 8
 PASS 375 light: F4 no notice on the customer page either
 PASS 375 light: en F2 "Collected, last 30 days" is shown in full, 12 px or more | {"found":true,"text":"Collected, last 30 days","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: en F3 no glyph of a bottom-bar label is cut | ["Overview box 19.8 ink 3..14","Customers box 19.8 ink 4..14","Record box 19.8 ink 4..14","Overdue box 19.8 ink 4..14","More box 19.8 ink 4..14"]
 INFO 375 light: F3 measures, English | [{"text":"Overview","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":3,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Customers","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Record","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Overdue","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"More","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0}]
-PASS 375 light: en F4 the notice is there in this language | ["Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID"]
+PASS 375 light: en F4 no demo-address notice in this language | []
 PASS 375 light: hi F2 "पिछले 30 दिन में मिला" is shown in full, 12 px or more | {"found":true,"text":"पिछले 30 दिन में मिला","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: hi F3 no glyph of a bottom-bar label is cut | ["सारांश box 19.8 ink 2..14","ग्राहक box 19.8 ink 5..15","लिखें box 19.8 ink 2..14","देर से भुगतान box 19.8 ink 2..17","और box 19.8 ink 2..14"]
-PASS 375 light: hi F4 the notice is there in this language | ["अभी रिमाइंडर में नमूना UPI ID hisaab.demo@upi जाती है, आपकी दुकान की नहीं। अपनी दुकान की UPI ID डालें"]
+PASS 375 light: hi F4 no demo-address notice in this language | []
 PASS 375 light: te F2 "గత 30 రోజుల్లో వసూలు" is shown in full, 12 px or more | {"found":true,"text":"గత 30 రోజుల్లో వసూలు","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: te F3 no glyph of a bottom-bar label is cut | ["సారాంశం box 19.8 ink 4..14","కస్టమర్లు box 19.8 ink 4..18","రాయండి box 19.8 ink 3..14","ఆలస్యమైన బాకీలు box 19.8 ink 2..18","మరిన్ని box 19.8 ink 4..18"]
-PASS 375 light: te F4 the notice is there in this language | ["ప్రస్తుతం రిమైండర్‌లో నమూనా UPI ID hisaab.demo@upi వెళ్తోంది, మీ షాప్‌ది కాదు. మీ షాప్ UPI ID పెట్టండి"]
+PASS 375 light: te F4 no demo-address notice in this language | []
 PASS 375 light: bn F2 "গত 30 দিনে আদায়" is shown in full, 12 px or more | {"found":true,"text":"গত 30 দিনে আদায়","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: bn F3 no glyph of a bottom-bar label is cut | ["এক নজরে box 19.8 ink 4..14","খদ্দের box 19.8 ink 4..15","লিখুন box 19.8 ink 1..16","অনেক দিনের বাকি box 19.8 ink 1..14","আরও box 19.8 ink 4..13"]
-PASS 375 light: bn F4 the notice is there in this language | ["এখন রিমাইন্ডারে নমুনা UPI ID hisaab.demo@upi যাচ্ছে, আপনার দোকানের নয়। আপনার দোকানের UPI ID দিন"]
+PASS 375 light: bn F4 no demo-address notice in this language | []
 PASS 375 light: mr F2 "गेल्या 30 दिवसांत वसूल" is shown in full, 12 px or more | {"found":true,"text":"गेल्या 30 दिवसांत वसूल","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: mr F3 no glyph of a bottom-bar label is cut | ["आढावा box 19.8 ink 5..13","ग्राहक box 19.8 ink 5..15","नोंदवा box 19.8 ink 2..14","थकबाकी box 19.8 ink 2..13","आणखी box 19.8 ink 2..13"]
-PASS 375 light: mr F4 the notice is there in this language | ["सध्या रिमाइंडरमध्ये नमुना UPI ID hisaab.demo@upi जातो, तुमच्या दुकानाचा नाही. तुमच्या दुकानाचा UPI ID टाका"]
+PASS 375 light: mr F4 no demo-address notice in this language | []
 PASS 375 light: ta F2 "கடந்த 30 நாளில் வசூல்" is shown in full, 12 px or more | {"found":true,"text":"கடந்த 30 நாளில் வசூல்","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: ta F3 no glyph of a bottom-bar label is cut | ["சுருக்கம் box 19.8 ink 3..16","வாடிக்கையாளர்கள் box 19.8 ink 3..15","பதிவு box 19.8 ink 3..16","நீண்ட நாள் பாக்கி box 19.8 ink 2..16","மேலும் box 19.8 ink 3..16"]
-PASS 375 light: ta F4 the notice is there in this language | ["இப்போது நினைவூட்டலில் மாதிரி UPI ID hisaab.demo@upi செல்கிறது, உங்கள் கடையுடையது அல்ல. உங்கள் கடையின் UPI ID-ஐ அமைக்கவும்"]
+PASS 375 light: ta F4 no demo-address notice in this language | []
 PASS 375 light: gu F2 "છેલ્લા 30 દિવસમાં મળ્યું" is shown in full, 12 px or more | {"found":true,"text":"છેલ્લા 30 દિવસમાં મળ્યું","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: gu F3 no glyph of a bottom-bar label is cut | ["ઝલક box 19.8 ink 5..13","ગ્રાહકો box 19.8 ink 2..13","લખો box 19.8 ink 2..13","મુદત વીતી box 19.8 ink 1..16","વધુ box 19.8 ink 4..16"]
-PASS 375 light: gu F4 the notice is there in this language | ["હાલ રિમાઇન્ડરમાં નમૂનાનો UPI ID hisaab.demo@upi જાય છે, તમારી દુકાનનો નહીં. તમારી દુકાનનો UPI ID નાખો"]
+PASS 375 light: gu F4 no demo-address notice in this language | []
 PASS 375 light: kn F2 "ಕಳೆದ 30 ದಿನದಲ್ಲಿ ಬಂದಿದ್ದು" is shown in full, 12 px or more | {"found":true,"text":"ಕಳೆದ 30 ದಿನದಲ್ಲಿ ಬಂದಿದ್ದು","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: kn F3 no glyph of a bottom-bar label is cut | ["ಒಟ್ಟು ನೋಟ box 19.8 ink 3..16","ಗ್ರಾಹಕರು box 19.8 ink 3..16","ಬರೆಯಿರಿ box 19.8 ink 3..13","ಹಳೆ ಬಾಕಿ box 19.8 ink 3..13","ಇನ್ನಷ್ಟು box 19.8 ink 3..16"]
-PASS 375 light: kn F4 the notice is there in this language | ["ಈಗ ರಿಮೈಂಡರ್‌ನಲ್ಲಿ ಮಾದರಿ UPI ID hisaab.demo@upi ಹೋಗುತ್ತಿದೆ, ನಿಮ್ಮ ಅಂಗಡಿಯದ್ದಲ್ಲ. ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಹಾಕಿ"]
+PASS 375 light: kn F4 no demo-address notice in this language | []
 PASS 375 light: ml F2 "കഴിഞ്ഞ 30 ദിവസം കിട്ടിയത്" is shown in full, 12 px or more | {"found":true,"text":"കഴിഞ്ഞ 30 ദിവസം കിട്ടിയത്","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: ml F3 no glyph of a bottom-bar label is cut | ["ചുരുക്കം box 19.8 ink 5..16","കസ്റ്റമർമാർ box 19.8 ink 1..16","എഴുതുക box 19.8 ink 5..16","വൈകിയ ബാക്കി box 19.8 ink 2..13","കൂടുതൽ box 19.8 ink 1..16"]
-PASS 375 light: ml F4 the notice is there in this language | ["ഇപ്പോൾ റിമൈൻഡറിൽ പോകുന്നത് മാതൃകാ UPI ID hisaab.demo@upi ആണ്, നിങ്ങളുടെ കടയുടേതല്ല. നിങ്ങളുടെ കടയുടെ UPI ID നൽകുക"]
+PASS 375 light: ml F4 no demo-address notice in this language | []
 PASS 375 light: pa F2 "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਲਿਆ" is shown in full, 12 px or more | {"found":true,"text":"ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਲਿਆ","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: pa F3 no glyph of a bottom-bar label is cut | ["ਸਾਰ box 19.8 ink 4..13","ਗਾਹਕ box 19.8 ink 4..13","ਲਿਖੋ box 19.8 ink 1..13","ਪੁਰਾਣਾ ਬਕਾਇਆ box 19.8 ink 1..15","ਹੋਰ box 19.8 ink 1..13"]
-PASS 375 light: pa F4 the notice is there in this language | ["ਹੁਣ ਰਿਮਾਈਂਡਰ ਵਿੱਚ ਨਮੂਨਾ UPI ID hisaab.demo@upi ਜਾਂਦੀ ਹੈ, ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਨਹੀਂ। ਆਪਣੀ ਦੁਕਾਨ ਦੀ UPI ID ਪਾਓ"]
+PASS 375 light: pa F4 no demo-address notice in this language | []
 PASS 375 light: or F2 "ଗତ 30 ଦିନରେ ମିଳିଲା" is shown in full, 12 px or more | {"found":true,"text":"ଗତ 30 ଦିନରେ ମିଳିଲା","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: or F3 no glyph of a bottom-bar label is cut | ["ସାରାଂଶ box 19.8 ink 4..14","ଗ୍ରାହକ box 19.8 ink 4..15","ଲେଖନ୍ତୁ box 19.8 ink 4..16","ପୁରୁଣା ବାକି box 19.8 ink 2..16","ଅଧିକ box 19.8 ink 4..16"]
-PASS 375 light: or F4 the notice is there in this language | ["ଏବେ ରିମାଇଣ୍ଡରରେ ନମୁନା UPI ID hisaab.demo@upi ଯାଉଛି, ଆପଣଙ୍କ ଦୋକାନର ନୁହେଁ। ଆପଣଙ୍କ ଦୋକାନର UPI ID ଦିଅନ୍ତୁ"]
+PASS 375 light: or F4 no demo-address notice in this language | []
 PASS 375 light: ur F2 "پچھلے 30 دن میں ملا" is shown in full, 12 px or more | {"found":true,"text":"پچھلے 30 دن میں ملا","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 light: ur F3 no glyph of a bottom-bar label is cut | ["خلاصہ box 19.8 ink 4..14","گاہک box 19.8 ink 1..17","لکھیں box 19.8 ink 3..17","پرانا بقایا box 19.8 ink 4..16","مزید box 19.8 ink 7..16"]
-PASS 375 light: ur F4 the notice is there in this language | ["ابھی یاد دہانی میں نمونہ UPI ID hisaab.demo@upi جا رہی ہے، آپ کی دکان کی نہیں۔ اپنی دکان کی UPI ID درج کریں"]
+PASS 375 light: ur F4 no demo-address notice in this language | []
 PASS 375 light: no page error | 
 PASS 375 dark: F1 the search box is 44 px or more, empty shop | 44
 PASS 375 dark: F1 the search box is 44 px or more, sample shop | 44
 PASS 375 dark: F4 the reminder links are there and carry the pay link as before | 8
-PASS 375 dark: F4 a notice beside the customer list names the demo address | ["Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID"]
-PASS 375 dark: F4 its link goes to Shop settings, is 44 px and is not a reminder link | [{"text":"Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID","href":"#/s/settings","linkH":44,"remind":false,"font":14.4}]
-PASS 375 dark: F4 no horizontal scroll with the notice | 0
-PASS 375 dark: F4 the customer page has the notice beside the reminder button | [{"text":"Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID","href":"#/s/settings","linkH":44,"remind":false,"font":14.4}]
+PASS 375 dark: F4 no demo-address notice beside the customer list | []
+PASS 375 dark: F4 no demo-address notice on the customer page | []
 PASS 375 dark: F4 the count of reminder links is unchanged on the customer page | 8 vs 8
-PASS 375 dark: F4 the link opens Shop settings with the UPI field
+PASS 375 dark: F4 Shop settings has the UPI field and its setup note
 PASS 375 dark: F4 no notice once the shop has its own UPI ID | ravistores@okbank 0
 PASS 375 dark: F4 the count of reminder links is the same with and without the notice | 8 vs 8
 PASS 375 dark: F4 no notice on the customer page either
 PASS 375 dark: en F2 "Collected, last 30 days" is shown in full, 12 px or more | {"found":true,"text":"Collected, last 30 days","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: en F3 no glyph of a bottom-bar label is cut | ["Overview box 19.8 ink 3..14","Customers box 19.8 ink 4..14","Record box 19.8 ink 4..14","Overdue box 19.8 ink 4..14","More box 19.8 ink 4..14"]
 INFO 375 dark: F3 measures, English | [{"text":"Overview","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":3,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Customers","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Record","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"Overdue","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0},{"text":"More","boxH":19.8,"scrollH":20,"overflow":"hidden","lineH":"18.6px","font":"12px","inkTop":4,"inkBottom":14,"cutTop":0,"cutBottom":0,"cutX":0}]
-PASS 375 dark: en F4 the notice is there in this language | ["Reminders now ask customers to pay the demo UPI ID hisaab.demo@upi, not your shop. Set your shop's UPI ID"]
+PASS 375 dark: en F4 no demo-address notice in this language | []
 PASS 375 dark: hi F2 "पिछले 30 दिन में मिला" is shown in full, 12 px or more | {"found":true,"text":"पिछले 30 दिन में मिला","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: hi F3 no glyph of a bottom-bar label is cut | ["सारांश box 19.8 ink 2..14","ग्राहक box 19.8 ink 5..15","लिखें box 19.8 ink 2..14","देर से भुगतान box 19.8 ink 2..17","और box 19.8 ink 2..14"]
-PASS 375 dark: hi F4 the notice is there in this language | ["अभी रिमाइंडर में नमूना UPI ID hisaab.demo@upi जाती है, आपकी दुकान की नहीं। अपनी दुकान की UPI ID डालें"]
+PASS 375 dark: hi F4 no demo-address notice in this language | []
 PASS 375 dark: te F2 "గత 30 రోజుల్లో వసూలు" is shown in full, 12 px or more | {"found":true,"text":"గత 30 రోజుల్లో వసూలు","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: te F3 no glyph of a bottom-bar label is cut | ["సారాంశం box 19.8 ink 4..14","కస్టమర్లు box 19.8 ink 4..18","రాయండి box 19.8 ink 3..14","ఆలస్యమైన బాకీలు box 19.8 ink 2..18","మరిన్ని box 19.8 ink 4..18"]
-PASS 375 dark: te F4 the notice is there in this language | ["ప్రస్తుతం రిమైండర్‌లో నమూనా UPI ID hisaab.demo@upi వెళ్తోంది, మీ షాప్‌ది కాదు. మీ షాప్ UPI ID పెట్టండి"]
+PASS 375 dark: te F4 no demo-address notice in this language | []
 PASS 375 dark: bn F2 "গত 30 দিনে আদায়" is shown in full, 12 px or more | {"found":true,"text":"গত 30 দিনে আদায়","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: bn F3 no glyph of a bottom-bar label is cut | ["এক নজরে box 19.8 ink 4..14","খদ্দের box 19.8 ink 4..15","লিখুন box 19.8 ink 1..16","অনেক দিনের বাকি box 19.8 ink 1..14","আরও box 19.8 ink 4..13"]
-PASS 375 dark: bn F4 the notice is there in this language | ["এখন রিমাইন্ডারে নমুনা UPI ID hisaab.demo@upi যাচ্ছে, আপনার দোকানের নয়। আপনার দোকানের UPI ID দিন"]
+PASS 375 dark: bn F4 no demo-address notice in this language | []
 PASS 375 dark: mr F2 "गेल्या 30 दिवसांत वसूल" is shown in full, 12 px or more | {"found":true,"text":"गेल्या 30 दिवसांत वसूल","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: mr F3 no glyph of a bottom-bar label is cut | ["आढावा box 19.8 ink 5..13","ग्राहक box 19.8 ink 5..15","नोंदवा box 19.8 ink 2..14","थकबाकी box 19.8 ink 2..13","आणखी box 19.8 ink 2..13"]
-PASS 375 dark: mr F4 the notice is there in this language | ["सध्या रिमाइंडरमध्ये नमुना UPI ID hisaab.demo@upi जातो, तुमच्या दुकानाचा नाही. तुमच्या दुकानाचा UPI ID टाका"]
+PASS 375 dark: mr F4 no demo-address notice in this language | []
 PASS 375 dark: ta F2 "கடந்த 30 நாளில் வசூல்" is shown in full, 12 px or more | {"found":true,"text":"கடந்த 30 நாளில் வசூல்","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: ta F3 no glyph of a bottom-bar label is cut | ["சுருக்கம் box 19.8 ink 3..16","வாடிக்கையாளர்கள் box 19.8 ink 3..15","பதிவு box 19.8 ink 3..16","நீண்ட நாள் பாக்கி box 19.8 ink 2..16","மேலும் box 19.8 ink 3..16"]
-PASS 375 dark: ta F4 the notice is there in this language | ["இப்போது நினைவூட்டலில் மாதிரி UPI ID hisaab.demo@upi செல்கிறது, உங்கள் கடையுடையது அல்ல. உங்கள் கடையின் UPI ID-ஐ அமைக்கவும்"]
+PASS 375 dark: ta F4 no demo-address notice in this language | []
 PASS 375 dark: gu F2 "છેલ્લા 30 દિવસમાં મળ્યું" is shown in full, 12 px or more | {"found":true,"text":"છેલ્લા 30 દિવસમાં મળ્યું","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: gu F3 no glyph of a bottom-bar label is cut | ["ઝલક box 19.8 ink 5..13","ગ્રાહકો box 19.8 ink 2..13","લખો box 19.8 ink 2..13","મુદત વીતી box 19.8 ink 1..16","વધુ box 19.8 ink 4..16"]
-PASS 375 dark: gu F4 the notice is there in this language | ["હાલ રિમાઇન્ડરમાં નમૂનાનો UPI ID hisaab.demo@upi જાય છે, તમારી દુકાનનો નહીં. તમારી દુકાનનો UPI ID નાખો"]
+PASS 375 dark: gu F4 no demo-address notice in this language | []
 PASS 375 dark: kn F2 "ಕಳೆದ 30 ದಿನದಲ್ಲಿ ಬಂದಿದ್ದು" is shown in full, 12 px or more | {"found":true,"text":"ಕಳೆದ 30 ದಿನದಲ್ಲಿ ಬಂದಿದ್ದು","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: kn F3 no glyph of a bottom-bar label is cut | ["ಒಟ್ಟು ನೋಟ box 19.8 ink 3..16","ಗ್ರಾಹಕರು box 19.8 ink 3..16","ಬರೆಯಿರಿ box 19.8 ink 3..13","ಹಳೆ ಬಾಕಿ box 19.8 ink 3..13","ಇನ್ನಷ್ಟು box 19.8 ink 3..16"]
-PASS 375 dark: kn F4 the notice is there in this language | ["ಈಗ ರಿಮೈಂಡರ್‌ನಲ್ಲಿ ಮಾದರಿ UPI ID hisaab.demo@upi ಹೋಗುತ್ತಿದೆ, ನಿಮ್ಮ ಅಂಗಡಿಯದ್ದಲ್ಲ. ನಿಮ್ಮ ಅಂಗಡಿಯ UPI ID ಹಾಕಿ"]
+PASS 375 dark: kn F4 no demo-address notice in this language | []
 PASS 375 dark: ml F2 "കഴിഞ്ഞ 30 ദിവസം കിട്ടിയത്" is shown in full, 12 px or more | {"found":true,"text":"കഴിഞ്ഞ 30 ദിവസം കിട്ടിയത്","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: ml F3 no glyph of a bottom-bar label is cut | ["ചുരുക്കം box 19.8 ink 5..16","കസ്റ്റമർമാർ box 19.8 ink 1..16","എഴുതുക box 19.8 ink 5..16","വൈകിയ ബാക്കി box 19.8 ink 2..13","കൂടുതൽ box 19.8 ink 1..16"]
-PASS 375 dark: ml F4 the notice is there in this language | ["ഇപ്പോൾ റിമൈൻഡറിൽ പോകുന്നത് മാതൃകാ UPI ID hisaab.demo@upi ആണ്, നിങ്ങളുടെ കടയുടേതല്ല. നിങ്ങളുടെ കടയുടെ UPI ID നൽകുക"]
+PASS 375 dark: ml F4 no demo-address notice in this language | []
 PASS 375 dark: pa F2 "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਲਿਆ" is shown in full, 12 px or more | {"found":true,"text":"ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਮਿਲਿਆ","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: pa F3 no glyph of a bottom-bar label is cut | ["ਸਾਰ box 19.8 ink 4..13","ਗਾਹਕ box 19.8 ink 4..13","ਲਿਖੋ box 19.8 ink 1..13","ਪੁਰਾਣਾ ਬਕਾਇਆ box 19.8 ink 1..15","ਹੋਰ box 19.8 ink 1..13"]
-PASS 375 dark: pa F4 the notice is there in this language | ["ਹੁਣ ਰਿਮਾਈਂਡਰ ਵਿੱਚ ਨਮੂਨਾ UPI ID hisaab.demo@upi ਜਾਂਦੀ ਹੈ, ਤੁਹਾਡੀ ਦੁਕਾਨ ਦੀ ਨਹੀਂ। ਆਪਣੀ ਦੁਕਾਨ ਦੀ UPI ID ਪਾਓ"]
+PASS 375 dark: pa F4 no demo-address notice in this language | []
 PASS 375 dark: or F2 "ଗତ 30 ଦିନରେ ମିଳିଲା" is shown in full, 12 px or more | {"found":true,"text":"ଗତ 30 ଦିନରେ ମିଳିଲା","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: or F3 no glyph of a bottom-bar label is cut | ["ସାରାଂଶ box 19.8 ink 4..14","ଗ୍ରାହକ box 19.8 ink 4..15","ଲେଖନ୍ତୁ box 19.8 ink 4..16","ପୁରୁଣା ବାକି box 19.8 ink 2..16","ଅଧିକ box 19.8 ink 4..16"]
-PASS 375 dark: or F4 the notice is there in this language | ["ଏବେ ରିମାଇଣ୍ଡରରେ ନମୁନା UPI ID hisaab.demo@upi ଯାଉଛି, ଆପଣଙ୍କ ଦୋକାନର ନୁହେଁ। ଆପଣଙ୍କ ଦୋକାନର UPI ID ଦିଅନ୍ତୁ"]
+PASS 375 dark: or F4 no demo-address notice in this language | []
 PASS 375 dark: ur F2 "پچھلے 30 دن میں ملا" is shown in full, 12 px or more | {"found":true,"text":"پچھلے 30 دن میں ملا","font":12,"hides":false,"ellipsis":false,"cutX":0,"cutY":0,"inside":true,"side":0}
 PASS 375 dark: ur F3 no glyph of a bottom-bar label is cut | ["خلاصہ box 19.8 ink 4..14","گاہک box 19.8 ink 1..17","لکھیں box 19.8 ink 3..17","پرانا بقایا box 19.8 ink 4..16","مزید box 19.8 ink 7..16"]
-PASS 375 dark: ur F4 the notice is there in this language | ["ابھی یاد دہانی میں نمونہ UPI ID hisaab.demo@upi جا رہی ہے، آپ کی دکان کی نہیں۔ اپنی دکان کی UPI ID درج کریں"]
+PASS 375 dark: ur F4 no demo-address notice in this language | []
 PASS 375 dark: no page error | 
-ALL PASS (98 checks)
+ALL PASS (94 checks)
