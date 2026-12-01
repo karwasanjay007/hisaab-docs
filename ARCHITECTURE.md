@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.5.3, the version on the live link.
+This page describes version 1.5.4, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:

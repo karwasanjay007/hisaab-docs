@@ -1,0 +1,15 @@
+PASS 375 customer page: the hidden home list holds no entries, the customer list does | {"recent":0,"cust":7,"shotsHidden":0,"shots":1,"editHidden":0,"delHidden":0}
+PASS 375 customer page: no hidden img[data-shot], Edit or Delete in the page
+PASS 375 customer page: the first img[data-shot] is the visible one (1 in the page)
+PASS 375 customer page: a robot click on the first Edit lands
+PASS 375 home: the hidden customer list holds no entries; nothing hidden in the page | {"recent":8,"cust":0,"hidden":0}
+PASS 375 home: the recent list is filled again when its view shows | 8
+PASS 375 no page error | 
+PASS 1280 customer page: the hidden home list holds no entries, the customer list does | {"recent":0,"cust":7,"shotsHidden":0,"shots":1,"editHidden":0,"delHidden":0}
+PASS 1280 customer page: no hidden img[data-shot], Edit or Delete in the page
+PASS 1280 customer page: the first img[data-shot] is the visible one (1 in the page)
+PASS 1280 customer page: a robot click on the first Edit lands
+PASS 1280 home: the hidden customer list holds no entries; nothing hidden in the page | {"recent":8,"cust":0,"hidden":0}
+PASS 1280 home: the recent list is filled again when its view shows | 8
+PASS 1280 no page error | 
+ALL PASS (14 checks)

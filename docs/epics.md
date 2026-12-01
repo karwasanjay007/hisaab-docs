@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.3, the version on the live link.
+This page describes version 1.5.4, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -28,8 +28,8 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 26 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 24 |
-| **Total** | **78** | **313** |
+| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 25 |
+| **Total** | **78** | **314** |
 
 67 of the 312 criteria are checked by hand; the rest name the script that checks them.
 
@@ -895,6 +895,7 @@ As someone testing the app, I want ids that stay the same in the page so that a 
 | AC-E14.F3.3 | A shop file | It is put in `#import-box` and `#import-go` is pressed | The shop loads; a file given to `#shot-input` shows on the saved entry as `img[data-shot]` | `tests/check.mjs` |
 | AC-E14.F3.4 | The phone layout, the desktop layout, the profile and several shops | Each is in use | The same ids are still in place and hold the same figures | `tests/phone-ledger.mjs`, `tests/desk-ledger.mjs`, `tests/brand.mjs` |
 | AC-E14.F3.5 | A script calls `window.hisaabParseQuick(text)` | It returns | It gives the amount, the kind, the matching phones and the note, without touching the form | `tests/quick.mjs` |
+| AC-E14.F3.6 | A customer page, or the home view, with a payment picture saved | A script takes the first `img[data-shot]`, Edit or Delete in the page | It is the one on screen: a hidden view holds no copy of the entries | `tests/single.mjs` |
 
 ### E14.F4 An unseen shop and a big shop
 

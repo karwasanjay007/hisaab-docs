@@ -1,6 +1,6 @@
 # Hisaab: exports and reading a CSV
 
-This page describes version 1.5.3, the version on the live link.
+This page describes version 1.5.4, the version on the live link.
 
 Hisaab has three export buttons: "Export entries (CSV)", "Export balances (CSV)" and "Backup file (JSON)". All
 three files are built in the browser from the stored state (see

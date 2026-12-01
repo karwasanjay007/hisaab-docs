@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.3.3 | Today's version, on the live link | This branch, `main` |
+| 1.5.4.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -27,6 +27,12 @@ What today's version has that the first release did not:
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it |
 
 The entries below are newest first.
+
+## Version 1.5.4.0 (1 December 2026)
+
+- A view that is hidden keeps no copy of the entries: on a customer page the home view's recent list is empty, and on
+  the home view the customer list is empty, until each view shows again. The first payment picture, Edit or Delete
+  in the page is always the one on screen.
 
 ## Version 1.5.3.3 (1 December 2026)
 

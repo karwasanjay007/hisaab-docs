@@ -1,6 +1,6 @@
 # Hisaab: implementation plan
 
-This page describes version 1.5.3, the version on the live link.
+This page describes version 1.5.4, the version on the live link.
 
 How a developer runs Hisaab, tests it and releases it, and the order it was built in. What each file does is in
 [the architecture](ARCHITECTURE.md#the-files).
