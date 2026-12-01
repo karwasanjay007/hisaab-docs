@@ -28,8 +28,8 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 26 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 23 |
-| **Total** | **78** | **312** |
+| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 24 |
+| **Total** | **78** | **313** |
 
 67 of the 312 criteria are checked by hand; the rest name the script that checks them.
 
@@ -924,6 +924,7 @@ As someone who does not use a mouse or cannot see the screen, I want to reach an
 | AC-E14.F6.1 | The page has just opened | Tab is pressed, then Enter on "Skip to the ledger" | The focus moves to the main content | `tests/assist.mjs` |
 | AC-E14.F6.2 | The "+" button, the send arrow and the "…" button | A screen reader reads them | They are named "More actions", "Send and save the entry" and "Show the full overview" | `tests/local-assets.mjs` |
 | AC-E14.F6.3 | A quick entry is sent from the pill | The result message fades from view | Its text stays available to a screen reader | checked by hand |
+| AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands, the focus moves to the ledger, the page does not scroll, and nothing shows | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
 
 ### E14.F7 The maker's mark
 

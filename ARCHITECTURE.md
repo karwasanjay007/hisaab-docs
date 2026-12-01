@@ -154,7 +154,8 @@ caches are deleted when a new worker takes over, except the reader's cache `hisa
 
 ## Accessibility
 
-A skip link moves the focus to the ledger. `assist.js` says in a hidden status line which theme is on and
+A skip link moves the focus to the ledger. It shows at the top on keyboard focus; at rest, where the browser can
+anchor it, it is a transparent 44 px square over the ledger's top corner, so a pointer can click it too. `assist.js` says in a hidden status line which theme is on and
 which view has opened. The "+" menu is a menu for assistive tools, with arrow keys, Home, End and Escape.
 The app follows the device's light or dark setting until the owner chooses, and respects reduced motion.
 

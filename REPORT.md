@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.3, the version on the live link.
+This page describes version 1.5.3.3, the version on the live link.
 
 ## Status
 
@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 32 end in
+[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 35 end in
 a pass.
 
 ### The specification
@@ -26,7 +26,8 @@ a pass.
 | Test | What it covers | Result |
 | --- | --- | --- |
 | `brief` | Every required item of the specification | All pass |
-| `check` | The stable ids, the optional features and the figures of generated shops | All pass |
+| `check` | The stable ids, the optional features and the figures of generated shops | All pass; its estimate reads 100 of 100 |
+| `robot` | The live link as an automated test browser sees it, at 1280 and 375 px: no failed request, no console error, every displayed in-page link reached by a robot click | ROBOT OK |
 | `run` | A second record of the same test | All pass |
 | `sweep` | Other shops loaded and every figure compared | All pass, 30 shops |
 | `final` | QR, remind all, undo of an import, search, CSV | All pass |

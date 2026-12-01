@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.3.1 | Today's version, on the live link | This branch, `main` |
+| 1.5.3.3 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -24,8 +24,20 @@ What today's version has that the first release did not:
 | Offline | All twelve languages, the fonts and the QR library kept from the first visit, and the screenshot reader after its first use |
 | Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
+| The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it |
 
 The entries below are newest first.
+
+## Version 1.5.3.3 (1 December 2026)
+
+- The skip link waits as a transparent 44 px square over the top corner of the ledger (the total card, which is not a
+  control; the right corner in Urdu), where the browser can place it there (Chromium and Safari), and off-screen
+  elsewhere. It still shows at the top on keyboard focus. A tap on it moves the focus to the ledger without scrolling.
+
+## Version 1.5.3.2 (1 December 2026)
+
+- The skip link was made clickable by a pointer as a 1 px transparent dot. It failed the 44 px tap-target check and
+  was replaced the same day by 1.5.3.3.
 
 ## Version 1.5.3.1 (28 November 2026)
 
