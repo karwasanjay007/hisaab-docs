@@ -1,6 +1,6 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.5.4, the version on the live link.
+This page describes version 1.5.5, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
 reminder with a pay link in one tap.
@@ -12,16 +12,16 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.4.1 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
-| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 32 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
+| Versions | 1.5.5.1 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 37 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 
 ## Try it in two minutes
 
 Open https://hisaab-hazel.vercel.app on a phone or a computer. No sign-in is asked for.
 
-1. **Load the sample shop.** A first visit shows an empty shop called "My shop". Under Customers press
-   **Load sample shop**. The shop name becomes "Lakshmi Provision Store (fictional)" and eight customers appear,
-   with the message "Shop loaded." and an **Undo**.
+1. **Load the sample shop.** A first visit shows an empty shop called "My shop", and a line at the top of every
+   view says the shop is empty. Press **Load sample shop** in that line or under Customers. The shop name
+   becomes "Lakshmi Provision Store (fictional)" and eight customers appear, with the message "Shop loaded." and an **Undo**.
 2. **See the total and who is overdue.** **Total outstanding** at the top reads ₹11,820. Sunita Devi carries the
    badge "Owes the most" (₹3,470). Open **Overdue**: everyone who owes is listed, longest without paying first,
    and those at 30 days or more carry the badge "30+ days". To see the figures as on a fixed day, add
@@ -83,7 +83,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Shop profile | Owner name, address and logo, shown in the top bar and on statements |
 | N/A | Overview figures beyond the total | Owes the most, collected and given in the last 30 days, longest without paying, total unpaid for 30 days or more |
 | N/A | Note shortcuts | Six words to tap into the note |
-| N/A | Backup file and a sample shop | A JSON backup to download; a sample shop in one tap |
+| N/A | Backup file and a sample shop | A JSON backup to download; a sample shop in one tap, offered at the top of every view while the shop is empty |
 | N/A | Chat-style layout | Quick entry as one bar at the bottom with a "+" menu of every action; a right panel on wide screens |
 | N/A | Works offline after one visit | Yes; fonts and the QR library come from the site itself |
 | N/A | Backup reminder | After 7 days with entries and no backup, a notice on the home screen with "Backup now"; "Last backup: {date}" in Shop settings |

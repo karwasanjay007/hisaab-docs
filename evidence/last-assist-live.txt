@@ -9,7 +9,7 @@ PASS phone: Overview is marked as the current view
 PASS phone: pressing Customers opens it and says "Customers"
 PASS phone: Overview comes back, at the top
 PASS phone: the skip link is on screen when it has the focus | {"x":0,"y":56,"width":44,"height":44}
-PASS phone: Enter on the skip link puts the focus on the ledger
+PASS phone: Enter on the skip link puts the focus on the ledger (the Customers card)
 PASS phone: a click does the same and leaves the address alone
 PASS phone: the question stays, and a line under it names the name no customer has | No customer matches "Sunita".
 PASS phone: and a button offers to add that customer | Add a customer: Sunita
@@ -28,7 +28,7 @@ PASS desktop: Overview is marked as the current view
 PASS desktop: pressing Customers opens it and says "Customers"
 PASS desktop: Overview comes back, at the top
 PASS desktop: the skip link is on screen when it has the focus | {"x":248,"y":64,"width":44,"height":44}
-PASS desktop: Enter on the skip link puts the focus on the ledger
+PASS desktop: Enter on the skip link puts the focus on the ledger (the Customers card)
 PASS desktop: a click does the same and leaves the address alone
 PASS desktop: the question stays, and a line under it names the name no customer has | No customer matches "Sunita".
 PASS desktop: and a button offers to add that customer | Add a customer: Sunita

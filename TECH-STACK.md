@@ -1,6 +1,6 @@
 # Hisaab: tech stack
 
-This page describes version 1.5.4, the version on the live link.
+This page describes version 1.5.5, the version on the live link.
 
 Hisaab is plain HTML, CSS and JavaScript served as static files. There is no server of its own and no database.
 A shop's notebook belongs to one owner and sits in one pocket: it has to open at once on a cheap phone, work

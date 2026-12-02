@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.4.1 | Today's version, on the live link | This branch, `main` |
+| 1.5.5.1 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -24,9 +24,34 @@ What today's version has that the first release did not:
 | Offline | All twelve languages, the fonts and the QR library kept from the first visit, and the screenshot reader after its first use |
 | Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
-| The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it |
+| The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it; it lands on the Customers card with a focus ring |
+| An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action |
 
 The entries below are newest first.
+
+## Version 1.5.5.1 (2 December 2026)
+
+- On a phone, "Hisaab" and the shop name sit on one centre line in the top bar.
+- The quick-entry dock is solid, so nothing on the page peeks around it.
+- On wider screens the toast ("Shop loaded. Undo") sits above the quick-entry bar.
+
+## Version 1.5.5.0 (2 December 2026)
+
+After a review that never loaded data, added on top; nothing removed (`reach.js`, `reach.css`):
+
+- While the shop has no customers, a line at the top of every view reads "This shop is empty. Load the sample shop
+  to see the ledger with 8 customers, or add your own." with a "Load sample shop" button and an "Add a customer"
+  link, in English, Hindi and Telugu. It goes as soon as there is a customer. On the home card "Load sample shop" is
+  now the filled amber button and "Add your first customer" is outlined.
+- A quick entry on an empty shop that names a customer the shop does not have brings its message into view and
+  offers "Load sample shop and fill" beside "Add a customer: {name}".
+- The shop-file box `#import-box` has a visible label. The shop name field in Shop settings is now
+  `#shop-name-input` (it was `#shop-input`).
+- The skip link moves the focus to the Customers card (`#sec-customers`), scrolls it into view and shows a focus
+  ring for about 2 seconds. It was: the focus moved to the ledger without scrolling.
+- Placeholders in the dark theme meet a contrast of 4.5 to 1 (they were about 3.1 to 1).
+- The offline cache keeps its name, `hisaab-v24`, and now lists `reach.js` and `reach.css`.
+- New test `tests/review-dec2.mjs`, 120 checks at 375 and 1280 px, light and dark.
 
 ## Version 1.5.4.1 (1 December 2026)
 

@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.4, the version on the live link.
+This page describes version 1.5.5, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -21,17 +21,17 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
-| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 31 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 34 |
+| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 32 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 38 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
-| [E11 Layout and themes](#e11-layout-and-themes) | 6 | 26 |
+| [E11 Layout and themes](#e11-layout-and-themes) | 6 | 29 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 25 |
-| **Total** | **78** | **314** |
+| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 26 |
+| **Total** | **78** | **323** |
 
-67 of the 312 criteria are checked by hand; the rest name the script that checks them.
+69 of the 323 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -232,7 +232,7 @@ As a shop owner I see who owes the most first, so that I know whom to speak to.
 |---|---|---|---|---|
 | AC-E4.F3.1 | Several customers owe | I look at the customer list | Those who owe come first, the largest balance at the top, with the badge "Owes the most" on the first | `tests/sweep.mjs` |
 | AC-E4.F3.2 | The list is showing | I look at a row | It shows the name, the phone, the number of entries, the balance and a WhatsApp reminder button | `tests/check.mjs` |
-| AC-E4.F3.3 | The shop is empty | I open the app | The list reads "No customers yet. Add your first customer, or load the sample shop to look around." with "Add your first customer" and "Load sample shop" | `tests/guard.mjs` |
+| AC-E4.F3.3 | The shop is empty | I open the app | The list reads "No customers yet. Add your first customer, or load the sample shop to look around." with "Add your first customer" (outlined) and "Load sample shop" (the filled amber button) | `tests/guard.mjs`, `tests/brand.mjs` |
 | AC-E4.F3.4 | The app is open on a phone or a desktop | The first screen shows | The customer list is on the first screen, above the quick-entry pill | `tests/phone-ledger.mjs`, `tests/desk-ledger.mjs` |
 
 ### E4.F4 The overdue rule
@@ -473,6 +473,7 @@ As a shop owner I am offered to add a customer the line names, so that a new cus
 | AC-E7.F5.1 | No customer is called Sunita | I send "Sunita 500 udhaar" | Under the question a line reads 'No customer matches "Sunita".' with the button "Add a customer: Sunita" | `tests/assist.mjs` |
 | AC-E7.F5.2 | The button is showing | I press it | "Add a customer" opens with the name filled and the cursor in the phone box | `tests/assist.mjs` |
 | AC-E7.F5.3 | I have added her | I send the same line again | The form is filled: "Filled: Sunita, gave ₹500. Check it, then press Save entry." | `tests/assist.mjs` |
+| AC-E7.F5.4 | The shop has no customers | I send a line that names a customer, such as "Sunita 500 udhaar" | The message is brought into view and, beside "Add a customer: Sunita", a "Load sample shop and fill" button loads the sample shop and then fills the form from the same line | `tests/review-dec2.mjs` |
 
 ### E7.F6 Voice input
 
@@ -513,6 +514,7 @@ As the shop owner, I want to load a shop from a file so that I can move my ledge
 | AC-E8.F1.3 | A shop was loaded | The page is opened again | The loaded shop is still there | `tests/check.mjs` |
 | AC-E8.F1.4 | The owner presses "Choose file" | A .json, .csv or .txt file is picked | Its text is loaded in the same way as pasted text | checked by hand |
 | AC-E8.F1.5 | Thirty different generated shops, one after another | Each is loaded | Every customer's balance and the total match the figures worked out from the file | `tests/sweep.mjs` |
+| AC-E8.F1.6 | The Shop file view, in any language | The paste box `#import-box` is shown | It has a visible label, "Paste a shop file (JSON, the format of the sample) and press Load", in the chosen language; `#import-box` and `#import-go` keep their ids | `tests/review-dec2.mjs` |
 
 ### E8.F2 A file that cannot be loaded
 
@@ -574,10 +576,13 @@ As the shop owner, I want to look around with a sample and then name my own shop
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E8.F7.1 | A first visit | The app opens | The shop is "My shop" with no customers; the Customers card offers "Add your first customer" and "Load sample shop" | checked by hand |
+| AC-E8.F7.1 | A first visit | The app opens | The shop is "My shop" with no customers; a line at the top of the view says the shop is empty, and the Customers card offers "Add your first customer" and "Load sample shop" | checked by hand |
 | AC-E8.F7.2 | An empty shop, or the Shop file view | The owner presses "Load sample shop" | "Lakshmi Provision Store (fictional)" loads with 8 customers and 38 entries, with "Undo" offered as for any load | `tests/guard.mjs` |
-| AC-E8.F7.3 | Shop settings | The owner types a "Shop name" and presses "Save settings" | "Settings saved." shows and the top bar carries the new name | checked by hand |
+| AC-E8.F7.3 | Shop settings | The owner types a "Shop name" (the field `#shop-name-input`) and presses "Save settings" | "Settings saved." shows and the top bar carries the new name | checked by hand |
 | AC-E8.F7.4 | Shop settings, "Shop UPI ID (for pay links)" | A value that is not of the form name@bank is saved | "Enter a UPI ID like shopname@okbank, or leave it empty." shows and the old value stays | `tests/gaps.mjs` |
+| AC-E8.F7.5 | The shop has no customers | Any view is shown | A line at the top reads "This shop is empty. Load the sample shop to see the ledger with 8 customers, or add your own." with a "Load sample shop" button and an "Add a customer" link, also in Hindi and Telugu; it goes as soon as there is a customer | `tests/review-dec2.mjs` |
+| AC-E8.F7.6 | That line is showing | The owner presses its "Load sample shop" | The sample shop loads exactly as with "Load sample shop" on the Customers card | `tests/review-dec2.mjs` |
+| AC-E8.F7.7 | Shop settings | The shop name field is looked for | It is `#shop-name-input` | `tests/review-dec2.mjs`, `tests/guard.mjs` |
 
 ### E8.F8 A reminder to make a backup
 
@@ -721,6 +726,7 @@ As a shop owner at the counter, I want my customers on the first screen of my ph
 | AC-E11.F1.2 | The strip under the total | It is read | It shows three figures, "Customers", "Overdue" and "Collected, last 30 days", and a "…" button named "Show the full overview" that unfolds the four summary tiles | `tests/review-fixes.mjs` |
 | AC-E11.F1.3 | Phones of 360, 375, 390 and 412 px, light and dark | Each view is shown | Nothing scrolls sideways | `tests/phone-ledger.mjs`, `tests/phone-import.mjs` |
 | AC-E11.F1.4 | A phone | The top bar is shown | It keeps the brand, the language button and the light or dark button; the language box is drawn as an icon button | checked by hand |
+| AC-E11.F1.5 | A phone | The top bar and the quick-entry dock are shown | "Hisaab" and the shop name sit on one centre line, and the dock is solid, so nothing on the page peeks around it | checked by hand |
 
 ### E11.F2 The quick-entry pill
 
@@ -732,6 +738,7 @@ As a shop owner, I want to record a sale in one line so that the queue does not 
 | AC-E11.F2.2 | "Sunita 500 udhaar" is typed in the pill | The send arrow is pressed | The entry is filled and saved in one step and the customer's balance goes up by 500 | `tests/phone-ledger.mjs` |
 | AC-E11.F2.3 | The box is empty | The send arrow is pressed | Nothing is saved; the cursor goes to the box | checked by hand |
 | AC-E11.F2.4 | A screen 768 px or wider | The overview is shown | The same pill sits at the bottom of the screen, as wide as the customer list and lined up with it | `tests/desk-ledger.mjs` |
+| AC-E11.F2.5 | A screen 768 px or wider | A message such as "Shop loaded." with "Undo" shows | It sits above the quick-entry bar, not on top of it | checked by hand |
 
 ### E11.F3 The "+" menu
 
@@ -767,6 +774,7 @@ As a shop owner, I want a light screen in a bright shop and a dark one at night.
 | AC-E11.F5.2 | The light or dark button in the top bar | It is pressed | The theme switches, the button says which theme is on ("Dark theme on" or "Light theme on"), and the choice is kept for the next visit | `tests/assist.mjs` |
 | AC-E11.F5.3 | Either theme | Text on the overview and on a customer page is measured | Each text and its background meet a contrast of 4.5 to 1, or 3 to 1 for large text | `tests/check.mjs` |
 | AC-E11.F5.4 | Either theme | States reached by acting are measured: messages, the edit mode, the QR card, a pressed button | They meet the same contrast | `tests/contrast.mjs` |
+| AC-E11.F5.5 | The dark theme | The placeholder text in a field is measured | It meets a contrast of 4.5 to 1 or more | `tests/review-dec2.mjs` |
 
 ### E11.F6 The brand look and tap sizes
 
@@ -922,10 +930,11 @@ As someone who does not use a mouse or cannot see the screen, I want to reach an
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E14.F6.1 | The page has just opened | Tab is pressed, then Enter on "Skip to the ledger" | The focus moves to the main content | `tests/assist.mjs` |
+| AC-E14.F6.1 | The page has just opened | Tab is pressed, then Enter on "Skip to the ledger" | The focus moves to the Customers card (`#sec-customers`) | `tests/assist.mjs` |
 | AC-E14.F6.2 | The "+" button, the send arrow and the "…" button | A screen reader reads them | They are named "More actions", "Send and save the entry" and "Show the full overview" | `tests/local-assets.mjs` |
 | AC-E14.F6.3 | A quick entry is sent from the pill | The result message fades from view | Its text stays available to a screen reader | checked by hand |
-| AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands, the focus moves to the ledger, the page does not scroll, and nothing shows | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
+| AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands and the focus moves to the Customers card, as for Enter | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
+| AC-E14.F6.5 | "Skip to the ledger" | It is clicked, or Enter is pressed on it | The Customers card is scrolled into view (smoothly unless reduced motion is set) and a focus ring shows on it for about 2 seconds | `tests/review-dec2.mjs` |
 
 ### E14.F7 The maker's mark
 

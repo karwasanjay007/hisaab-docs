@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.4.1, the version on the live link.
+This page describes version 1.5.5.1, the version on the live link.
 
 ## Status
 
@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 36 end in
+[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 37 end in
 a pass.
 
 ### The specification
@@ -64,13 +64,14 @@ a pass.
 | Test | What it covers | Result |
 | --- | --- | --- |
 | `phone-ledger` | The chat-style layout at four phone sizes | All pass, 147 checks |
-| `desk-ledger` | The chat-style layout from 768 px up | All pass, 149 checks |
+| `desk-ledger` | The chat-style layout from 768 px up | All pass, 151 checks |
 | `phone-import` | Nothing scrolls sideways at 375 px; a shop file without entries loads | All pass, 12 checks |
 | `addons-width` | No sideways scroll with profile and shops, three languages, both themes | All pass, 54 checks |
 | `layout` | The layout in every language and width | All pass, 7 checks |
 | `nav` | Every navigation item opens its own view | All pass |
 | `brand` | The look at 375 and 1280 px, light and dark; text size; tap targets | All pass, 184 checks |
 | `review-fixes` | Search box, labels under the total, Record label, no demo UPI notice beside the reminders | All pass, 94 checks |
+| `review-dec2` | An empty shop on every view, quick entry on an empty shop, the shop-file label and `#shop-name-input`, the skip link landing on the Customers card, placeholders in dark mode, at 375 and 1280 px, light and dark | All pass, 120 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
 [the epics](docs/epics.md).

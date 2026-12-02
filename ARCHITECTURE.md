@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.5.4, the version on the live link.
+This page describes version 1.5.5, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -85,7 +85,8 @@ the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.j
 | `names.js` | A customer's name written in the script of the nine newer languages. It sets `Hisaab.nameIn`, which `app.js` calls |
 | `sendways.js` | "Other ways to send" a reminder (SMS, choose a contact, copy), the sample number note. Hook: `render` |
 | `wacheck.js` | The WhatsApp check of a customer's number. Hooks: `render`, `imported` |
-| `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
+| `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus to the Customers card, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
+| `reach.js`, `reach.css` | The empty-shop line at the top of every view (`#reach-empty`) with "Load sample shop" and "Add a customer"; on an empty shop, quick entry's message brought into view with "Load sample shop and fill"; the visible label of the shop-file box; on a phone the one-line top bar and the solid quick-entry dock; the toast above the quick-entry bar. Hook: `render` |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, whole rupees. Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
 | `backup.js`, `backup.css` | The backup reminder: the notice at the end of the Customers card, "Last backup" under the export buttons, the key `hisaab.backup`. Hooks: `render`, `export` |
@@ -117,7 +118,7 @@ caches are deleted when a new worker takes over, except the reader's cache `hisa
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
   uses the last copy when the network fails. A page request with no copy gets `index.html`.
-- On install it precaches 61 entries: the page, `pay.html`, every script and style sheet in the table above,
+- On install it precaches 63 entries: the page, `pay.html`, every script and style sheet in the table above,
   `sample-data.json`, the manifest, the two SVG files, `vendor/qrcode.min.js`, `fonts/fonts.css`, the 16
   font files and the 12 `i18n/` files, so every language works offline from the first visit.
 - The screenshot reader (Tesseract.js, its worker, its core and its language data, from `cdn.jsdelivr.net`)
@@ -154,8 +155,10 @@ caches are deleted when a new worker takes over, except the reader's cache `hisa
 
 ## Accessibility
 
-A skip link moves the focus to the ledger. It shows at the top on keyboard focus; at rest, where the browser can
-anchor it, it is a transparent 44 px square over the ledger's top corner, so a pointer can click it too. `assist.js` says in a hidden status line which theme is on and
+A skip link moves the focus to the Customers card (`#sec-customers`), scrolls it into view (smoothly unless
+reduced motion is set) and shows a focus ring there for about 2 seconds. It shows at the top on keyboard focus;
+at rest, where the browser can anchor it, it is a transparent 44 px square over the ledger's top corner, so a
+pointer can click it too. In the dark theme, placeholders meet a contrast of 4.5 to 1. `assist.js` says in a hidden status line which theme is on and
 which view has opened. The "+" menu is a menu for assistive tools, with arrow keys, Home, End and Escape.
 The app follows the device's light or dark setting until the owner chooses, and respects reduced motion.
 
