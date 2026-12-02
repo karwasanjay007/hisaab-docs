@@ -1,3 +1,4 @@
+base=https://hisaab-hazel.vercel.app/
 PASS 375 light: no name typed: the question is unchanged | Which customer? Say the name, for example: Sunita 500 udhaar.
 PASS 375 light: no name typed: "Load sample shop" under the question | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","load":"Load sample shop","fill":false}
 PASS 375 light: the button is easy to tap and nothing scrolls sideways | {"h":48,"w":180,"sx":true}
