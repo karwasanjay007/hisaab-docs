@@ -1,0 +1,25 @@
+PASS 375 light: no name typed: the question is unchanged | Which customer? Say the name, for example: Sunita 500 udhaar.
+PASS 375 light: no name typed: "Load sample shop" under the question | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","load":"Load sample shop","fill":false}
+PASS 375 light: the button is easy to tap and nothing scrolls sideways | {"h":48,"w":180,"sx":true}
+PASS 375 light: the button loads the sample shop (11820) and goes | {"n":8,"total":"₹11,820 11820","gone":true}
+PASS 375 light: with customers, no load button appears
+PASS 375 light: no page error | 
+PASS 375 dark: no name typed: the question is unchanged | Which customer? Say the name, for example: Sunita 500 udhaar.
+PASS 375 dark: no name typed: "Load sample shop" under the question | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","load":"Load sample shop","fill":false}
+PASS 375 dark: the button is easy to tap and nothing scrolls sideways | {"h":48,"w":180,"sx":true}
+PASS 375 dark: the button loads the sample shop (11820) and goes | {"n":8,"total":"₹11,820 11820","gone":true}
+PASS 375 dark: with customers, no load button appears
+PASS 375 dark: no page error | 
+PASS 1280 light: no name typed: the question is unchanged | Which customer? Say the name, for example: Sunita 500 udhaar.
+PASS 1280 light: no name typed: "Load sample shop" under the question | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","load":"Load sample shop","fill":false}
+PASS 1280 light: the button is easy to tap and nothing scrolls sideways | {"h":48,"w":180,"sx":true}
+PASS 1280 light: the button loads the sample shop (11820) and goes | {"n":8,"total":"₹11,820 11820","gone":true}
+PASS 1280 light: with customers, no load button appears
+PASS 1280 light: no page error | 
+PASS 1280 dark: no name typed: the question is unchanged | Which customer? Say the name, for example: Sunita 500 udhaar.
+PASS 1280 dark: no name typed: "Load sample shop" under the question | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","load":"Load sample shop","fill":false}
+PASS 1280 dark: the button is easy to tap and nothing scrolls sideways | {"h":48,"w":180,"sx":true}
+PASS 1280 dark: the button loads the sample shop (11820) and goes | {"n":8,"total":"₹11,820 11820","gone":true}
+PASS 1280 dark: with customers, no load button appears
+PASS 1280 dark: no page error | 
+ALL PASS 24

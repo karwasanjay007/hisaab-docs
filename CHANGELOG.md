@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.5.1 | Today's version, on the live link | This branch, `main` |
+| 1.5.5.2 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -28,6 +28,11 @@ What today's version has that the first release did not:
 | An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action |
 
 The entries below are newest first.
+
+## Version 1.5.5.2 (2 December 2026)
+
+- A quick entry on an empty shop that names no customer, such as "500 udhaar", keeps the question "Which
+  customer?" and shows a "Load sample shop" button under it; the button loads the sample shop and then goes.
 
 ## Version 1.5.5.1 (2 December 2026)
 

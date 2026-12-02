@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.5.1, the version on the live link.
+This page describes version 1.5.5.2, the version on the live link.
 
 ## Status
 
@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 37 end in
+[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 38 end in
 a pass.
 
 ### The specification
@@ -72,6 +72,7 @@ a pass.
 | `brand` | The look at 375 and 1280 px, light and dark; text size; tap targets | All pass, 184 checks |
 | `review-fixes` | Search box, labels under the total, Record label, no demo UPI notice beside the reminders | All pass, 94 checks |
 | `review-dec2` | An empty shop on every view, quick entry on an empty shop, the shop-file label and `#shop-name-input`, the skip link landing on the Customers card, placeholders in dark mode, at 375 and 1280 px, light and dark | All pass, 120 checks |
+| `review-dec3` | Quick entry on an empty shop with no name typed: "Load sample shop" under the question loads the sample, at 375 and 1280 px, light and dark | All pass, 24 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
 [the epics](docs/epics.md).

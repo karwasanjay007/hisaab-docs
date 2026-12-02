@@ -21,7 +21,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
-| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 32 |
+| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 33 |
 | [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 38 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
@@ -29,9 +29,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 26 |
-| **Total** | **78** | **323** |
+| **Total** | **78** | **324** |
 
-69 of the 323 criteria are checked by hand; the rest name the script that checks them.
+69 of the 324 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -474,6 +474,7 @@ As a shop owner I am offered to add a customer the line names, so that a new cus
 | AC-E7.F5.2 | The button is showing | I press it | "Add a customer" opens with the name filled and the cursor in the phone box | `tests/assist.mjs` |
 | AC-E7.F5.3 | I have added her | I send the same line again | The form is filled: "Filled: Sunita, gave ₹500. Check it, then press Save entry." | `tests/assist.mjs` |
 | AC-E7.F5.4 | The shop has no customers | I send a line that names a customer, such as "Sunita 500 udhaar" | The message is brought into view and, beside "Add a customer: Sunita", a "Load sample shop and fill" button loads the sample shop and then fills the form from the same line | `tests/review-dec2.mjs` |
+| AC-E7.F5.5 | The shop has no customers | I send a line that names no customer, such as "500 udhaar" | The question "Which customer?" stays and a "Load sample shop" button under it loads the sample shop (total 11,820), then goes; once the shop has customers it no longer appears | `tests/review-dec3.mjs` |
 
 ### E7.F6 Voice input
 
