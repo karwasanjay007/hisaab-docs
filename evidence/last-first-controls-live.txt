@@ -1,0 +1,77 @@
+PASS 375 light: the shop starts empty
+PASS 375 light: "Load sample shop" is control 6 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Show the full overview | Load sample shop | Add a customer
+PASS 375 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
+PASS 375 light: no page error | 
+PASS 375 dark: the shop starts empty
+PASS 375 dark: "Load sample shop" is control 6 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Show the full overview | Load sample shop | Add a customer
+PASS 375 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
+PASS 375 dark: no page error | 
+PASS 768 light: the shop starts empty
+PASS 768 light: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Speak the entry
+PASS 768 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
+PASS 768 light: no page error | 
+PASS 768 dark: the shop starts empty
+PASS 768 dark: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Speak the entry
+PASS 768 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
+PASS 768 dark: no page error | 
+PASS 1024 light: the shop starts empty
+PASS 1024 light: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1024 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1024 light: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1024 light: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1024 light: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1024 light: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1024 light: after a reload the shop is kept and the button stays away
+PASS 1024 light: no page error | 
+PASS 1024 dark: the shop starts empty
+PASS 1024 dark: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1024 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1024 dark: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1024 dark: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1024 dark: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1024 dark: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1024 dark: after a reload the shop is kept and the button stays away
+PASS 1024 dark: no page error | 
+PASS 1280 light: the shop starts empty
+PASS 1280 light: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1280 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1280 light: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1280 light: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1280 light: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1280 light: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1280 light: after a reload the shop is kept and the button stays away
+PASS 1280 light: no page error | 
+PASS 1280 dark: the shop starts empty
+PASS 1280 dark: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1280 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1280 dark: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1280 dark: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1280 dark: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1280 dark: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1280 dark: after a reload the shop is kept and the button stays away
+PASS 1280 dark: no page error | 
+PASS 1440 light: the shop starts empty
+PASS 1440 light: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1440 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1440 light: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1440 light: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1440 light: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1440 light: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1440 light: after a reload the shop is kept and the button stays away
+PASS 1440 light: no page error | 
+PASS 1440 dark: the shop starts empty
+PASS 1440 dark: "Load sample shop" is control 4 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Load sample shop | Record | Switch light or dark | Overview
+PASS 1440 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":true,"side":0,"hash":""}
+PASS 1440 dark: the top bar fits: no overlap, 44 px, the label whole | {"over":false,"h":44,"cut":false}
+PASS 1440 dark: the button is in hi and the bar still fits | {"t":"नमूना दुकान लोड करें","side":0}
+PASS 1440 dark: the button is in te and the bar still fits | {"t":"నమూనా షాప్ లోడ్ చేయండి","side":0}
+PASS 1440 dark: one click: 8 customers, 11,820, on Overview, and the button goes | {"n":8,"total":"₹11,820 11820","top":false,"side":0,"hash":"#/"}
+PASS 1440 dark: after a reload the shop is kept and the button stays away
+PASS 1440 dark: no page error | 
+PASS 1280 #top-load-sample: "Sunita 500 udhaar" typed first is filled for Sunita Devi after the sample loads, nothing saved | {"old":false,"who":"Sunita Devi · 9000000102","amount":"500","total":"₹11,820 11820","add":false}
+PASS 1280 #reach-load-sample: "Sunita 500 udhaar" typed first is filled for Sunita Devi after the sample loads, nothing saved | {"old":false,"who":"Sunita Devi · 9000000102","amount":"500","total":"₹11,820 11820","add":false}
+PASS 375 #reach-load-sample: "Sunita 500 udhaar" typed first is filled for Sunita Devi after the sample loads, nothing saved | {"old":false,"who":"Sunita Devi · 9000000102","amount":"500","total":"₹11,820 11820","add":false}
+PASS 1280 #load-sample-home: "Sunita 500 udhaar" typed first is filled for Sunita Devi after the sample loads, nothing saved | {"old":false,"who":"Sunita Devi · 9000000102","amount":"500","total":"₹11,820 11820","add":false}
+PASS adding the first customer by hand also takes the button away
+PASS Ravi added by hand, Rs 250 on credit: the balance reads 250 | ₹250
+ALL PASS (76 checks)

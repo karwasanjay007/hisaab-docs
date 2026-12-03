@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.5.2, the version on the live link.
+This page describes version 1.5.6.0, the version on the live link.
 
 ## Status
 
@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 38 end in
+[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 39 end in
 a pass.
 
 ### The specification
@@ -73,11 +73,15 @@ a pass.
 | `review-fixes` | Search box, labels under the total, Record label, no demo UPI notice beside the reminders | All pass, 94 checks |
 | `review-dec2` | An empty shop on every view, quick entry on an empty shop, the shop-file label and `#shop-name-input`, the skip link landing on the Customers card, placeholders in dark mode, at 375 and 1280 px, light and dark | All pass, 120 checks |
 | `review-dec3` | Quick entry on an empty shop with no name typed: "Load sample shop" under the question loads the sample, at 375 and 1280 px, light and dark | All pass, 24 checks |
+| `first-controls` | "Load sample shop" early on the page at five widths, light and dark; the top bar's button in three languages; words typed before loading filled afterwards; a first customer still starts at ₹0 | All pass, 76 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
 [the epics](docs/epics.md).
 
 ## Screens from the live link
+
+Each requirement with its expected result, the figures the page showed and a screen is in
+[the test results](TEST-RESULTS.md). The screens below follow a first visit.
 
 Taken from the live link with `tests/screens-live.mjs` in the app repository, with `?today=2026-11-15`; each step is also
 checked by the tests above.

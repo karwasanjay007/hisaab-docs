@@ -12,15 +12,16 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.5.2 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
-| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 37 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
+| Versions | 1.5.6.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 39 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
+| Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
 ## Try it in two minutes
 
 Open https://hisaab-hazel.vercel.app on a phone or a computer. No sign-in is asked for.
 
 1. **Load the sample shop.** A first visit shows an empty shop called "My shop", and a line at the top of every
-   view says the shop is empty. Press **Load sample shop** in that line or under Customers. The shop name
+   view says the shop is empty. Press **Load sample shop** in that line, under Customers or, on a wide screen, in the top bar. The shop name
    becomes "Lakshmi Provision Store (fictional)" and eight customers appear, with the message "Shop loaded." and an **Undo**.
 2. **See the total and who is overdue.** **Total outstanding** at the top reads ₹11,820. Sunita Devi carries the
    badge "Owes the most" (₹3,470). Open **Overdue**: everyone who owes is listed, longest without paying first,
@@ -98,6 +99,7 @@ Each feature with its acceptance criteria and the test that proves it is in [the
 | --- | --- |
 | [PRD.md](PRD.md) | Who it is for, the problem, the requirements, what is out of scope |
 | [SPEC-CHECK.md](SPEC-CHECK.md) | Each requirement of the specification, whether it is met and the test that shows it |
+| [TEST-RESULTS.md](TEST-RESULTS.md) | Each requirement done on the live link: what was expected, what the page showed, the screen |
 | [REPORT.md](REPORT.md) | The latest results on the live link, known limits, what was not tested |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | The parts, the files, hosting, offline |
 | [TECH-STACK.md](TECH-STACK.md) | Each technology chosen, why, and what it costs |

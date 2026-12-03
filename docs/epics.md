@@ -1,12 +1,13 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.5, the version on the live link.
+This page describes version 1.5.6, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
 does (When) and what must happen (Then). The last column names the test that proves the row. Tests are plain
 scripts in the `tests/` folder of the code; "checked by hand" means the row was tried on the live link and no
 script covers it. `tests/seed.mjs` is a helper the tests share, not a test, and `tests/screens-live.mjs` takes the screens in the report.
+`tests/results-md.mjs` writes [the test results](../TEST-RESULTS.md), and `tests/short-visit.mjs` lists what a visitor sees in a first short visit.
 
 How to run the tests is in [the implementation plan](../IMPLEMENTATION-PLAN.md#test-it); the latest results on
 the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
@@ -21,17 +22,17 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
-| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 33 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 38 |
+| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 34 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 39 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 29 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 26 |
-| **Total** | **78** | **324** |
+| **Total** | **78** | **326** |
 
-69 of the 324 criteria are checked by hand; the rest name the script that checks them.
+69 of the 326 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -475,6 +476,7 @@ As a shop owner I am offered to add a customer the line names, so that a new cus
 | AC-E7.F5.3 | I have added her | I send the same line again | The form is filled: "Filled: Sunita, gave ₹500. Check it, then press Save entry." | `tests/assist.mjs` |
 | AC-E7.F5.4 | The shop has no customers | I send a line that names a customer, such as "Sunita 500 udhaar" | The message is brought into view and, beside "Add a customer: Sunita", a "Load sample shop and fill" button loads the sample shop and then fills the form from the same line | `tests/review-dec2.mjs` |
 | AC-E7.F5.5 | The shop has no customers | I send a line that names no customer, such as "500 udhaar" | The question "Which customer?" stays and a "Load sample shop" button under it loads the sample shop (total 11,820), then goes; once the shop has customers it no longer appears | `tests/review-dec3.mjs` |
+| AC-E7.F5.6 | The shop has no customers and I have sent "Sunita 500 udhaar" | I load the sample shop with any "Load sample shop" button | The line is read again: Sunita Devi and 500 are filled, 'No customer matches "Sunita".' is gone and nothing is saved | `tests/first-controls.mjs` |
 
 ### E7.F6 Voice input
 
@@ -584,6 +586,7 @@ As the shop owner, I want to look around with a sample and then name my own shop
 | AC-E8.F7.5 | The shop has no customers | Any view is shown | A line at the top reads "This shop is empty. Load the sample shop to see the ledger with 8 customers, or add your own." with a "Load sample shop" button and an "Add a customer" link, also in Hindi and Telugu; it goes as soon as there is a customer | `tests/review-dec2.mjs` |
 | AC-E8.F7.6 | That line is showing | The owner presses its "Load sample shop" | The sample shop loads exactly as with "Load sample shop" on the Customers card | `tests/review-dec2.mjs` |
 | AC-E8.F7.7 | Shop settings | The shop name field is looked for | It is `#shop-name-input` | `tests/review-dec2.mjs`, `tests/guard.mjs` |
+| AC-E8.F7.8 | The shop has no customers and the window is 1024 px wide or more | Any view is shown | "Load sample shop" is also in the top bar, in English, Hindi or Telugu; one press shows the sample shop on Overview (8 customers, total 11,820) and the button goes | `tests/first-controls.mjs` |
 
 ### E8.F8 A reminder to make a backup
 
@@ -798,7 +801,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v24`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v25`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline

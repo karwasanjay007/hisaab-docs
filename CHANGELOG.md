@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.5.2 | Today's version, on the live link | This branch, `main` |
+| 1.5.6.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -25,9 +25,19 @@ What today's version has that the first release did not:
 | Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it; it lands on the Customers card with a focus ring |
-| An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action |
+| An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action; on a wide screen the same button is in the top bar |
 
 The entries below are newest first.
+
+## Version 1.5.6.0 (3 December 2026)
+
+- On a screen 1024 px wide or more, "Load sample shop" is also in the top bar while the shop has no customers, in
+  English, Hindi and Telugu. One press shows the sample shop on Overview, and the button goes.
+- Words typed in quick entry on an empty shop are read again once the sample shop is loaded, whichever button loaded
+  it: "Sunita 500 udhaar" fills the form for Sunita Devi, and "No customer matches" no longer stays on the screen.
+  Nothing is saved until "Save entry" is pressed.
+- [Test results](TEST-RESULTS.md): each requirement done on the live link, with the figures the page showed and a screen.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v25`).
 
 ## Version 1.5.5.2 (2 December 2026)
 

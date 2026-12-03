@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.5.5, the version on the live link.
+This page describes version 1.5.6, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -86,7 +86,7 @@ the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.j
 | `sendways.js` | "Other ways to send" a reminder (SMS, choose a contact, copy), the sample number note. Hook: `render` |
 | `wacheck.js` | The WhatsApp check of a customer's number. Hooks: `render`, `imported` |
 | `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus to the Customers card, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
-| `reach.js`, `reach.css` | The empty-shop line at the top of every view (`#reach-empty`) with "Load sample shop" and "Add a customer"; on an empty shop, quick entry's message brought into view with "Load sample shop and fill", or "Load sample shop" when no name was typed; the visible label of the shop-file box; on a phone the one-line top bar and the solid quick-entry dock; the toast above the quick-entry bar. Hook: `render` |
+| `reach.js`, `reach.css` | The empty-shop line at the top of every view (`#reach-empty`) with "Load sample shop" and "Add a customer"; on an empty shop, quick entry's message brought into view with "Load sample shop and fill", or "Load sample shop" when no name was typed; "Load sample shop" in the top bar from 1024 px while the shop is empty (`#top-load-sample`); words typed before the sample was loaded read again after it; the visible label of the shop-file box; on a phone the one-line top bar and the solid quick-entry dock; the toast above the quick-entry bar. Hook: `render` |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, whole rupees. Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
 | `backup.js`, `backup.css` | The backup reminder: the notice at the end of the Customers card, "Last backup" under the export buttons, the key `hisaab.backup`. Hooks: `render`, `export` |
@@ -113,7 +113,7 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v24`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v25`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and

@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.5.5, the version on the live link.
+This page describes version 1.5.6, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -45,7 +45,8 @@ A new owner opens Hisaab for the first time and wants to see a working ledger be
 2. The home screen reads the saved theme, language and shop from the browser.
 3. Nothing is saved yet, so it starts an empty shop named "My shop".
 4. The screen says "No customers yet. Add your first customer, or load the sample shop to look around." with
-   the buttons "Add your first customer" and "Load sample shop".
+   the buttons "Add your first customer" and "Load sample shop". On a wide screen "Load sample shop" is also in
+   the top bar.
 5. Once the page has loaded, the service worker is registered, which is what later lets the app open offline.
 6. Tap "Load sample shop".
 7. The sample is fetched from the site itself; a copy inside the app is used if that fails.
