@@ -944,7 +944,7 @@ As someone who does not use a mouse or cannot see the screen, I want to reach an
 | AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands and the focus moves to the Customers card, as for Enter | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
 | AC-E14.F6.5 | "Skip to the ledger" | It is clicked, or Enter is pressed on it | The Customers card is scrolled into view (smoothly unless reduced motion is set) and a focus ring shows on it for about 2 seconds | `tests/review-dec2.mjs` |
 | AC-E14.F6.6 | Any view | The page is read from the top | The status line `#toast` is the first text after "Skip to the ledger"; it is drawn at the bottom of the screen, lets presses through to what is under it, and stays until the next press or key, at most 60 seconds | `tests/review-dec4.mjs` |
-| AC-E14.F6.7 | Any view | "Skip to the ledger", a navigation item for the view already open, the home link, or a link that opens a new tab (the WhatsApp reminder among them) is pressed | The status line says what the press did | `tests/review-dec4.mjs` (TEST-RESULTS s29, s31) |
+| AC-E14.F6.7 | Any view | "Skip to the ledger", a navigation item for the view already open, the home link, or a link that opens a new tab (the WhatsApp reminder among them) is pressed | The status line says what the press did | `tests/review-dec4.mjs` (TEST-RESULTS s29, s31), `tests/phones-live.mjs` |
 
 ### E14.F7 The maker's mark
 

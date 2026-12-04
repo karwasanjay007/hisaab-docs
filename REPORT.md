@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 44 end in
+[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 45 end in
 a pass.
 
 ### The specification
@@ -74,6 +74,7 @@ a pass.
 | `review-dec2` | An empty shop on every view, quick entry on an empty shop, the shop-file label and `#shop-name-input`, the skip link landing on the Customers card, placeholders in dark mode, at 375 and 1280 px, light and dark | All pass, 120 checks |
 | `review-dec3` | Quick entry on an empty shop with no name typed: "Load sample shop" under the question loads the sample, at 375 and 1280 px, light and dark | All pass, 24 checks |
 | `review-dec4` | Each of the first controls says what it did in the status line, still there 3 seconds later; the figures after "Load sample shop"; the paste box and its button on the first screen of an empty shop, one of each; every stable id, at 375 and 1280 px ([checks s29 to s34](TEST-RESULTS.md)) | All pass, 92 checks |
+| `phones-live` | As four phones with touch taps, 320 to 412 px wide: light and dark, the skip link and "Load sample shop" each change the words on the page; the total and the balance of Ravi are on screen and still there after a reload; no sideways scroll; no failed request | All pass, 28 checks |
 | `first-controls` | "Load sample shop" early on the page at five widths, light and dark; the top bar's button in three languages; words typed before loading filled afterwards; a first customer still starts at ₹0 | All pass, 76 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in

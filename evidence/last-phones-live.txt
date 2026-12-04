@@ -1,0 +1,29 @@
+PASS iPhone 14 (chromium, 390 px): a tap on light and dark changes the words | Skip to the ledger Dark theme on Hisaab My shop Language English हिंदी
+PASS iPhone 14 (chromium, 390 px): a tap on the skip link changes the words | Skip to the ledger Skip to the ledger ✓ Customers Hisaab My shop Langu
+PASS iPhone 14 (chromium, 390 px): a tap on Load sample shop gives the figures | Skip to the ledger Shop loaded. 8 Customers · Total outstanding ₹11,82
+PASS iPhone 14 (chromium, 390 px): total and Ravi on screen | ₹11,820 11820 | ₹670
+PASS iPhone 14 (chromium, 390 px): still there after a reload
+PASS iPhone 14 (chromium, 390 px): no sideways scroll | 0
+PASS iPhone 14 (chromium, 390 px): no failed request or error | 
+PASS Pixel 7 (chromium, 412 px): a tap on light and dark changes the words | Skip to the ledger Dark theme on Hisaab My shop Language English हिंदी
+PASS Pixel 7 (chromium, 412 px): a tap on the skip link changes the words | Skip to the ledger Skip to the ledger ✓ Customers Hisaab My shop Langu
+PASS Pixel 7 (chromium, 412 px): a tap on Load sample shop gives the figures | Skip to the ledger Shop loaded. 8 Customers · Total outstanding ₹11,82
+PASS Pixel 7 (chromium, 412 px): total and Ravi on screen | ₹11,820 11820 | ₹670
+PASS Pixel 7 (chromium, 412 px): still there after a reload
+PASS Pixel 7 (chromium, 412 px): no sideways scroll | 0
+PASS Pixel 7 (chromium, 412 px): no failed request or error | 
+PASS Galaxy S9+ (chromium, 320 px): a tap on light and dark changes the words | Skip to the ledger Dark theme on Hisaab Language English हिंदी తెలుగు 
+PASS Galaxy S9+ (chromium, 320 px): a tap on the skip link changes the words | Skip to the ledger Skip to the ledger ✓ Customers Hisaab Language Engl
+PASS Galaxy S9+ (chromium, 320 px): a tap on Load sample shop gives the figures | Skip to the ledger Shop loaded. 8 Customers · Total outstanding ₹11,82
+PASS Galaxy S9+ (chromium, 320 px): total and Ravi on screen | ₹11,820 11820 | ₹670
+PASS Galaxy S9+ (chromium, 320 px): still there after a reload
+PASS Galaxy S9+ (chromium, 320 px): no sideways scroll | 0
+PASS Galaxy S9+ (chromium, 320 px): no failed request or error | 
+PASS iPhone SE (chromium, 320 px): a tap on light and dark changes the words | Skip to the ledger Dark theme on Hisaab Language English हिंदी తెలుగు 
+PASS iPhone SE (chromium, 320 px): a tap on the skip link changes the words | Skip to the ledger Skip to the ledger ✓ Customers Hisaab Language Engl
+PASS iPhone SE (chromium, 320 px): a tap on Load sample shop gives the figures | Skip to the ledger Shop loaded. 8 Customers · Total outstanding ₹11,82
+PASS iPhone SE (chromium, 320 px): total and Ravi on screen | ₹11,820 11820 | ₹670
+PASS iPhone SE (chromium, 320 px): still there after a reload
+PASS iPhone SE (chromium, 320 px): no sideways scroll | 0
+PASS iPhone SE (chromium, 320 px): no failed request or error | 
+ALL PASS (28 checks)
