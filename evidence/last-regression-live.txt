@@ -1,0 +1,39 @@
+brief: exit 0 | ALL PASS
+check:4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
+sweep::0:31: exit 0 | ALL PASS (31 shops)
+sweep::31:61: exit 0 | ALL PASS (30 shops)
+phone-import: exit 0 | ALL PASS (12 checks)
+critic: exit 0 | ALL PASS (14 checks)
+nav: exit 0 | ALL PASS
+final: exit 0 | ALL PASS
+gaps: exit 0 | ALL PASS
+quick: exit 0 | ALL PASS
+voice: exit 0 | ALL PASS (15 checks)
+offline: exit 0 | ALL PASS
+shops: exit 0 | ALL PASS (25 checks)
+profile: exit 0 | ALL PASS (36 checks)
+addons-width: exit 0 | ALL PASS (54 checks)
+contrast: exit 0 | ALL PASS
+customer: exit 0 | ALL PASS (36 checks)
+langs: exit 0 | ALL PASS (25 checks)
+names: exit 0 | ALL PASS (33 checks)
+layout: exit 0 | ALL PASS (7 checks)
+pay: exit 0 | ALL PASS (15 checks)
+sendways: exit 0 | ALL PASS (16 checks)
+wacheck: exit 0 | ALL PASS (19 checks)
+voice-quiet: exit 0 | ALL PASS (11 checks)
+assist: exit 0 | ALL PASS (38 checks)
+review-dec2: exit 0 | ALL PASS (120 checks)
+review-dec3: exit 0 | ALL PASS 24
+first-controls: exit 0 | ALL PASS (76 checks)
+desk-ledger: exit 0 | ALL PASS (151 checks)
+phone-ledger: exit 0 | ALL PASS (147 checks)
+brand: exit 0 | ALL PASS (184 checks)
+guard: exit 0 | ALL PASS (48 checks)
+single: exit 0 | ALL PASS (14 checks)
+review-fixes: exit 0 | ALL PASS (94 checks)
+backup: exit 0 | ALL PASS (29 checks)
+offline-all: exit 0 | ALL PASS (21 checks)
+batch done 08:23:11
+
+[exited with code 0]

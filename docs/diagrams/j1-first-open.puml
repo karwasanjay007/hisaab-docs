@@ -19,7 +19,7 @@ note over S : no account and no server:\nthe shop lives only in this browser
 O -> H : tap "Load sample shop"
 H -> H : fetch sample-data.json from the site itself\n(sample.js is the copy used if that fails)
 H -> S : save "Lakshmi Provision Store (fictional)"
-H --> O : "Loaded Lakshmi Provision Store (fictional):\n8 customers, 38 entries." and "Shop loaded." with "Undo"
+H --> O : "Loaded Lakshmi Provision Store (fictional):\n8 customers, 38 entries." and the status line\n"Shop loaded. 8 Customers · Total outstanding ₹11,820" with "Undo"
 L --> O : "Total outstanding" with the strip "Customers", "Overdue",\n"Collected, last 30 days"; the customer list;\nthe quick entry pill with "+" at the bottom
 note right of L : balance = all credit minus all payments,\nworked out each time, never stored
 opt the screen is 1200 px wide or more

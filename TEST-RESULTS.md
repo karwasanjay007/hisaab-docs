@@ -1,12 +1,12 @@
 # Test results
 
-Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 3 December 2026. **40 of 40 checks hold.**
+Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 4 December 2026. **46 of 46 checks hold.**
 
 Each check was done in a fresh browser on the live link. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
 - [The whole scope](#the-whole-scope): 17 items, each with the checks that show it.
 - [The ledger in twelve languages](#the-ledger-in-twelve-languages).
-- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 14 points, each checked again.
+- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 19 points, each checked again.
 - [Each check with its screen](#each-check-with-its-screen).
 
 To see the same shop yourself, press **Load sample shop** in the app.
@@ -74,6 +74,11 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 | 12 | Entries kept after a reload had not been seen | [Kept after a reload](#kept-after-a-reload) | Holds |
 | 13 | The UPI link, Overdue, search, the CSV file and the amount read from a screenshot had not been seen | [A UPI pay link in the reminder](#a-upi-pay-link-in-the-reminder), [Overdue list](#overdue-list), [Search](#search), [Entries as a CSV file](#entries-as-a-csv-file), [The amount read from a payment screenshot](#the-amount-read-from-a-payment-screenshot) | Holds |
 | 14 | The labels in Hindi and Telugu had not been seen | [The ledger in twelve languages](#the-ledger-in-twelve-languages) | Holds |
+| 15 | After "Load sample shop" the page changed but the figures were not shown | [The figures after "Load sample shop"](#the-figures-after-load-sample-shop) | Holds |
+| 16 | "Skip to the ledger" and Overview showed no change when pressed | [A press says what it did: the skip link](#a-press-says-what-it-did-the-skip-link), [A press says what it did: Overview, already open](#a-press-says-what-it-did-overview-already-open) | Holds |
+| 17 | The light and dark button showed no change when pressed | [A press says what it did: light and dark](#a-press-says-what-it-did-light-and-dark) | Holds |
+| 18 | The paste box was not among the fields of the first screen | [The paste box on the first screen](#the-paste-box-on-the-first-screen) | Holds |
+| 19 | The ids and attributes of the specification are all on the live link | [The ids of the specification](#the-ids-of-the-specification) | Holds |
 
 ## Each check with its screen
 
@@ -324,7 +329,61 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** A visit that loads the sample, saves an entry, opens five screens and changes the language, with every request and the browser log watched
 - **Expected:** No request answered 400 or above, and no error in the log
-- **What the page showed:** 40 requests, 0 failed or logged as errors
+- **What the page showed:** 42 requests, 0 failed or logged as errors
 - **Result:** holds
 
 ![No failed request](evidence/results/s28.png)
+
+### A press says what it did: the skip link
+
+- **Done:** On a phone, press "Skip to the ledger" and read the page 3 seconds later
+- **Expected:** The words on the page have changed: a status line, the first text of the page, names the place the link went to
+- **What the page showed:** Status line, first on the page and still there after 3 seconds: "Skip to the ledger ✓ Customers". The keyboard focus is on the Customers card
+- **Result:** holds
+
+![A press says what it did: the skip link](evidence/results/s29.png)
+
+### A press says what it did: light and dark
+
+- **Done:** On a phone, press the light and dark button and read the page 3 seconds later
+- **Expected:** The colours change, and the status line says which theme is on
+- **What the page showed:** Status line, first on the page and still there after 3 seconds: "Dark theme on". Page colour rgb(246, 241, 231) became rgb(15, 28, 42); the button reads as pressed
+- **Result:** holds
+
+![A press says what it did: light and dark](evidence/results/s30.png)
+
+### A press says what it did: Overview, already open
+
+- **Done:** On a phone, press Overview while Overview is showing
+- **Expected:** The status line says "Overview"
+- **What the page showed:** Status line, first on the page and still there after 3 seconds: "Overview"
+- **Result:** holds
+
+![A press says what it did: Overview, already open](evidence/results/s31.png)
+
+### The figures after "Load sample shop"
+
+- **Done:** On a phone, open the link and press "Load sample shop" on the first screen
+- **Expected:** The status line gives 8 customers and ₹11,820, and the screen shows the total, Ravi at ₹670 and 8 customers
+- **What the page showed:** Status line, first on the page: "Shop loaded. 8 Customers · Total outstanding ₹11,820". Total outstanding ₹11,820, Ravi ₹670, 8 customers
+- **Result:** holds
+
+![The figures after "Load sample shop"](evidence/results/s32.png)
+
+### The paste box on the first screen
+
+- **Done:** On a phone, open the link with an empty shop; without scrolling, find the paste box and its button, paste the sample file and press the button
+- **Expected:** #import-box and #import-go are inside the first screen, and the pasted shop loads
+- **What the page showed:** Paste box inside the first screen: yes; its button: yes; one of each on the page. After the paste: "Shop loaded. 8 Customers · Total outstanding ₹11,820", total ₹11,820, 8 customers
+- **Result:** holds
+
+![The paste box on the first screen](evidence/results/s33.png)
+
+### The ids of the specification
+
+- **Done:** Load the sample shop and count each id and attribute the specification names
+- **Expected:** Each is on the page
+- **What the page showed:** #total-outstanding 1, customer rows 8 each with a balance, reminder links 8, #import-box 1, #import-go 1, #shot-input 1. Ravi's reminder link starts https://wa.me/919000000101?text=Na
+- **Result:** holds
+
+![The ids of the specification](evidence/results/s34.png)

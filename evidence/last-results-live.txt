@@ -1,0 +1,48 @@
+PASS Add a customer | The list holds 1 customer: R Ravi Kumar 9000000101 · 0 entries ₹0
+PASS A wrong phone number is refused | Message: "Enter a 10 digit phone number, digits only.". Customers added: 0
+PASS Goods on credit | Ravi: ₹250. Total outstanding: ₹250
+PASS A payment | Ravi: ₹670, then ₹600. Total outstanding: ₹11,750
+PASS Kept after a reload | After the reload, Ravi: ₹250
+PASS The sample shop, in one click | Customers: 8. Total outstanding: ₹11,820. Ravi: ₹670
+PASS Newest entry first | The ₹1,500 payment is entry 1 and the ₹180 credit is entry 2 of 6
+PASS A payment with its screenshot | After the reload, Ravi: ₹570. The picture is shown with the entry
+PASS The amount read from a payment screenshot | The amount box reads 500. The page says: "Read Rs 500 from the screenshot. Check it before saving."
+PASS WhatsApp reminder | https://wa.me/919000000101 with the message: Namaste Ravi Kumar, this is a reminder from Lakshmi Provision Store (fictional). Your balance is Rs 670. UPI pay li
+PASS A UPI pay link in the reminder | 8 of 8 reminders carry a UPI link with the right amount: ₹3470, ₹2830, ₹2810, ₹1260, ₹670, ₹300, ₹250, ₹230
+PASS Another shop | Customers: 2. Total outstanding: ₹300. Kiran Das: ₹0
+PASS The paste box | A text area (import-box) labelled "Paste a shop file (JSON, the format of the sample) and press Load" and a button (import-go) reading "Load shop". After the pr
+PASS On a phone | Widths: Record 375 px, Customers 375 px, Shop file 375 px, Ravi Kumar 375 px, Overview 375 px. Total outstanding: ₹11,820
+PASS Light and dark | The page went from rgb(246, 241, 231) to rgb(15, 28, 42)
+PASS Text in the dark theme | Record: 70 texts, lowest 5.5 to 1. Customers: 64 texts, lowest 5.5 to 1
+PASS Overdue list | 8 customers, days in order: 61, 44, 43, 42, 27, 27, 24, 21. First: 61 days Prakash Rao30+ days Last paid 15 Sept 2026 ₹230
+PASS Edit an entry | The entry was − ₹950. Sunita: ₹3,470, then ₹3,420. Total: ₹11,820, then ₹11,770
+PASS Delete an entry, and undo | Sunita: ₹3,470. After the delete: ₹4,420 ("Entry deleted."). After Undo: ₹3,470
+PASS Entries as a CSV file | hisaab-lakshmi-provision-store-fictional-entries.csv, 38 entries (the shop has 38), first line: date,name,phone,type,amount,note,has_screenshot
+PASS Search | "ravi" shows 9000000101. "0102" shows 9000000102
+PASS Quick entry | The form holds: Sunita Devi · 9000000102, 500, credit. The page says: "Filled: Sunita Devi, gave ₹500. Check it, then press Save entry." The total is still ₹11,
+PASS Quick entry on an empty shop | First: "Which customer? Say the name, for example: Sunita 500 udhaar." with the button "Load sample shop and fill". After it: Sunita Devi · 9000000102, 500, cre
+PASS From any screen to the sample shop | Record: offered, Customers: offered, Overdue: offered, Shop file: offered
+PASS The Overview button | Shop file showed 0 customers. After the press: 8 customers, and the total reads ₹11,820
+PASS The skip link | Tab landed on "Skip to the ledger", shown on screen. After Enter the Customers card had the focus: yes. After a click: yes
+PASS The note about the UPI ID | Outside the Shop settings card: 0 on the overview, 0 on a customer page. Inside the card: "Demo UPI ID in use. Put your shop's own UPI ID here before sending re
+PASS No failed request | 42 requests, 0 failed or logged as errors
+PASS A press says what it did: the skip link | Status line, first on the page and still there after 3 seconds: "Skip to the ledger ✓ Customers". The keyboard focus is on the Customers card
+PASS A press says what it did: light and dark | Status line, first on the page and still there after 3 seconds: "Dark theme on". Page colour rgb(246, 241, 231) became rgb(15, 28, 42); the button reads as pres
+PASS A press says what it did: Overview, already open | Status line, first on the page and still there after 3 seconds: "Overview"
+PASS The figures after "Load sample shop" | Status line, first on the page: "Shop loaded. 8 Customers · Total outstanding ₹11,820". Total outstanding ₹11,820, Ravi ₹670, 8 customers
+PASS The paste box on the first screen | Paste box inside the first screen: yes; its button: yes; one of each on the page. After the paste: "Shop loaded. 8 Customers · Total outstanding ₹11,820", total
+PASS The ids of the specification | #total-outstanding 1, customer rows 8 each with a balance, reminder links 8, #import-box 1, #import-go 1, #shot-input 1. Ravi's reminder link starts https://wa.
+PASS en | Record, Save entry, Shop settings | Total ₹11,820, Ravi ₹670, 8 customers
+PASS hi | लिखें, एंट्री सेव करें, दुकान की सेटिंग | Total ₹11,820, Ravi ₹670, 8 customers
+PASS te | రాయండి, ఎంట్రీ సేవ్ చేయండి, షాప్ సెట్టింగ్‌లు | Total ₹11,820, Ravi ₹670, 8 customers
+PASS bn | লিখুন, এন্ট্রি সেভ করুন, দোকানের সেটিংস | Total ₹11,820, Ravi ₹670, 8 customers
+PASS mr | नोंदवा, नोंद सेव्ह करा, दुकानाची सेटिंग | Total ₹11,820, Ravi ₹670, 8 customers
+PASS ta | பதிவு, பதிவைச் சேமி, கடை அமைப்புகள் | Total ₹11,820, Ravi ₹670, 8 customers
+PASS gu | લખો, એન્ટ્રી સેવ કરો, દુકાનનાં સેટિંગ | Total ₹11,820, Ravi ₹670, 8 customers
+PASS kn | ಬರೆಯಿರಿ, ಎಂಟ್ರಿ ಸೇವ್ ಮಾಡಿ, ಅಂಗಡಿ ಸೆಟ್ಟಿಂಗ್ | Total ₹11,820, Ravi ₹670, 8 customers
+PASS ml | എഴുതുക, എൻട്രി സേവ് ചെയ്യുക, കട സെറ്റിംഗ്സ് | Total ₹11,820, Ravi ₹670, 8 customers
+PASS pa | ਲਿਖੋ, ਐਂਟਰੀ ਸੇਵ ਕਰੋ, ਦੁਕਾਨ ਦੀ ਸੈਟਿੰਗ | Total ₹11,820, Ravi ₹670, 8 customers
+PASS or | ଲେଖନ୍ତୁ, ଏଣ୍ଟ୍ରି ସେଭ୍ କରନ୍ତୁ, ଦୋକାନ ସେଟିଂ | Total ₹11,820, Ravi ₹670, 8 customers
+PASS ur | لکھیں, اندراج محفوظ کریں, دکان کی سیٹنگ | Total ₹11,820, Ravi ₹670, 8 customers
+wrote TEST-RESULTS.md
+RESULTS OK 46 of 46

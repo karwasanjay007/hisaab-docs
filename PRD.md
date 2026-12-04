@@ -1,6 +1,6 @@
 # Hisaab: product requirements
 
-This page describes version 1.5.6, the version on the live link.
+This page describes version 1.5.7, the version on the live link.
 
 Hisaab is a shop credit ledger, the khata a small shop keeps for who owes what. This page says what it must do
 and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the tech stack](TECH-STACK.md).

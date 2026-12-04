@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.6.0 | Today's version, on the live link | This branch, `main` |
+| 1.5.7.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -25,9 +25,25 @@ What today's version has that the first release did not:
 | Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
 | Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it; it lands on the Customers card with a focus ring |
-| An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action; on a wide screen the same button is in the top bar |
+| An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action and the paste box for a shop file; on a wide screen the same button is in the top bar |
+| What a press did | Said in words in a status line that stays until the next press, with the figures after a shop is loaded |
 
 The entries below are newest first.
+
+## Version 1.5.7.0 (4 December 2026)
+
+- Every press says in words what it did. The status line is the first text of the page after the skip link, sits
+  at the bottom of the screen, lets presses pass through it, and stays until the next press or key (up to a
+  minute; it went after about 2.6 seconds before). The skip link, the light and dark button ("Dark theme on",
+  "Light theme on"), a navigation item for the view already open, the home link and links that open a new tab, the
+  WhatsApp reminder included, each put a line there.
+- After "Load sample shop" or a pasted shop, the status line gives the figures: "Shop loaded. 8 Customers · Total
+  outstanding ₹11,820" for the sample, with Undo.
+- While the shop has no customers, the paste box, its label, its "Load shop" button and its message are on the
+  first screen, in the empty-shop line; once there is a customer they are back in "Load a shop". There is one of
+  each at all times. Enter in the paste box with a single line presses "Load shop" (`seen.js`, `seen.css`).
+- [Test results](TEST-RESULTS.md): checks s29 to s34 are new; 46 of 46 hold on the live link.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v26`).
 
 ## Version 1.5.6.0 (3 December 2026)
 

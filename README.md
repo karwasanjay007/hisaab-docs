@@ -12,7 +12,7 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.6.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.5.7.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 | Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 39 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
@@ -22,7 +22,8 @@ Open https://hisaab-hazel.vercel.app on a phone or a computer. No sign-in is ask
 
 1. **Load the sample shop.** A first visit shows an empty shop called "My shop", and a line at the top of every
    view says the shop is empty. Press **Load sample shop** in that line, under Customers or, on a wide screen, in the top bar. The shop name
-   becomes "Lakshmi Provision Store (fictional)" and eight customers appear, with the message "Shop loaded." and an **Undo**.
+   becomes "Lakshmi Provision Store (fictional)" and eight customers appear. The status line at the bottom of the screen reads "Shop loaded. 8 Customers · Total
+   outstanding ₹11,820" with an **Undo**, and stays until your next press.
 2. **See the total and who is overdue.** **Total outstanding** at the top reads ₹11,820. Sunita Devi carries the
    badge "Owes the most" (₹3,470). Open **Overdue**: everyone who owes is listed, longest without paying first,
    and those at 30 days or more carry the badge "30+ days". To see the figures as on a fixed day, add
@@ -59,7 +60,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | R5 | Attach a payment screenshot and see it as a small picture on the entry | Yes |
 | R6 | Send a WhatsApp reminder with the customer's name and the balance in rupees | Yes; one tap per customer |
 | R7 | Find everything still there after a reload | Yes |
-| R8 | Load another shop by pasting its file into the import box | Yes; JSON or a spreadsheet saved as CSV, pasted or chosen as a file, with Undo |
+| R8 | Load another shop by pasting its file into the import box | Yes; JSON or a spreadsheet saved as CSV, pasted or chosen as a file, with Undo; while the shop is empty the paste box is on the first screen |
 | R9 | Use it on a phone 375 px wide | Yes; nothing scrolls sideways |
 | B1 | See who is overdue, longest without paying first | Yes; 30 days or more is marked |
 | B2 | Edit or delete an entry and see the balances follow | Yes; both with Undo |

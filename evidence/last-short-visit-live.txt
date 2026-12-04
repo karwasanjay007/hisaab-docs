@@ -1,0 +1,10 @@
+CONTROLS IN PAGE ORDER: 1. Skip to the ledger | 2. Smart AI for Business (opens in a new tab) | 3. Hisaab home | 4. Load sample shop | 5. Record | 6. Switch light or dark | 7. Overview | 8. Record | 9. Customers | 10. Overdue | 11. Recent entries | 12. Add a customer | 13. Shop file | 14. Shop settings | 15. Smart AI for Business | 16. Load sample shop | 17. Add a customer | 18. Load shop | 19. Speak the entry | 20. Fill | 21. groceries | 22. milk | 23. rice | 24. oil
+      open 200 "My shop · Hisaab"
+MOVED click "Skip to the ledger"
+MOVED click "Smart AI for Business (opens in a new tab)"
+MOVED click "Hisaab home"
+MOVED click "Load sample shop"
+MOVED click "Record"
+MOVED click "Switch light or dark"
+      375 px, sideways scroll: false
+SEEN 0 of 0

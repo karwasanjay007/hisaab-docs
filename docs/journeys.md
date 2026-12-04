@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.5.6, the version on the live link.
+This page describes version 1.5.7, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -46,13 +46,13 @@ A new owner opens Hisaab for the first time and wants to see a working ledger be
 3. Nothing is saved yet, so it starts an empty shop named "My shop".
 4. The screen says "No customers yet. Add your first customer, or load the sample shop to look around." with
    the buttons "Add your first customer" and "Load sample shop". On a wide screen "Load sample shop" is also in
-   the top bar.
+   the top bar. A line at the top of the page holds the box to paste a shop file, with its "Load shop" button.
 5. Once the page has loaded, the service worker is registered, which is what later lets the app open offline.
 6. Tap "Load sample shop".
 7. The sample is fetched from the site itself; a copy inside the app is used if that fails.
 8. The shop "Lakshmi Provision Store (fictional)" is saved in the browser.
-9. A message says "Loaded Lakshmi Provision Store (fictional): 8 customers, 38 entries." and a bar at the bottom
-   says "Shop loaded." with "Undo".
+9. A message says "Loaded Lakshmi Provision Store (fictional): 8 customers, 38 entries." and the status line at
+   the bottom says "Shop loaded." with 8 customers and the total outstanding, ₹11,820, and "Undo".
 10. The home screen now shows "Total outstanding", the strip "Customers", "Overdue" and "Collected, last 30
     days", the customer list, and the quick entry pill with "+" at the bottom.
 11. On a screen 1200 px wide or more, a right panel shows "Record an entry", "Overdue" and "Recent entries",
@@ -65,7 +65,8 @@ A new owner opens Hisaab for the first time and wants to see a working ledger be
 
 - The customer list has eight names, those who owe first, and the first row carries the badge "Owes the most".
 - Reload the page: the same shop and the same total are there.
-- The light or dark button in the top bar changes the theme, and the choice is still there after a reload.
+- The light or dark button in the top bar changes the theme, the line at the bottom says "Dark theme on" or
+  "Light theme on", and the choice is still there after a reload.
 
 ## J2 Add a customer and record an entry
 
@@ -93,7 +94,7 @@ The owner sells on credit to someone new, records it, and later corrects or remo
 13. Press "Delete" on an entry. There is no second question.
 14. The shop is saved without that entry.
 15. A bar says "Entry deleted." with "Undo".
-16. Tap "Undo" while the bar is showing, about seven seconds.
+16. Tap "Undo" while the bar is showing: it stays until the next press or key, at most a minute.
 17. The entry is put back in the same place.
 
 **What to check**
@@ -222,16 +223,17 @@ The owner brings a ledger in from a backup file or a spreadsheet, and takes a co
 
 ![J7 Load a shop file or a CSV, and export](diagrams/j7-import-export.svg)
 
-1. Tap "+", then "Import a shop".
+1. Tap "+", then "Import a shop". While the shop has no customers the paste box is already at the top of the
+   first screen.
 2. Paste a shop file (JSON) or a spreadsheet saved as CSV into the box, or use "Choose file", then press "Load
-   shop".
+   shop". With one line in the box, Enter presses "Load shop".
 3. The app reads it and cleans phones, kinds, amounts and dates. A row it cannot use is skipped, and an entry
    with no readable date is dated today.
 4. The loaded shop replaces the current one in the browser. Nothing is merged.
 5. Amounts with paise are rounded to whole rupees, and a picture that is not an image or is too large is left
    out while its entry is kept.
 6. A message says "Loaded {shop}: {c} customers, {e} entries." and lists what was skipped or changed. A bar
-   says "Shop loaded." with "Undo".
+   says "Shop loaded." with the number of customers, the total outstanding and "Undo".
 7. If it was the wrong file, tap "Undo" while the bar is showing.
 8. The earlier shop is put back.
 9. To take data out, press "Export entries (CSV)", "Export balances (CSV)" or "Backup file (JSON)" in the same

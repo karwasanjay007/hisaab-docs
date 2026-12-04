@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.5.6, the version on the live link.
+This page describes version 1.5.7, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -66,13 +66,14 @@ to, and which of them touch `localStorage` or the language files.
 ## The files
 
 `index.html` loads the style sheets in this order: `fonts/fonts.css`, `styles.css`, `profile.css`,
-`shops.css`, `extras.css`, `customer.css`, `polish.css`, `brand.css`, `compact.css`. It loads the scripts at
-the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.js`, `langs.js`, `extras.js`,
-`customer.js`, `names.js`, `sendways.js`, `wacheck.js`, `assist.js`, `guard.js`, `compact.js`.
+`shops.css`, `extras.css`, `customer.css`, `polish.css`, `brand.css`, `compact.css`, `backup.css`, `reach.css`,
+`seen.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
+`shops.js`, `langs.js`, `extras.js`, `customer.js`, `names.js`, `sendways.js`, `wacheck.js`, `assist.js`,
+`guard.js`, `compact.js`, `reach.js`, `seen.js`, `backup.js`.
 
 | File | Job |
 | --- | --- |
-| `index.html` | The one page: top bar, left navigation, home view, customer view, phone bottom bar, More sheet, toast, print area. An inline script sets the theme from `hisaab.theme` before the page draws |
+| `index.html` | The one page: top bar, left navigation, home view, customer view, phone bottom bar, More sheet, the status line (`#toast`, the first text after the skip link), print area. An inline script sets the theme from `hisaab.theme` before the page draws |
 | `pay.html` | The pay page a reminder links to. It has its own inline style and script, links `fonts/fonts.css` and `brand.css`, and builds a `upi://pay` link from the part of the address after `#` |
 | `app.js` | The ledger: text in English, Hindi and Telugu, name transliteration, state, storage, import (JSON and CSV), balances, overdue, drawing, routes, quick entry, voice, screenshot, export, statement, theme, and `window.Hisaab` |
 | `sample.js` | A copy of the sample shop, used when `sample-data.json` cannot be fetched |
@@ -85,7 +86,8 @@ the end of the body in this order: `sample.js`, `app.js`, `profile.js`, `shops.j
 | `names.js` | A customer's name written in the script of the nine newer languages. It sets `Hisaab.nameIn`, which `app.js` calls |
 | `sendways.js` | "Other ways to send" a reminder (SMS, choose a contact, copy), the sample number note. Hook: `render` |
 | `wacheck.js` | The WhatsApp check of a customer's number. Hooks: `render`, `imported` |
-| `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus to the Customers card, quick entry offers to add an unknown name. It listens on the page after the app's own listeners |
+| `assist.js` | The theme button says which theme is on, the navigation says which view, the skip link moves the focus to the Customers card, quick entry offers to add an unknown name; the skip link, the theme button, a navigation item for the view already open, the home link and links that open a new tab each put a line in the status line. It listens on the page after the app's own listeners |
+| `seen.js`, `seen.css` | While the shop has no customers, the paste box (`#import-box`), its label, its button (`#import-go`) and its message move into the empty-shop line on the first screen; once there is a customer they move back to the "Load a shop" card. The same elements are moved, so each id stays single. Enter in the paste box with one line presses "Load shop". The status line's width, wrapping and pass-through. Hook: `render` |
 | `reach.js`, `reach.css` | The empty-shop line at the top of every view (`#reach-empty`) with "Load sample shop" and "Add a customer"; on an empty shop, quick entry's message brought into view with "Load sample shop and fill", or "Load sample shop" when no name was typed; "Load sample shop" in the top bar from 1024 px while the shop is empty (`#top-load-sample`); words typed before the sample was loaded read again after it; the visible label of the shop-file box; on a phone the one-line top bar and the solid quick-entry dock; the toast above the quick-entry bar. Hook: `render` |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, whole rupees. Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
@@ -113,7 +115,7 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v25`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v26`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
@@ -158,8 +160,11 @@ caches are deleted when a new worker takes over, except the reader's cache `hisa
 A skip link moves the focus to the Customers card (`#sec-customers`), scrolls it into view (smoothly unless
 reduced motion is set) and shows a focus ring there for about 2 seconds. It shows at the top on keyboard focus;
 at rest, where the browser can anchor it, it is a transparent 44 px square over the ledger's top corner, so a
-pointer can click it too. In the dark theme, placeholders meet a contrast of 4.5 to 1. `assist.js` says in a hidden status line which theme is on and
-which view has opened. The "+" menu is a menu for assistive tools, with arrow keys, Home, End and Escape.
+pointer can click it too. In the dark theme, placeholders meet a contrast of 4.5 to 1. Every press says in words what it did, in one status line (`#toast`, `role="status"`) that is the first text
+of the page after the skip link. It is drawn at the bottom of the screen, lets presses pass through to the controls
+under it, and stays until the next press or key, or for up to 60 seconds. `assist.js` puts a line there for the
+skip link, the theme button ("Dark theme on" or "Light theme on"), a navigation item for the view already open, the
+home link and links that open a new tab, the WhatsApp reminder included. The "+" menu is a menu for assistive tools, with arrow keys, Home, End and Escape.
 The app follows the device's light or dark setting until the owner chooses, and respects reduced motion.
 
 ## Languages

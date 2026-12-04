@@ -1,6 +1,6 @@
 # Hisaab: specification check
 
-This page describes version 1.5.6, the version on the live link.
+This page describes version 1.5.7, the version on the live link.
 
 Hisaab was built against a written specification. Each requirement is listed here with whether Hisaab meets
 it, how, and the test that shows it. The tests run in a fresh browser against the live link; their latest
@@ -19,7 +19,7 @@ The nine required items, R1 to R9.
 | R5 | A payment can have a screenshot attached. It shows as a small picture on the entry | Met | "Choose screenshot" on the entry card; the picture stays after a reload | `tests/brief.mjs`, `tests/check.mjs` |
 | R6 | A WhatsApp reminder button per customer, with the customer's name and the balance in rupees in the message | Met | A WhatsApp button on every customer row and "WhatsApp reminder" on the customer page | `tests/brief.mjs`, `tests/check.mjs` |
 | R7 | Data is still there after a reload | Met | Every change is written to the browser's own store at once | `tests/brief.mjs`, `tests/check.mjs` |
-| R8 | An import box that loads a JSON file in the format of the sample data | Met | "Load a shop" replaces the current shop; a customer with no entries loads too | `tests/brief.mjs`, `tests/phone-import.mjs` |
+| R8 | An import box that loads a JSON file in the format of the sample data | Met | "Load a shop" replaces the current shop; a customer with no entries loads too; the status line gives the number of customers and the total outstanding | `tests/brief.mjs`, `tests/phone-import.mjs`, `tests/review-dec4.mjs` |
 | R9 | Works well on a phone, 375 px wide | Met | No view scrolls sideways at 375 px | `tests/brief.mjs`, `tests/phone-ledger.mjs` |
 
 ### Ids kept stable for automated tests
@@ -31,7 +31,7 @@ The specification names the parts of the page a script reads, so the ledger can 
 | Total outstanding | `#total-outstanding`; the text contains the number | Met | The element holds the figure with the rupee sign and the plain number | `tests/check.mjs` |
 | One row per customer | `[data-customer="<phone>"]`, with the balance inside `[data-balance]` | Met | Each row of the customer list carries both | `tests/check.mjs`, `tests/sweep.mjs` |
 | WhatsApp reminder link | `a[data-remind="<phone>"]`; the link is `https://wa.me/91<phone>?text=<message>` | Met | The WhatsApp button of each row is that link | `tests/check.mjs`, `tests/pay.mjs` |
-| Import | a text area `#import-box` and a button `#import-go` | Met | The box and the "Load shop" button under "Load a shop" | `tests/check.mjs` |
+| Import | a text area `#import-box` and a button `#import-go` | Met | The box and the "Load shop" button, one of each: on the first screen while the shop is empty, under "Load a shop" once it has a customer | `tests/check.mjs`, `tests/review-dec4.mjs`, [checks s33 and s34](TEST-RESULTS.md) |
 | Payment screenshot | a file input `#shot-input`; after saving, the entry shows `img[data-shot]` | Met | "Choose screenshot" is that input; the saved entry shows the picture | `tests/check.mjs` |
 | Today's date | anything that depends on the date honours `?today=2026-11-15` | Met | Overdue days, the 30 day figures and the default entry date follow it | `tests/check.mjs` |
 

@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.6, the version on the live link.
+This page describes version 1.5.7, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -23,16 +23,16 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
 | [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 34 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 39 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 42 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
-| [E11 Layout and themes](#e11-layout-and-themes) | 6 | 29 |
+| [E11 Layout and themes](#e11-layout-and-themes) | 6 | 30 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 26 |
-| **Total** | **78** | **326** |
+| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
+| **Total** | **78** | **332** |
 
-69 of the 326 criteria are checked by hand; the rest name the script that checks them.
+69 of the 332 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -152,7 +152,7 @@ As a shop owner I delete a wrong entry and can take it back, so that a slip cost
 |---|---|---|---|---|
 | AC-E2.F5.1 | An entry is listed | I press "Delete" on it | The entry is gone at one press, the balance changes, and the message reads "Entry deleted." with "Undo" | `tests/check.mjs` |
 | AC-E2.F5.2 | The message "Entry deleted." shows | I press "Undo" | The entry is back at the same place and the balance is the same again | checked by hand |
-| AC-E2.F5.3 | A message with "Undo" shows | I wait 7 seconds | The message closes and that change can no longer be undone | checked by hand |
+| AC-E2.F5.3 | A message with "Undo" shows | I press anywhere else or a key, or a minute passes | The message closes and that change can no longer be undone | checked by hand |
 
 ### E2.F6 Balances
 
@@ -348,7 +348,7 @@ As a shop owner I send the customer a receipt straight after an entry, so that b
 
 | ID | Given | When | Then | Test |
 |---|---|---|---|---|
-| AC-E5.F7.1 | I save an entry | The message "Saved." shows | It carries the link "Send receipt" for 7 seconds | checked by hand |
+| AC-E5.F7.1 | I save an entry | The message "Saved." shows | It carries the link "Send receipt" until the next press or key, at most a minute | checked by hand |
 | AC-E5.F7.2 | I saved a credit | I tap "Send receipt" | WhatsApp opens for the customer with "Namaste {name}, {shop}: Rs {amount} added to your account on {date}. Balance now Rs {balance}." | checked by hand |
 | AC-E5.F7.3 | I saved a payment | I tap "Send receipt" | The message reads "Namaste {name}, {shop}: payment of Rs {amount} received on {date}, thank you. Balance now Rs {balance}." | checked by hand |
 
@@ -517,7 +517,9 @@ As the shop owner, I want to load a shop from a file so that I can move my ledge
 | AC-E8.F1.3 | A shop was loaded | The page is opened again | The loaded shop is still there | `tests/check.mjs` |
 | AC-E8.F1.4 | The owner presses "Choose file" | A .json, .csv or .txt file is picked | Its text is loaded in the same way as pasted text | checked by hand |
 | AC-E8.F1.5 | Thirty different generated shops, one after another | Each is loaded | Every customer's balance and the total match the figures worked out from the file | `tests/sweep.mjs` |
-| AC-E8.F1.6 | The Shop file view, in any language | The paste box `#import-box` is shown | It has a visible label, "Paste a shop file (JSON, the format of the sample) and press Load", in the chosen language; `#import-box` and `#import-go` keep their ids | `tests/review-dec2.mjs` |
+| AC-E8.F1.6 | The Shop file view, or the empty-shop line, in any language | The paste box `#import-box` is shown | It has a visible label, "Paste a shop file (JSON, the format of the sample) and press Load", in the chosen language; `#import-box` and `#import-go` keep their ids | `tests/review-dec2.mjs` |
+| AC-E8.F1.7 | The shop has no customers | The first screen is shown | The paste box `#import-box`, its label, the button `#import-go` and the message are in the empty-shop line at the top; once the shop has a customer they are back in the "Load a shop" card; at all times there is one element of each id | `tests/review-dec4.mjs` (TEST-RESULTS s33, s34) |
+| AC-E8.F1.8 | One line is in the paste box | Enter is pressed | "Load shop" is pressed; Shift and Enter, or Enter once there is more than one line, starts a new line | `tests/review-dec4.mjs` |
 
 ### E8.F2 A file that cannot be loaded
 
@@ -548,7 +550,8 @@ As the shop owner, I want to take a load back so that a wrong file does not cost
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E8.F4.1 | A shop has just been loaded | The message at the bottom shows | It reads "Shop loaded." with an "Undo" button, and no pop-up dialog asks anything | `tests/final.mjs` |
+| AC-E8.F4.1 | A shop has just been loaded | The message at the bottom shows | It reads "Shop loaded." with the number of customers and the total outstanding, and an "Undo" button, and no pop-up dialog asks anything | `tests/final.mjs` |
+| AC-E8.F4.3 | An empty shop | "Load sample shop" is pressed, or a shop file is pasted and loaded | The status line gives the number of customers and the total outstanding (for the sample: 8 customers, ₹11,820), with "Undo" | `tests/review-dec4.mjs` (TEST-RESULTS s32) |
 | AC-E8.F4.2 | "Shop loaded." is still showing | The owner presses "Undo" | The shop as it was before the load is back, with its total | `tests/final.mjs` |
 
 ### E8.F5 Load a spreadsheet saved as CSV
@@ -779,6 +782,7 @@ As a shop owner, I want a light screen in a bright shop and a dark one at night.
 | AC-E11.F5.3 | Either theme | Text on the overview and on a customer page is measured | Each text and its background meet a contrast of 4.5 to 1, or 3 to 1 for large text | `tests/check.mjs` |
 | AC-E11.F5.4 | Either theme | States reached by acting are measured: messages, the edit mode, the QR card, a pressed button | They meet the same contrast | `tests/contrast.mjs` |
 | AC-E11.F5.5 | The dark theme | The placeholder text in a field is measured | It meets a contrast of 4.5 to 1 or more | `tests/review-dec2.mjs` |
+| AC-E11.F5.6 | Either theme | The light or dark button is pressed | The status line at the bottom reads "Dark theme on" or "Light theme on" | `tests/review-dec4.mjs` (TEST-RESULTS s30) |
 
 ### E11.F6 The brand look and tap sizes
 
@@ -801,7 +805,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v25`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v26`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline
@@ -936,9 +940,11 @@ As someone who does not use a mouse or cannot see the screen, I want to reach an
 | --- | --- | --- | --- | --- |
 | AC-E14.F6.1 | The page has just opened | Tab is pressed, then Enter on "Skip to the ledger" | The focus moves to the Customers card (`#sec-customers`) | `tests/assist.mjs` |
 | AC-E14.F6.2 | The "+" button, the send arrow and the "…" button | A screen reader reads them | They are named "More actions", "Send and save the entry" and "Show the full overview" | `tests/local-assets.mjs` |
-| AC-E14.F6.3 | A quick entry is sent from the pill | The result message fades from view | Its text stays available to a screen reader | checked by hand |
+| AC-E14.F6.3 | A quick entry is sent from the pill | The result message shows | It is read out by a screen reader and stays on screen as well | checked by hand |
 | AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands and the focus moves to the Customers card, as for Enter | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
 | AC-E14.F6.5 | "Skip to the ledger" | It is clicked, or Enter is pressed on it | The Customers card is scrolled into view (smoothly unless reduced motion is set) and a focus ring shows on it for about 2 seconds | `tests/review-dec2.mjs` |
+| AC-E14.F6.6 | Any view | The page is read from the top | The status line `#toast` is the first text after "Skip to the ledger"; it is drawn at the bottom of the screen, lets presses through to what is under it, and stays until the next press or key, at most 60 seconds | `tests/review-dec4.mjs` |
+| AC-E14.F6.7 | Any view | "Skip to the ledger", a navigation item for the view already open, the home link, or a link that opens a new tab (the WhatsApp reminder among them) is pressed | The status line says what the press did | `tests/review-dec4.mjs` (TEST-RESULTS s29, s31) |
 
 ### E14.F7 The maker's mark
 

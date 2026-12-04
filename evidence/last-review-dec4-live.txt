@@ -1,0 +1,93 @@
+PASS 375 px: no status line before anything is pressed
+PASS 375 px: skip link: the words on the page change | "Skip to the ledger ✓ Customers"
+PASS 375 px: skip link: the status line is the first text after the skip link | at 19
+PASS 375 px: skip link: the status line is still there 3 seconds later
+PASS 375 px: brand link (new tab): the words on the page change | "Smart AI for Business (opens in a new tab)"
+PASS 375 px: brand link (new tab): the status line is the first text after the skip link | at 19
+PASS 375 px: brand link (new tab): the status line is still there 3 seconds later
+PASS 375 px: home link on the home view: the words on the page change | "Overview"
+PASS 375 px: home link on the home view: the status line is the first text after the skip link | at 19
+PASS 375 px: home link on the home view: the status line is still there 3 seconds later
+PASS 375 px: light and dark button: the words on the page change | "Dark theme on"
+PASS 375 px: light and dark button: the status line is the first text after the skip link | at 19
+PASS 375 px: light and dark button: the status line is still there 3 seconds later
+PASS 375 px: light and dark button: the colours change and the button says it is pressed
+PASS 375 px: Overview on Overview: the words on the page change | "Overview"
+PASS 375 px: Overview on Overview: the status line is the first text after the skip link | at 19
+PASS 375 px: Overview on Overview: the status line is still there 3 seconds later
+PASS 375 px: the status line fits the screen, no sideways scroll | {"l":140,"r":235,"h":37,"w":375,"sw":375}
+PASS 375 px: no failed request and no error | 
+PASS 375 px: Load sample shop: the words on the page change | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 375 px: Load sample shop: the status line is the first text after the skip link | at 19
+PASS 375 px: Load sample shop: the status line is still there 3 seconds later
+PASS 375 px: Load sample shop: the line says the shop loaded | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 375 px: the total reads 11,820 | ₹11,820 11820
+PASS 375 px: 8 customer rows
+PASS 375 px: Ravi Kumar reads 670
+PASS 375 px: Ravi has a WhatsApp reminder link
+PASS 375 px: Undo is offered in the status line
+PASS 375 px: WhatsApp reminder: the words on the page change and name the customer | "Send WhatsApp reminder to Ravi Kumar"
+PASS 375 px: with customers, the paste box and its button are in the "Load a shop" card
+PASS 375 px: after a reload the shop is still there
+PASS 375 px: no failed request and no error | 
+PASS 375 px: one #import-box, one #import-go, one #import-msg
+PASS 375 px: empty shop: the paste box and its button are inside the first screen, no scrolling
+PASS 375 px: the paste box has a visible label that says JSON
+PASS 375 px: the Load shop button is at least 44 px | 48
+PASS 375 px: no sideways scroll with the paste box on the first screen
+PASS 375 px: a wrong paste is refused with a message beside the box | Paste a shop file (JSON) or a spreadsheet saved as CSV with 
+PASS 375 px: words typed into the paste box and Enter get the message, not silence | Paste a shop file (JSON) or a spreadsheet saved as
+PASS 375 px: the pasted sample loads: 11,820 and 8 customers
+PASS 375 px: the status line gives the figures | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 375 px: the paste box is back in its card and the empty-shop line is gone
+PASS 375 px: a different shop loads from the card: total 250, the customer with no entries reads 0
+PASS 375 px: the status line gives that shop's figures | "Shop loaded. 2 Customers · Total outstanding ₹250"
+PASS 375 px: no failed request and no error | 
+PASS 375 px: each of #total-outstanding, #import-box, #import-go, #shot-input is on the page once | 
+PASS 1280 px: no status line before anything is pressed
+PASS 1280 px: skip link: the words on the page change | "Skip to the ledger ✓ Customers"
+PASS 1280 px: skip link: the status line is the first text after the skip link | at 19
+PASS 1280 px: skip link: the status line is still there 3 seconds later
+PASS 1280 px: brand link (new tab): the words on the page change | "Smart AI for Business (opens in a new tab)"
+PASS 1280 px: brand link (new tab): the status line is the first text after the skip link | at 19
+PASS 1280 px: brand link (new tab): the status line is still there 3 seconds later
+PASS 1280 px: home link on the home view: the words on the page change | "Overview"
+PASS 1280 px: home link on the home view: the status line is the first text after the skip link | at 19
+PASS 1280 px: home link on the home view: the status line is still there 3 seconds later
+PASS 1280 px: light and dark button: the words on the page change | "Dark theme on"
+PASS 1280 px: light and dark button: the status line is the first text after the skip link | at 19
+PASS 1280 px: light and dark button: the status line is still there 3 seconds later
+PASS 1280 px: light and dark button: the colours change and the button says it is pressed
+PASS 1280 px: Overview on Overview: the words on the page change | "Overview"
+PASS 1280 px: Overview on Overview: the status line is the first text after the skip link | at 19
+PASS 1280 px: Overview on Overview: the status line is still there 3 seconds later
+PASS 1280 px: the status line fits the screen, no sideways scroll | {"l":592,"r":688,"h":37,"w":1280,"sw":1280}
+PASS 1280 px: no failed request and no error | 
+PASS 1280 px: Load sample shop: the words on the page change | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 1280 px: Load sample shop: the status line is the first text after the skip link | at 19
+PASS 1280 px: Load sample shop: the status line is still there 3 seconds later
+PASS 1280 px: Load sample shop: the line says the shop loaded | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 1280 px: the total reads 11,820 | ₹11,820 11820
+PASS 1280 px: 8 customer rows
+PASS 1280 px: Ravi Kumar reads 670
+PASS 1280 px: Ravi has a WhatsApp reminder link
+PASS 1280 px: Undo is offered in the status line
+PASS 1280 px: WhatsApp reminder: the words on the page change and name the customer | "Send WhatsApp reminder to Ravi Kumar"
+PASS 1280 px: with customers, the paste box and its button are in the "Load a shop" card
+PASS 1280 px: after a reload the shop is still there
+PASS 1280 px: no failed request and no error | 
+PASS 1280 px: one #import-box, one #import-go, one #import-msg
+PASS 1280 px: empty shop: the paste box and its button are inside the first screen, no scrolling
+PASS 1280 px: the paste box has a visible label that says JSON
+PASS 1280 px: the Load shop button is at least 44 px | 56
+PASS 1280 px: no sideways scroll with the paste box on the first screen
+PASS 1280 px: a wrong paste is refused with a message beside the box | Paste a shop file (JSON) or a spreadsheet saved as CSV with 
+PASS 1280 px: words typed into the paste box and Enter get the message, not silence | Paste a shop file (JSON) or a spreadsheet saved as
+PASS 1280 px: the pasted sample loads: 11,820 and 8 customers
+PASS 1280 px: the status line gives the figures | "Shop loaded. 8 Customers · Total outstanding ₹11,820"
+PASS 1280 px: the paste box is back in its card and the empty-shop line is gone
+PASS 1280 px: a different shop loads from the card: total 250, the customer with no entries reads 0
+PASS 1280 px: the status line gives that shop's figures | "Shop loaded. 2 Customers · Total outstanding ₹250"
+PASS 1280 px: no failed request and no error | 
+PASS 1280 px: each of #total-outstanding, #import-box, #import-go, #shot-input is on the page once | 
+ALL PASS (92 checks)
