@@ -42,7 +42,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     --
     * phone : string <<FK>> (Customer.phone)
     * type : "credit" | "payment"
-    * amount : number (whole rupees)
+    * amount : number (rupees; typed ones whole)
     * date : string (YYYY-MM-DD)
     * note : string (may be "", up to 80 typed)
       shot : string <<NULL>> (JPEG data URL, or null)
@@ -97,7 +97,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
 }
 
 package "Browser cache (service worker)" <<browser>> {
-  entity "hisaab-v26" as cache <<file>> {
+  entity "hisaab-v27" as cache <<file>> {
     the site's own files: pages, scripts, styles,
     fonts, icons, QR library, sample-data.json,
     the twelve language files
@@ -161,7 +161,8 @@ note bottom of csvB
   above 0: owes the shop; below 0: in advance
   overdue = 30 days or more without a payment
   (OVERDUE_DAYS = 30)
-  amounts are whole rupees
+  typed amounts are whole rupees;
+  a shop file keeps its paise
 end note
 
 legend bottom left

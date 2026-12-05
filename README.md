@@ -12,7 +12,7 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.7.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.5.8.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 | Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 39 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
@@ -60,7 +60,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | R5 | Attach a payment screenshot and see it as a small picture on the entry | Yes |
 | R6 | Send a WhatsApp reminder with the customer's name and the balance in rupees | Yes; one tap per customer |
 | R7 | Find everything still there after a reload | Yes |
-| R8 | Load another shop by pasting its file into the import box | Yes; JSON or a spreadsheet saved as CSV, pasted or chosen as a file, with Undo; while the shop is empty the paste box is on the first screen |
+| R8 | Load another shop by pasting its file into the import box | Yes; JSON or a spreadsheet saved as CSV, pasted or chosen as a file, with Undo; amounts with paise are kept exactly; while the shop is empty the paste box is on the first screen |
 | R9 | Use it on a phone 375 px wide | Yes; nothing scrolls sideways |
 | B1 | See who is overdue, longest without paying first | Yes; 30 days or more is marked |
 | B2 | Edit or delete an entry and see the balances follow | Yes; both with Undo |
@@ -73,6 +73,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Twelve languages | English, Hindi, Telugu, Bengali, Marathi, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu; Urdu runs right to left |
 | N/A | Customer names in the script of the chosen language | Yes; the owner can correct the Hindi and Telugu spelling |
 | N/A | Quick entry by typing a sentence or speaking it | Yes; voice where the browser has speech recognition |
+| N/A | A question typed in words, such as "How much does Ravi owe?" | Yes; answered in the status line with the total outstanding, the number of customers and that customer's balance |
 | N/A | UPI QR code for the balance | Yes; on the customer page and on the statement |
 | N/A | Statement of a customer's account as a PDF | Yes; through the browser's print |
 | N/A | Remind every overdue customer in turn | Yes; one press per chat |

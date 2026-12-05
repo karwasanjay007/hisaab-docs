@@ -19,15 +19,16 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
   Component(compact, "Compact layout", "compact.js, compact.css", "Quick entry pill, the + menu, summary strip, right panel, right to left for Urdu. Hooks: render")
   Component(backup, "Backup reminder", "backup.js, backup.css", "Backup notice after 7 days; Last backup line. Hooks: render, export")
   Component(seen, "First screen import", "seen.js, seen.css", "Empty shop: paste box on the first screen. Hooks: render")
+  Component(answer, "Answer in words", "answer.js", "Words typed into the paste box or quick entry answered with the total, customers and a named balance. Nothing saved")
 
   Component(langs, "More languages", "langs.js", "Nine more languages, each fetched when chosen. Adds a language and its quick entry words")
   Component(shops, "Several shops", "shops.js, shops.css", "Add, switch and remove shops; Import as a new shop. Hooks: render, imported; replaces the shop")
   Component(wacheck, "WhatsApp check", "wacheck.js", "Hello message and the owner's answer per number. Hooks: render, imported")
-  Component(guard, "Guard", "guard.js, guard.css", "Storage full or blocked notices, imported picture limit, whole rupees. Hooks: render, imported; watches writes to hisaab.v1")
+  Component(guard, "Guard", "guard.js, guard.css", "Storage full or blocked notices, imported picture limit, typed whole rupees. Hooks: render, imported; watches writes to hisaab.v1")
 }
 
 Container(i18nfiles, "Language files", "i18n/*.json", "One file per language; groups core, profile, shops, customer, extras, compact, backup; 261 text keys")
-Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v26 as the fallback; the reader in hisaab-reader-v1")
+Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v27 as the fallback; the reader in hisaab-reader-v1")
 ContainerDb(ls, "localStorage", "Web Storage", "hisaab.v1, hisaab.shops, hisaab.wa, hisaab.backup, hisaab.guard")
 
 Lay_R(profile, extras)
@@ -42,6 +43,7 @@ Lay_R(langs, shops)
 Lay_R(shops, wacheck)
 Lay_R(wacheck, guard)
 Lay_D(guard, seen)
+Lay_R(seen, answer)
 
 Rel(app, profile, "window.Hisaab: every add-on starts only if it exists")
 Rel(langs, i18nfiles, "Fetches the chosen language", "fetch")

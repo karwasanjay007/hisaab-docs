@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -230,8 +230,8 @@ The owner brings a ledger in from a backup file or a spreadsheet, and takes a co
 3. The app reads it and cleans phones, kinds, amounts and dates. A row it cannot use is skipped, and an entry
    with no readable date is dated today.
 4. The loaded shop replaces the current one in the browser. Nothing is merged.
-5. Amounts with paise are rounded to whole rupees, and a picture that is not an image or is too large is left
-   out while its entry is kept.
+5. Amounts with paise are kept exactly, and a picture that is not an image or is too large is left out while its
+   entry is kept.
 6. A message says "Loaded {shop}: {c} customers, {e} entries." and lists what was skipped or changed. A bar
    says "Shop loaded." with the number of customers, the total outstanding and "Undo".
 7. If it was the wrong file, tap "Undo" while the bar is showing.

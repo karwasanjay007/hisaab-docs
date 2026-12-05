@@ -1,6 +1,6 @@
 # Hisaab: data model
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 ## Where data is kept
 
@@ -14,7 +14,7 @@ database, no account, no IndexedDB, no session storage and no cookie.
 | The owner's answer to the WhatsApp check, per phone number | `localStorage` key `hisaab.wa` | The same | Until the browser is cleared | Lost; numbers show as not checked |
 | When the last backup file was made, and the backup notice | `localStorage` key `hisaab.backup` | The same | Until the browser is cleared | Lost; "No backup yet" shows and the 7 days count again |
 | The chosen language and theme | `localStorage` keys `hisaab.lang`, `hisaab.theme` | The same | Until changed | Back to English and the device's theme |
-| Copies of the site's files, for offline use | The browser cache `hisaab-v26`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
+| Copies of the site's files, for offline use | The browser cache `hisaab-v27`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
 | The screenshot reader's files, after its first use | The browser cache `hisaab-reader-v1`, written by the service worker | The same; it holds no ledger data | A new release keeps it | Fetched again the next time the reader is used online |
 | Exported files | The device's downloads folder, where the browser saves them | Whoever has the file | Until deleted | Not touched |
 
@@ -56,7 +56,7 @@ profile; all six sit at the top level of the document.
 | `id` | text | `e`, the time and random letters |
 | `phone` | 10 digits | The customer the entry belongs to |
 | `type` | `credit` or `payment` | "You gave" or "You got" |
-| `amount` | number | Whole rupees, above 0, at most ₹1,00,00,000 for a typed entry |
+| `amount` | number | Rupees, above 0. A typed entry is whole rupees, at most ₹1,00,00,000; an amount from a shop file keeps its paise |
 | `date` | `YYYY-MM-DD` | |
 | `note` | text | Up to 80 characters typed, 200 from a file |
 | `shot` | JPEG data URL or `null` | The payment screenshot |
@@ -93,7 +93,7 @@ Money is rounded to two decimals in the sums and shown with Indian grouping (1,0
 | `hisaab.backup` | `backup.js` | `{ last, since, snooze }`, each `YYYY-MM-DD` and left out when not set: `last` is the day the last backup file was made, `since` the first day this device held entries, `snooze` the day "Not now" hides the notice until. Outside the ledger, so it is in no shop file |
 | `hisaab.guard` | `guard.js` | A test write of `1` when the page opens, removed at once, to find out whether storage works |
 
-The service worker's caches are named `hisaab-v26` (the site's files) and `hisaab-reader-v1` (the screenshot
+The service worker's caches are named `hisaab-v27` (the site's files) and `hisaab-reader-v1` (the screenshot
 reader). They are in the browser's Cache API, not in `localStorage`
 ([what it holds](../ARCHITECTURE.md#offline)).
 
@@ -106,7 +106,8 @@ reader). They are in the browser's Cache API, not in `localStorage`
 - A picture in an imported file is left out when it is not an image or is longer than 400,000 characters;
   its entry is kept.
 - A logo is shrunk until its data URL is under 40 KB; one from a backup file is accepted up to 60 KB.
-- A typed amount with paise is not saved; an imported one is rounded to whole rupees, halves up.
+- A typed amount with paise is not saved; an imported one is kept exactly, so balances and the total are the
+  exact sum of the entries. Stored amounts with paise can be rounded to whole rupees in one tap, with Undo.
 
 ## Shop file and exports
 

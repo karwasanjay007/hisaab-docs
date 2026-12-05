@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.7.0 | Today's version, on the live link | This branch, `main` |
+| 1.5.8.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -17,7 +17,7 @@ What today's version has that the first release did not:
 | Languages | Twelve instead of three, with Urdu right to left and names in each script |
 | Customer page | Totals, call, WhatsApp chat, change phone number, delete with Undo, balance over time |
 | Reminders | A tappable pay link, a WhatsApp check of the number, and other ways to send |
-| Money | Whole rupees, with a one-tap nearest amount when paise are typed |
+| Money | Typed amounts in whole rupees, with a one-tap nearest amount when paise are typed; a shop file with paise keeps its exact amounts, with a one-tap offer to round them |
 | Checks on what is typed | A date cannot be lost on an edit; a full or blocked browser store is said plainly |
 | Layout | A chat-style layout on phone and desktop: quick entry bar, "+" menu, right panel |
 | Look | The brand colours and fonts |
@@ -27,8 +27,24 @@ What today's version has that the first release did not:
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it; it lands on the Customers card with a focus ring |
 | An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action and the paste box for a shop file; on a wide screen the same button is in the top bar |
 | What a press did | Said in words in a status line that stays until the next press, with the figures after a shop is loaded |
+| Questions in words | A question typed into the paste box or quick entry is answered with the ledger's own figures |
 
 The entries below are newest first.
+
+## Version 1.5.8.0 (5 December 2026)
+
+- A question or plain words (no digits, not a shop file) typed into the paste box or into quick entry are answered
+  in the status line with the ledger's own figures: the total outstanding, the number of customers, and the balance
+  of a customer whose name is in the words, for example "Ravi Kumar owes ₹670". On an empty shop the answer says the
+  shop is empty and gives the sample shop's figures, worked out from the sample file. Nothing is saved (`answer.js`).
+- A shop file with paise keeps its exact amounts, so each balance and the total are the exact sum of the entries
+  (₹1,234 on credit, ₹234 paid and ₹75.5 on credit give ₹1,075.5). Imported amounts with paise were rounded to whole
+  rupees before. The notice about stored amounts with paise, with "Round them to whole rupees" and Undo, stays, and
+  an amount typed in the entry form is still held to whole rupees.
+- A new test, `spec-strict`, reads the published ids and "done when" lines word for word on the live link, with the
+  sample shop and a different shop with paise, a customer with no entries, an advance payment and a paid-up customer.
+- [Test results](TEST-RESULTS.md): checks s35 to s37 are new; 49 of 49 hold on the live link.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v27`).
 
 ## Version 1.5.7.0 (4 December 2026)
 

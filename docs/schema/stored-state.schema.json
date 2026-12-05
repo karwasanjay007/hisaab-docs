@@ -94,7 +94,7 @@
           "amount": {
             "type": "number",
             "minimum": 0,
-            "description": "Whole rupees. A typed entry must be above 0 and at most 10,000,000, and one with paise is not saved. A loaded file may hold up to 1e12; paise in it are rounded, halves up. Amounts stored earlier with paise are shown as stored, with an offer to round them."
+            "description": "Rupees. A typed entry must be whole rupees above 0 and at most 10,000,000; one with paise is not saved. A loaded file may hold up to 1e12; paise in it are kept as they are. Amounts stored earlier with paise are shown as stored, with an offer to round them."
           },
           "date": {
             "type": "string",

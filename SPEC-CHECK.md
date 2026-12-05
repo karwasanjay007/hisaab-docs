@@ -1,6 +1,6 @@
 # Hisaab: specification check
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 Hisaab was built against a written specification. Each requirement is listed here with whether Hisaab meets
 it, how, and the test that shows it. The tests run in a fresh browser against the live link; their latest
@@ -19,7 +19,7 @@ The nine required items, R1 to R9.
 | R5 | A payment can have a screenshot attached. It shows as a small picture on the entry | Met | "Choose screenshot" on the entry card; the picture stays after a reload | `tests/brief.mjs`, `tests/check.mjs` |
 | R6 | A WhatsApp reminder button per customer, with the customer's name and the balance in rupees in the message | Met | A WhatsApp button on every customer row and "WhatsApp reminder" on the customer page | `tests/brief.mjs`, `tests/check.mjs` |
 | R7 | Data is still there after a reload | Met | Every change is written to the browser's own store at once | `tests/brief.mjs`, `tests/check.mjs` |
-| R8 | An import box that loads a JSON file in the format of the sample data | Met | "Load a shop" replaces the current shop; a customer with no entries loads too; the status line gives the number of customers and the total outstanding | `tests/brief.mjs`, `tests/phone-import.mjs`, `tests/review-dec4.mjs` |
+| R8 | An import box that loads a JSON file in the format of the sample data | Met | "Load a shop" replaces the current shop; a customer with no entries loads too; amounts with paise are kept exactly, so the balances are the exact sums; the status line gives the number of customers and the total outstanding | `tests/brief.mjs`, `tests/phone-import.mjs`, `tests/review-dec4.mjs`, `tests/spec-strict.mjs` |
 | R9 | Works well on a phone, 375 px wide | Met | No view scrolls sideways at 375 px | `tests/brief.mjs`, `tests/phone-ledger.mjs` |
 
 ### Ids kept stable for automated tests

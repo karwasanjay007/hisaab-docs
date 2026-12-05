@@ -1,6 +1,6 @@
 # Hisaab: implementation plan
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 How a developer runs Hisaab, tests it and releases it, and the order it was built in. What each file does is in
 [the architecture](ARCHITECTURE.md#the-files).
@@ -70,7 +70,7 @@ change pass.
 ## Release it
 
 1. **Raise the offline cache name.** In `sw.js`, raise the number in the cache name with every release (today
-   `hisaab-v26`). Without it a returning visitor can keep old files. A new file of the app is also added to the
+   `hisaab-v27`). Without it a returning visitor can keep old files. A new file of the app is also added to the
    list the worker keeps ([offline](ARCHITECTURE.md#offline)).
 2. **Set the version.** Put the new number on the first line of `VERSION`.
 3. **Run every test locally**, the two Node scripts first. All must pass.
@@ -109,5 +109,6 @@ A release that fails on the live link is rolled back by promoting the earlier de
 14. The phone layout: the quick entry pill, the "+" menu and the customers on the first screen.
 15. Fonts and the QR library served from the site, and unit tests of the ledger maths.
 16. The desktop layout with its right panel, and Urdu right to left.
+17. Questions typed in words answered with the ledger's own figures, and a shop file's paise kept exactly.
 
 The dated history, version by version, is in [the changelog](CHANGELOG.md).

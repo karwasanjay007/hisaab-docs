@@ -113,7 +113,7 @@ entry carries the row's date and note.
 
 **Checks.** The result is a shop object with the current shop name, which then goes through the same
 `fromShopFile()` checks as a JSON file ([shop-file.schema.json](shop-file.schema.json)): type aliases,
-amounts below zero or above 1e12 skipped and listed, paise rounded to whole rupees, a missing or unreadable
+amounts below zero or above 1e12 skipped and listed, paise kept as they are, a missing or unreadable
 date set to today and counted, repeated phones dropped, bad rows skipped and listed, and one Undo in the toast.
 
 ## JSON backup

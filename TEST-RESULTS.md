@@ -1,12 +1,12 @@
 # Test results
 
-Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 4 December 2026. **46 of 46 checks hold.**
+Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 5 December 2026. **49 of 49 checks hold.**
 
 Each check was done in a fresh browser on the live link. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
 - [The whole scope](#the-whole-scope): 17 items, each with the checks that show it.
 - [The ledger in twelve languages](#the-ledger-in-twelve-languages).
-- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 19 points, each checked again.
+- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 22 points, each checked again.
 - [Each check with its screen](#each-check-with-its-screen).
 
 To see the same shop yourself, press **Load sample shop** in the app.
@@ -17,7 +17,7 @@ To see the same shop yourself, press **Load sample shop** in the app.
 | --- | --- | --- | --- |
 | 1 | Add a customer with a name and a 10-digit phone number | [Add a customer](#add-a-customer), [A wrong phone number is refused](#a-wrong-phone-number-is-refused) | Holds |
 | 2 | Add an entry, credit or payment, with amount, date and note | [Goods on credit](#goods-on-credit), [A payment](#a-payment) | Holds |
-| 3 | Each customer's balance, and the total outstanding at the top | [Goods on credit](#goods-on-credit), [A payment](#a-payment), [The sample shop, in one click](#the-sample-shop-in-one-click) | Holds |
+| 3 | Each customer's balance, and the total outstanding at the top | [Goods on credit](#goods-on-credit), [A payment](#a-payment), [The sample shop, in one click](#the-sample-shop-in-one-click), [A shop file with paise keeps its exact amounts](#a-shop-file-with-paise-keeps-its-exact-amounts) | Holds |
 | 4 | A customer page with the entries, newest first | [Newest entry first](#newest-entry-first) | Holds |
 | 5 | A payment can carry a screenshot, shown as a small picture | [A payment with its screenshot](#a-payment-with-its-screenshot) | Holds |
 | 6 | A WhatsApp reminder for each customer with the name and the balance | [WhatsApp reminder](#whatsapp-reminder) | Holds |
@@ -79,6 +79,9 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 | 17 | The light and dark button showed no change when pressed | [A press says what it did: light and dark](#a-press-says-what-it-did-light-and-dark) | Holds |
 | 18 | The paste box was not among the fields of the first screen | [The paste box on the first screen](#the-paste-box-on-the-first-screen) | Holds |
 | 19 | The ids and attributes of the specification are all on the live link | [The ids of the specification](#the-ids-of-the-specification) | Holds |
+| 20 | Words typed into the paste box changed nothing on the page | [Words typed into the paste box on an empty shop](#words-typed-into-the-paste-box-on-an-empty-shop) | Holds |
+| 21 | A question typed into quick entry was not answered with the ledger's figures | [A question typed into quick entry](#a-question-typed-into-quick-entry) | Holds |
+| 22 | A shop file with paise was rounded to whole rupees, so the balance was not the exact sum of its entries | [A shop file with paise keeps its exact amounts](#a-shop-file-with-paise-keeps-its-exact-amounts) | Holds |
 
 ## Each check with its screen
 
@@ -329,7 +332,7 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** A visit that loads the sample, saves an entry, opens five screens and changes the language, with every request and the browser log watched
 - **Expected:** No request answered 400 or above, and no error in the log
-- **What the page showed:** 42 requests, 0 failed or logged as errors
+- **What the page showed:** 43 requests, 0 failed or logged as errors
 - **Result:** holds
 
 ![No failed request](evidence/results/s28.png)
@@ -387,3 +390,30 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 - **Result:** holds
 
 ![The ids of the specification](evidence/results/s34.png)
+
+### Words typed into the paste box on an empty shop
+
+- **Done:** On a phone, open the link with an empty shop and type "What is the total outstanding?" into the paste box
+- **Expected:** The status line answers with the sample shop's figures: 8 customers, ₹11,820, and Ravi Kumar owes ₹670
+- **What the page showed:** Status line: "This shop is empty: total outstanding ₹0, 0 customers. The sample shop has 8 customers and a total outstanding of ₹11,820; Ravi Kumar owes ₹670. Press "Load sample shop" to open it.". Customers in the shop afterwards: 0
+- **Result:** holds
+
+![Words typed into the paste box on an empty shop](evidence/results/s35.png)
+
+### A question typed into quick entry
+
+- **Done:** Load the sample shop, type "How much does Ravi owe?" into quick entry and send it
+- **Expected:** The status line answers that Ravi Kumar owes ₹670
+- **What the page showed:** Status line: "Ravi Kumar owes ₹670 (9000000101). Total outstanding ₹11,820, 8 customers.". The total is still ₹11,820
+- **Result:** holds
+
+![A question typed into quick entry](evidence/results/s36.png)
+
+### A shop file with paise keeps its exact amounts
+
+- **Done:** Paste a shop with one customer: ₹1,234 on credit, a payment of ₹234 and ₹75.5 on credit
+- **Expected:** The balance and the total both read ₹1,075.5
+- **What the page showed:** Customers: 1. Anil Shah: ₹1,075.5. Total outstanding: ₹1,075.5
+- **Result:** holds
+
+![A shop file with paise keeps its exact amounts](evidence/results/s37.png)

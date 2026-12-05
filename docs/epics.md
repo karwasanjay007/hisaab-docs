@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -22,17 +22,17 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
-| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 7 | 34 |
+| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 8 | 37 |
 | [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 42 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 30 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
-| [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 10 |
+| [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
-| **Total** | **78** | **332** |
+| **Total** | **79** | **336** |
 
-69 of the 332 criteria are checked by hand; the rest name the script that checks them.
+70 of the 336 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -502,6 +502,16 @@ As a shop owner I am always told what happened after I press the microphone, so 
 | AC-E7.F7.4 | Voice failed on a computer | I read the message | It adds the tip to press the Windows key and H together, or the microphone key on a Mac | `tests/voice-quiet.mjs` |
 | AC-E7.F7.5 | The sentence is heard | The form is filled | No tip is shown | `tests/voice-quiet.mjs` |
 
+### E7.F8 A question typed in words
+
+As a shop owner I can type a question in plain words into a box, so that I get the ledger's figures back in words.
+
+| ID | Given | When | Then | Test |
+|---|---|---|---|---|
+| AC-E7.F8.1 | The shop has no customers | I type plain words with no digits, such as "What is the total outstanding?", into the paste box | The status line says the shop is empty, then gives the sample shop's figures: "The sample shop has 8 customers and a total outstanding of ₹11,820; Ravi Kumar owes ₹670", and asks me to press "Load sample shop". Nothing is loaded or saved | `tests/results-md.mjs` (TEST-RESULTS s35) |
+| AC-E7.F8.2 | The sample shop is loaded | I send "How much does Ravi owe?" from quick entry | The status line reads "Ravi Kumar owes ₹670 (9000000101). Total outstanding ₹11,820, 8 customers." and no entry is saved | `tests/results-md.mjs` |
+| AC-E7.F8.3 | A shop with customers | I type words that name no customer | The status line gives the total outstanding, the number of customers and the customer who owes the most, with the hint "To add an entry type: Sunita 500 udhaar." | checked by hand |
+
 ## E8 Shop data: load, export and the sample shop
 
 Goal: a shop can be brought in from a shop file or a spreadsheet, checked on the way in, taken back with Undo, and taken out again as spreadsheet files and a backup file.
@@ -541,7 +551,7 @@ As the shop owner, I want the good rows loaded and the bad ones named so that on
 | AC-E8.F3.2 | An entry has no date, or a date that cannot be read | The file is loaded | The entry is kept with today's date and the message adds "{n} entries had no date and are dated today." | `tests/gaps.mjs` |
 | AC-E8.F3.3 | Amounts written with commas, spaces, Rs, INR, ₹, "/-" or "only"; dates written day first with /, . or - | The file is loaded | The amounts and dates are read correctly | `tests/gaps.mjs` |
 | AC-E8.F3.4 | The same phone twice in the customers list; an entry for a phone that is not in the list; a customer with no name | The file is loaded | The phone is kept once; the unlisted phone becomes a customer; the customer with no name is shown by the phone number | checked by hand |
-| AC-E8.F3.5 | An entry's amount has paise | The file is loaded | The amount is rounded to whole rupees, halves up, and the message adds "{n} amounts had paise and were rounded to whole rupees." | `tests/rupees.mjs`, `tests/ledger.cjs` |
+| AC-E8.F3.5 | An entry's amount has paise | The file is loaded | The amount is kept exactly as it is in the file, so each balance and the total are the exact sum of the entries, and the message says nothing about paise | `tests/rupees.mjs`, `tests/spec-strict.mjs` |
 | AC-E8.F3.6 | An entry carries a picture that is not an image, or one over 400,000 characters long | The file is loaded | The picture is left out, the entry is kept, and the message adds "{n} pictures were left out (not an image, or too large). Their entries were kept." | `tests/guard.mjs` |
 
 ### E8.F4 Undo a load
@@ -805,7 +815,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v26`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v27`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline
@@ -854,12 +864,13 @@ As a shop owner, I want to be told when a change was not kept so that I do not w
 
 ### E13.F2 Whole rupees
 
-As a shop owner, I want amounts in whole rupees so that balances are clean figures.
+As a shop owner, I want typed amounts in whole rupees and a shop file's amounts kept exactly, so that balances are clean figures and a loaded shop adds up.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E13.F2.1 | An amount with paise is typed in the entry form | "Save entry" is pressed | The entry is not saved; "Amounts are in whole rupees, without paise. This was not saved yet." shows with a button "Use Rs {n}" holding the nearest rupee | `tests/rupees.mjs` |
 | AC-E13.F2.2 | A shop that already holds amounts with paise | The overview is shown | "{n} stored amounts have paise. They are shown as stored." shows with "Round them to whole rupees"; after a press, "{n} amounts were rounded to whole rupees." shows with "Undo" | `tests/rupees.mjs` |
+| AC-E13.F2.3 | A shop file with one customer: ₹1,234 on credit, a payment of ₹234 and ₹75.5 on credit | The file is pasted and loaded | The customer's balance and the total outstanding both read ₹1,075.5 | `tests/results-md.mjs`, `tests/spec-strict.mjs` |
 
 ### E13.F3 Amount, date and note limits
 
@@ -944,7 +955,7 @@ As someone who does not use a mouse or cannot see the screen, I want to reach an
 | AC-E14.F6.4 | The page at rest, in a browser that can anchor it | A pointer or an automated test clicks "Skip to the ledger" | It is a transparent 44 px square over the ledger's top corner; the click lands and the focus moves to the Customers card, as for Enter | `tests/brief.mjs` (44 px targets), and the robot check in `tests/last-robot-live.txt` |
 | AC-E14.F6.5 | "Skip to the ledger" | It is clicked, or Enter is pressed on it | The Customers card is scrolled into view (smoothly unless reduced motion is set) and a focus ring shows on it for about 2 seconds | `tests/review-dec2.mjs` |
 | AC-E14.F6.6 | Any view | The page is read from the top | The status line `#toast` is the first text after "Skip to the ledger"; it is drawn at the bottom of the screen, lets presses through to what is under it, and stays until the next press or key, at most 60 seconds | `tests/review-dec4.mjs` |
-| AC-E14.F6.7 | Any view | "Skip to the ledger", a navigation item for the view already open, the home link, or a link that opens a new tab (the WhatsApp reminder among them) is pressed | The status line says what the press did | `tests/review-dec4.mjs` (TEST-RESULTS s29, s31), `tests/phones-live.mjs` |
+| AC-E14.F6.7 | Any view | "Skip to the ledger", a navigation item for the view already open, the home link, or a link that opens a new tab (the WhatsApp reminder among them) is pressed | The status line says what the press did | `tests/review-dec4.mjs` (TEST-RESULTS s29, s31), `tests/phones-live.mjs`, `tests/eye.mjs` |
 
 ### E14.F7 The maker's mark
 

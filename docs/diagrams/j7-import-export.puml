@@ -15,7 +15,7 @@ O -> H : paste a shop file (JSON) or a CSV into the box,\nor use "Choose file"; 
 H -> H : read it; clean phones, kinds, amounts and dates;\nskip the rows that cannot be used
 note right of H : the file is read in the browser;\nnothing is uploaded
 H -> S : the loaded shop replaces the current one
-G -> S : round amounts with paise to whole rupees;\nleave out pictures that are not images or are too large
+G -> S : keep amounts with paise exactly;\nleave out pictures that are not images or are too large
 H --> O : "Loaded {shop}: {c} customers, {e} entries.", what was skipped,\nand the status line "Shop loaded." with the customers,\nthe total outstanding and "Undo"
 opt the wrong file
   O -> H : tap "Undo"

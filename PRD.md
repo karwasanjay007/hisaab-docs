@@ -1,6 +1,6 @@
 # Hisaab: product requirements
 
-This page describes version 1.5.7, the version on the live link.
+This page describes version 1.5.8, the version on the live link.
 
 Hisaab is a shop credit ledger, the khata a small shop keeps for who owes what. This page says what it must do
 and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the tech stack](TECH-STACK.md).
@@ -91,7 +91,8 @@ optional features are marked "Optional", and its one rule about the date is mark
 | On a desktop the same pill and menu are there, with Overdue and Recent entries in a panel on the right on a wide screen | Layout and themes |
 | I can switch between light and dark, and every screen is readable in both | Layout and themes |
 | The app opens without signal after one visit, and I can install it on my phone | Offline and install |
-| Amounts are in whole rupees, and an amount with paise is not saved until I choose | Checks on what is typed |
+| An amount I type is in whole rupees, and one with paise is not saved until I choose; a shop file keeps its exact amounts, so its balances add up | Checks on what is typed |
+| I can type a question in plain words, such as "How much does Ravi owe?", and the answer comes back with the ledger's own figures | Quick entry, typed and by voice |
 | I am told at once when an amount, a date, a phone number or a UPI ID is wrong, and nothing is saved until it is right | Checks on what is typed |
 | I am told when a change could not be kept because the storage of the device is full or blocked | Links and robustness |
 | A wrong or incomplete link, to a customer or to the pay page, does not leave me on a broken screen | Links and robustness |
@@ -105,7 +106,7 @@ optional features are marked "Optional", and its one rule about the date is mark
 | The same ledger on two devices at once | Everything a shop records stays in the browser of one device ([where data is kept](docs/data-model.md#where-data-is-kept)). The backup file moves a shop to another device by hand |
 | Taking the payment | The app builds a pay link and a QR code. The money moves in the customer's own UPI app, and the owner records the payment |
 | Stock, billing and invoices | The specification asks for a credit ledger only |
-| Paise | Amounts are whole rupees |
+| Paise in typed amounts | Typed amounts are whole rupees; paise in a shop file are kept |
 | Looking up whether a number is on WhatsApp | No such lookup exists without a business account and a server. The owner answers after a hello message |
 
 What the product does within its scope but only up to a point is listed under

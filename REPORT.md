@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.5.7.0, the version on the live link.
+This page describes version 1.5.8.0, the version on the live link.
 
 ## Status
 
@@ -18,14 +18,15 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). The files hold no run date and no version number, so none is given here. All 45 end in
-a pass.
+[evidence/](evidence/). On 5 December 2026, 30 runs of the suites below on the live link all passed; the
+`check` estimate read 100 of 100, with 61 hidden shops loaded and every figure matching.
 
 ### The specification
 
 | Test | What it covers | Result |
 | --- | --- | --- |
 | `brief` | Every required item of the specification | All pass |
+| `spec-strict` | The published ids and "done when" lines read word for word, with the sample shop and a different shop with paise, a customer with no entries, an advance payment and a paid-up customer; a reload; a second fresh browser; a payment with a picture | All pass, 75 checks |
 | `check` | The stable ids, the optional features and the figures of generated shops | All pass; its estimate reads 100 of 100 |
 | `single` | A hidden view keeps no copy of the entries: the first `img[data-shot]`, Edit or Delete in the page is the visible one, at 375 and 1280 px | All pass, 14 checks |
 | `robot` | The live link as an automated test browser sees it, at 1280 and 375 px: no failed request, no console error, every displayed in-page link reached by a robot click | ROBOT OK |
@@ -51,7 +52,7 @@ a pass.
 | `shops` | Several shops on one device | All pass, 25 checks |
 | `langs` | Nine languages loaded on demand; same figures in each | All pass, 25 checks |
 | `names` | Names in the script of the nine newer languages | All pass, 33 checks |
-| `rupees` | Whole rupees; imports with paise rounded | All pass, 28 checks |
+| `rupees` | Typed amounts in whole rupees; imports with paise kept exactly | All pass |
 | `guard` | Notices for a full or blocked browser store; picture limits | All pass, 48 checks |
 | `assist` | Theme button, navigation, skip link, unknown name in quick entry | All pass, 38 checks |
 | `offline` | One visit online, then offline: the app opens and the QR draws | All pass |
@@ -75,6 +76,7 @@ a pass.
 | `review-dec3` | Quick entry on an empty shop with no name typed: "Load sample shop" under the question loads the sample, at 375 and 1280 px, light and dark | All pass, 24 checks |
 | `review-dec4` | Each of the first controls says what it did in the status line, still there 3 seconds later; the figures after "Load sample shop"; the paste box and its button on the first screen of an empty shop, one of each; every stable id, at 375 and 1280 px ([checks s29 to s34](TEST-RESULTS.md)) | All pass, 92 checks |
 | `phones-live` | As four phones with touch taps, 320 to 412 px wide: light and dark, the skip link and "Load sample shop" each change the words on the page; the total and the balance of Ravi are on screen and still there after a reload; no sideways scroll; no failed request | All pass, 28 checks |
+| `eye` | The browser window, not the whole page, shortly after each press from a fresh load: a screen and the first words on the page for each step | Screens kept for a look |
 | `first-controls` | "Load sample shop" early on the page at five widths, light and dark; the top bar's button in three languages; words typed before loading filled afterwards; a first customer still starts at ₹0 | All pass, 76 checks |
 
 Each record is the file `last-<test>-live.txt`. Which test proves which acceptance criterion is in
@@ -159,7 +161,8 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 | N/A | WhatsApp check when a customer is added | Pass |
 | N/A | A voice failure says why and offers another way to speak | Pass |
 | N/A | Quick entry offers to add a name no customer has | Pass |
-| N/A | Money in whole rupees | Pass |
+| N/A | Typed money in whole rupees; a shop file's paise kept exactly | Pass |
+| N/A | A question typed in words answered with the ledger's figures | Pass |
 | N/A | A notice when the browser cannot keep a change | Pass |
 | N/A | Chat-style layout on phone and desktop | Pass |
 | N/A | Urdu right to left | Pass |
