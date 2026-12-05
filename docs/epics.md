@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.9, the version on the live link.
+This page describes version 1.6.0, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -18,7 +18,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | --- | --- | --- |
 | [E1 Customers](#e1-customers) | 5 | 24 |
 | [E2 Entries](#e2-entries) | 6 | 26 |
-| [E3 Payment screenshot](#e3-payment-screenshot) | 4 | 18 |
+| [E3 Payment screenshot](#e3-payment-screenshot) | 5 | 26 |
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
@@ -30,9 +30,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
-| **Total** | **80** | **341** |
+| **Total** | **81** | **349** |
 
-70 of the 341 criteria are checked by hand; the rest name the script that checks them.
+71 of the 349 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -212,6 +212,21 @@ As a shop owner I have the payment's date read from the screenshot, so that a pa
 | AC-E3.F4.3 | I picked a date before choosing the screenshot | The reading finishes | My date is left alone | `tests/shotdate.mjs` |
 | AC-E3.F4.4 | The screenshot shows only a date after today ("Valid till 31 Dec 2027") | The reading finishes | "Date" stays at today | `tests/shotdate.mjs` |
 | AC-E3.F4.5 | The date is written as "Nov 28, 2026", "28/11/2026", "28-11-26", "2026-11-28", "28th Nov 2026" or "01 Dec, 3:25 pm" | The text is read | Each gives the right day; a time alone, a reference number and "31/02/2026" give none | `tests/shotdate.mjs` |
+
+### E3.F5 Read a bill or a payment receipt as a whole
+
+As a shop owner I have the amount, the date and the other party read from any bill or payment receipt, so that I only check and save.
+
+| ID | Given | When | Then | Test |
+|---|---|---|---|---|
+| AC-E3.F5.1 | A UPI receipt that shows the amount paid twice and an offer "payments up to Rs 10,000" | The reading finishes | "Amount (₹)" reads the amount paid, 4422, not 10000 | `tests/shotread.mjs` |
+| AC-E3.F5.2 | The same receipt | The reading finishes | "Date" reads its date, "Note" reads "Paid to" with the name and the UTR, and the line reads "Read from the picture: a payment of Rs 4,422 dated 1 Dec 2026 to Asha General Stores" | `tests/shotread.mjs` |
+| AC-E3.F5.3 | A bill with a goods value of 24000, a tax line and "Grand Total 2,100.00" | The reading finishes | "Amount (₹)" reads 2100, "Date" reads the bill's date and "Note" reads "Bill from Krishna Enterprises" | `tests/shotread.mjs` |
+| AC-E3.F5.4 | The picture is a bill | The reading finishes | The type stays as it was and "Record as You gave (credit)" is offered; pressing it chooses credit and the offer goes | `tests/shotread.mjs` |
+| AC-E3.F5.5 | I typed an amount and a note before choosing the picture | The reading finishes | Both are left alone | `tests/shotread.mjs` |
+| AC-E3.F5.6 | The text of a tax invoice, of a bill with "Net Amount Rs 786", and of receipts with a phone number, a UTR, a year, weights, percentages, cashback or a later due date | The decision is made | Each gives the right kind, amount, date and party | `tests/shotread.mjs` |
+| AC-E3.F5.7 | A picture with only "Rs 120" | The reading finishes | The amount is 120, the date stays today and no kind is offered | `tests/shotread.mjs` |
+| AC-E3.F5.8 | Real photos of printed bills and real payment screenshots, kept outside the repository | `tests/shot-probe.mjs <folder>` is run | Each prints the date, amount and note the form was filled with, to compare with the paper by eye | checked by hand |
 
 ## E4 Shop overview
 
@@ -827,7 +842,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v28`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v29`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline

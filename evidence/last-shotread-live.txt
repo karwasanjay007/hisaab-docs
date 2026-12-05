@@ -1,0 +1,25 @@
+PASS decision: a UPI receipt with an offer line and the rupee sign read as a digit -> {"kind":"receipt","amount":4422,"date":"2026-12-01","party":"Asha General Stores","ref":"306680378760"}
+PASS decision: a UPI receipt with the amount once, with its sign -> {"kind":"receipt","amount":50000,"date":"2026-11-30","party":"Mahesh Traders","ref":"201929334139"}
+PASS decision: a tax invoice: the total with its rupee sign, not the tax line or the taxable value -> {"kind":"bill","amount":104422,"date":"2026-10-31","party":"Sri Balaji Traders"}
+PASS decision: a bill with "Grand Total" and the number on the same line -> {"kind":"bill","amount":2100,"date":"2026-11-28","party":"Krishna Enterprises"}
+PASS decision: a bill whose only total is "Net Amount Rs 786" -> {"kind":"bill","amount":786,"date":"2026-12-02","party":"Ganesh Medicals","ref":"A-2291"}
+PASS decision: a plain picture: "Rs 120" alone is still 120, and no kind is claimed -> {"kind":"","amount":120,"date":""}
+PASS decision: a phone number, a UTR and a year are never the amount -> {"kind":"receipt","amount":350,"party":"Ravi Kumar"}
+PASS decision: weights and percentages are never the amount -> {"kind":"bill","amount":5400}
+PASS decision: cashback and offers are never the amount -> {"kind":"receipt","amount":240,"party":"Lakshmi Stores"}
+PASS decision: a date after today is not the date of the paper -> {"kind":"bill","amount":900,"date":"2026-11-30"}
+PASS a drawn UPI receipt with an offer of Rs 10,000: the amount is 4422
+PASS its date is 1 Dec 2026
+PASS its note names who was paid and the UTR
+PASS the line says what was read
+PASS a receipt is a payment (the app chooses that for any picture), so nothing more is offered
+PASS a drawn bill: the amount is the Grand Total 2100, not the goods value 24000
+PASS its date is 28 Nov 2026
+PASS its note names the firm that issued it
+PASS a bill: credit is offered as a button and the type is not switched by itself
+PASS pressing the button chooses "You gave (credit)" and the offer goes
+PASS an amount and a note the owner typed first are left alone
+PASS a picture with only "Rs 120": 120, the date stays today, no kind is offered
+PASS no script error in the run
+
+SHOTREAD 23 of 23 pass

@@ -17,7 +17,7 @@ PASS picker: "12:05 28 Nov 2026 100%" -> 2026-11-28
 PASS a screenshot dated 28 Nov 2026: the Date box reads 2026-11-28, not today
 PASS and the amount is still read: 450
 PASS and the line says both were read
-PASS a screenshot with no date: the Date box stays at today and no date line shows
+PASS a screenshot with no date: the Date box stays at today and no date is claimed
 PASS a date the owner picked first is not replaced
 PASS a date after today in the picture is not set
 PASS a second picture with no date in the same form: the Date box goes back to today

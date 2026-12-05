@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.5.9, the version on the live link.
+This page describes version 1.6.0, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the

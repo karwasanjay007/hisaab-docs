@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.9.0 | Today's version, on the live link | This branch, `main` |
+| 1.6.0.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -30,6 +30,23 @@ What today's version has that the first release did not:
 | Questions in words | A question typed into the paste box or quick entry is answered with the ledger's own figures |
 
 The entries below are newest first.
+
+## Version 1.6.0.0 (5 December 2026)
+
+- A bill or a payment receipt is read as a whole (`shotread.js`). The line under the picture says, for example, "Read
+  from the picture: a payment of Rs 4,422 dated 1 Dec 2026 to Asha General Stores" or "a bill of Rs 2,100 dated 28 Nov
+  2026 from Krishna Enterprises".
+- The amount is the one that was paid or is to be paid. On a receipt an offer's figure ("payments up to ₹10,000",
+  cashback) is never taken, and a rupee sign read as a digit no longer changes the amount. On a bill it is the grand
+  total, not the tax line, the taxable value or the value of the goods. Phone numbers, UTR numbers, years, weights and
+  percentages are never the amount.
+- A photo of a printed bill is read twice more when the first reading is not enough, so a faint date or total is
+  found.
+- Note is filled with who the paper is from or to and its UTR or invoice number, when the owner has left it empty.
+- A picture still makes the entry a payment; when the picture is a bill, "Record as You gave (credit)" is offered as a
+  button. The type is never changed without a press.
+- An amount, a date or a note the owner typed first is never replaced.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v29`).
 
 ## Version 1.5.9.0 (5 December 2026)
 

@@ -12,7 +12,7 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.5.9.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Versions | 1.6.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
 | Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 39 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
@@ -68,7 +68,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | B4 | Search by name or phone | Yes; also by the name in Hindi or Telugu |
 | B5 | Put a UPI pay link in the reminder | Yes; a tappable pay page link and the UPI link itself |
 | B6 | Read the labels in Hindi or Telugu | Yes; both |
-| B7 | Have the amount read from the payment screenshot | Yes, and the payment's date with it; you check both before saving |
+| B7 | Have the amount read from the payment screenshot | Yes, from a payment receipt or a bill: the amount, the date, who it is from or to, and the UTR or invoice number; you check them before saving |
 | M | Read it in light and in dark | Yes; follows the device, with a button to switch |
 | N/A | Twelve languages | English, Hindi, Telugu, Bengali, Marathi, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu; Urdu runs right to left |
 | N/A | Customer names in the script of the chosen language | Yes; the owner can correct the Hindi and Telugu spelling |
