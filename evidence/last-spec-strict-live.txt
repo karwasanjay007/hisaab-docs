@@ -1,0 +1,83 @@
+PASS fresh page: #total-outstanding is in the page
+INFO fresh page: #import-box visible true, #shot-input in page 1
+PASS sample: exactly one #import-box and one #import-go
+PASS sample: one #total-outstanding
+PASS sample: #total-outstanding holds 11820 (or 11820)
+PASS sample: exactly 8 [data-customer] rows in the page
+PASS sample: Ravi Kumar balance 670
+PASS sample: reminder link for Ravi Kumar has the name and 670
+PASS sample: Sunita Devi balance 3470
+PASS sample: reminder link for Sunita Devi has the name and 3470
+PASS sample: Mohd Irfan balance 2810
+PASS sample: reminder link for Mohd Irfan has the name and 2810
+PASS sample: Anjali Reddy balance 1260
+PASS sample: reminder link for Anjali Reddy has the name and 1260
+PASS sample: Prakash Rao balance 230
+PASS sample: reminder link for Prakash Rao has the name and 230
+PASS sample: Fatima Begum balance 2830
+PASS sample: reminder link for Fatima Begum has the name and 2830
+PASS sample: Venkat Naidu balance 250
+PASS sample: reminder link for Venkat Naidu has the name and 250
+PASS sample: Kavitha S balance 300
+PASS sample: reminder link for Kavitha S has the name and 300
+PASS sample: no sideways scroll at 375 px
+PASS sample: total is 11820
+PASS sample: the total is on screen after the import
+PASS sample after reload: one #total-outstanding
+PASS sample after reload: #total-outstanding holds 11820 (or 11820)
+PASS sample after reload: exactly 8 [data-customer] rows in the page
+PASS sample after reload: Ravi Kumar balance 670
+PASS sample after reload: reminder link for Ravi Kumar has the name and 670
+PASS sample after reload: Sunita Devi balance 3470
+PASS sample after reload: reminder link for Sunita Devi has the name and 3470
+PASS sample after reload: Mohd Irfan balance 2810
+PASS sample after reload: reminder link for Mohd Irfan has the name and 2810
+PASS sample after reload: Anjali Reddy balance 1260
+PASS sample after reload: reminder link for Anjali Reddy has the name and 1260
+PASS sample after reload: Prakash Rao balance 230
+PASS sample after reload: reminder link for Prakash Rao has the name and 230
+PASS sample after reload: Fatima Begum balance 2830
+PASS sample after reload: reminder link for Fatima Begum has the name and 2830
+PASS sample after reload: Venkat Naidu balance 250
+PASS sample after reload: reminder link for Venkat Naidu has the name and 250
+PASS sample after reload: Kavitha S balance 300
+PASS sample after reload: reminder link for Kavitha S has the name and 300
+PASS sample after reload: no sideways scroll at 375 px
+PASS hidden shop over the sample: exactly one #import-box and one #import-go
+PASS hidden shop: one #total-outstanding
+PASS hidden shop: #total-outstanding holds 50774.5 (or 51074.5)
+PASS hidden shop: exactly 5 [data-customer] rows in the page
+PASS hidden shop: Meena Joshi balance 1075.5
+PASS hidden shop: reminder link for Meena Joshi has the name and 1075.5
+PASS hidden shop: Arun Pillai balance 49999
+PASS hidden shop: reminder link for Arun Pillai has the name and 49999
+PASS hidden shop: Zoya Khan balance -300
+INFO hidden shop: Zoya Khan balance -300, reminder links 1
+PASS hidden shop: No Entries Yet balance 0
+INFO hidden shop: No Entries Yet balance 0, reminder links 1
+PASS hidden shop: Paid Up Person balance 0
+INFO hidden shop: Paid Up Person balance 0, reminder links 1
+PASS hidden shop: no sideways scroll at 375 px
+PASS hidden shop after reload: one #total-outstanding
+PASS hidden shop after reload: #total-outstanding holds 50774.5 (or 51074.5)
+PASS hidden shop after reload: exactly 5 [data-customer] rows in the page
+PASS hidden shop after reload: Meena Joshi balance 1075.5
+PASS hidden shop after reload: reminder link for Meena Joshi has the name and 1075.5
+PASS hidden shop after reload: Arun Pillai balance 49999
+PASS hidden shop after reload: reminder link for Arun Pillai has the name and 49999
+PASS hidden shop after reload: Zoya Khan balance -300
+INFO hidden shop after reload: Zoya Khan balance -300, reminder links 1
+PASS hidden shop after reload: No Entries Yet balance 0
+INFO hidden shop after reload: No Entries Yet balance 0, reminder links 1
+PASS hidden shop after reload: Paid Up Person balance 0
+INFO hidden shop after reload: Paid Up Person balance 0, reminder links 1
+PASS hidden shop after reload: no sideways scroll at 375 px
+PASS fresh browser, hidden shop first: total
+PASS fresh browser, hidden shop first: 5 rows
+PASS one #shot-input in the page
+PASS after saving a payment with a picture, img[data-shot] is in the page
+PASS img[data-shot] is still in the page after a reload
+PASS the payment of 100 moved Meena from 1075.5 to 975.5
+PASS no console errors
+PASS no failed requests
+STRICT OK 75 of 75

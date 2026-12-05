@@ -3,9 +3,4 @@ PASS / at 1280 px: robot click on link "Hisaab Khata, made simple" (#/)
 PASS / at 1280 px: robot click on link "Add a customer" (#/s/add)
 PASS / at 1280 px: no failed requests
 PASS / at 1280 px: no console or page errors
-PASS / at 375 px: robot click on link "Skip to the ledger" (#main)
-PASS / at 375 px: robot click on link "Hisaab Khata, made simple" (#/)
-PASS / at 375 px: robot click on link "Add a customer" (#/s/add)
-PASS / at 375 px: no failed requests
-PASS / at 375 px: no console or page errors
 ROBOT OK
