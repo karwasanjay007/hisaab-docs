@@ -1,7 +1,7 @@
-Live regression of 1.5.8.0 on https://hisaab-hazel.vercel.app, 5 December 2026
+Live regression of 1.5.8.0 on https://hisaab-hazel.vercel.app, 5 December 2026 (evening run)
 brief: exit 0 | ALL PASS
-check:4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
 phone-import: exit 0 | ALL PASS (12 checks)
+check:4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
 critic: exit 0 | ALL PASS (14 checks)
 nav: exit 0 | ALL PASS
 final: exit 0 | ALL PASS
@@ -12,11 +12,11 @@ offline: exit 0 | ALL PASS
 profile: exit 0 | ALL PASS (36 checks)
 shops: exit 0 | ALL PASS (25 checks)
 addons-width: exit 0 | ALL PASS (54 checks)
-contrast: exit 0 | ALL PASS
 customer: exit 0 | ALL PASS (36 checks)
-langs: exit 0 | ALL PASS (25 checks)
+contrast: exit 0 | ALL PASS
 names: exit 0 | ALL PASS (33 checks)
 layout: exit 0 | ALL PASS (7 checks)
+langs: exit 0 | ALL PASS (25 checks)
 pay: exit 0 | ALL PASS (15 checks)
 sendways: exit 0 | ALL PASS (16 checks)
 wacheck: exit 0 | ALL PASS (19 checks)
@@ -26,12 +26,13 @@ guard: exit 0 | ALL PASS (48 checks)
 backup: exit 0 | ALL PASS (29 checks)
 review-dec3: exit 0 | ALL PASS 24
 review-dec4: exit 0 | ALL PASS (92 checks)
-[exited with code 0]
+rupees: exit 0 | ALL PASS (28 checks)
 sweep::0:31: exit 0 | ALL PASS (31 shops)
 sweep::31:61: exit 0 | ALL PASS (30 shops)
-rupees: exit 0 | ALL PASS (28 checks)
+negative: exit 0 | ALL PASS (60 checks)
 spec-strict: STRICT OK 75 of 75
 robot 1280: ROBOT OK | robot 375: ROBOT OK
-short-visit: SEEN 3 of 3
+short-visit: every press MOVED, no sideways scroll at 375 px
 phones-live: exit 0 | ALL PASS (28 checks)
-negative: exit 0 | ALL PASS (60 checks)
+results-md: RESULTS OK 49 of 49
+ledger.cjs (offline): ALL PASS | i18n-check.cjs: ALL PASS (11 languages)
