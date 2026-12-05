@@ -27,6 +27,7 @@ Each test runs in a fresh browser against the live link and writes its result to
 | --- | --- | --- |
 | `brief` | Every required item of the specification | All pass |
 | `spec-strict` | The published ids and "done when" lines read word for word, with the sample shop and a different shop with paise, a customer with no entries, an advance payment and a paid-up customer; a reload; a second fresh browser; a payment with a picture | All pass, 75 checks |
+| `negative` | Wrong input and broken data: nine kinds of broken shop file over a loaded shop; a file with wrong rows inside (no phone, a short phone, a phone twice, an amount that is text, negative or missing, markup in a name and a note); the customer form with wrong names and phones; the entry form with zero, negative, missing and oversized amounts; a text file as the payment picture; a damaged stored ledger; wrong dates and addresses; quick entry with words it cannot use | All pass, 60 checks: the ledger and the total stay as they were, a message says why, no markup runs, the page stands |
 | `check` | The stable ids, the optional features and the figures of generated shops | All pass; its estimate reads 100 of 100 |
 | `single` | A hidden view keeps no copy of the entries: the first `img[data-shot]`, Edit or Delete in the page is the visible one, at 375 and 1280 px | All pass, 14 checks |
 | `robot` | The live link as an automated test browser sees it, at 1280 and 375 px: no failed request, no console error, every displayed in-page link reached by a robot click | ROBOT OK |

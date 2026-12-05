@@ -1,0 +1,65 @@
+PASS the sample shop is in: 8 customers, 11,820
+PASS a shop file that is plain words: the ledger is unchanged
+PASS a shop file that is plain words: a message says so
+PASS a shop file that is cut-off JSON: the ledger is unchanged
+PASS a shop file that is cut-off JSON: a message says so
+PASS a shop file that is an empty object: the ledger is unchanged
+PASS a shop file that is an empty object: a message says so
+PASS a shop file that is an empty list: the ledger is unchanged
+PASS a shop file that is an empty list: a message says so
+PASS a shop file that is customers that is not a list: the ledger is unchanged
+PASS a shop file that is customers that is not a list: a message says so
+PASS a shop file that is entries that is not a list: the ledger is unchanged
+PASS a shop file that is entries that is not a list: a message says so
+PASS a shop file that is a number: the ledger is unchanged
+PASS a shop file that is a number: a message says so
+PASS a shop file that is null: the ledger is unchanged
+PASS a shop file that is null: a message says so
+PASS a shop file that is only spaces: the ledger is unchanged
+PASS odd rows: the total is a number, no NaN or undefined
+PASS odd rows: no NaN or [object Object] anywhere on the page
+PASS odd rows: markup in a name, a note and the shop name does not run
+PASS odd rows: a message says what was loaded or refused
+PASS odd rows: no phone has two rows
+PASS odd rows: every row has a 10 digit phone
+INFO odd rows: 4 rows, total ₹490 490 | Shop loaded. 4 Customers · Total outstanding ₹490
+    Undo
+    Send receipt | Loaded <img src=x onerror="window.__x=1">Shop: 4 customers, 4 entries. 1 entries had no date and are dated today. Skipped 
+PASS odd rows: the same after a reload
+PASS add a customer with 9 digits: nobody is added
+PASS add a customer with 9 digits: a message says why
+PASS add a customer with 11 digits: nobody is added
+PASS add a customer with 11 digits: a message says why
+PASS add a customer with letters: nobody is added
+PASS add a customer with letters: a message says why
+PASS add a customer with no phone: nobody is added
+PASS add a customer with no phone: a message says why
+PASS add a customer with no name: nobody is added
+PASS add a customer with no name: a message says why
+PASS add a customer with a name of spaces: nobody is added
+PASS add a customer with a name of spaces: a message says why
+PASS add a customer with a phone that is already there: nobody is added
+PASS add a customer with a phone that is already there: a message says why
+INFO a phone that starts with 1 is accepted with a warning: Customer added. Check the number: Indian mobile numbers start with 6, 7, 8 or 9, so WhatsApp may not reach this one.
+PASS save an entry with zero: nothing is saved and the total stays
+PASS save an entry with a negative amount: nothing is saved and the total stays
+PASS save an entry with no amount: nothing is saved and the total stays
+PASS save an entry with an amount beyond the limit: nothing is saved and the total stays
+PASS a text file given as the payment picture: the ledger is unchanged and the page stands
+PASS a damaged stored ledger: the page opens with a total and does not break
+PASS a stored ledger of the wrong shape: the page opens
+PASS after that, the sample shop still loads: 8 customers
+PASS the address ?today=not-a-date: the page opens with a total
+PASS the address ?today=2026-13-45: the page opens with a total
+PASS the address ?today=: the page opens with a total
+PASS the address ?today=%3Cscript%3E: the page opens with a total
+PASS the address #/customer/0000000000: the page opens with a total
+PASS the address #/nowhere: the page opens with a total
+PASS quick entry "500": nothing is saved by itself and no script runs
+PASS quick entry "Nobody Here 500 udhaar": nothing is saved by itself and no script runs
+PASS quick entry "Ravi": nothing is saved by itself and no script runs
+PASS quick entry "<img src=x onerror="wind": nothing is saved by itself and no script runs
+PASS quick entry "Ravi -500 udhaar": nothing is saved by itself and no script runs
+PASS quick entry "!!!???": nothing is saved by itself and no script runs
+PASS no page error or console error in any of these cases
+ALL PASS (60 checks)

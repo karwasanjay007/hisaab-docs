@@ -551,7 +551,7 @@ As the shop owner, I want the good rows loaded and the bad ones named so that on
 | AC-E8.F3.2 | An entry has no date, or a date that cannot be read | The file is loaded | The entry is kept with today's date and the message adds "{n} entries had no date and are dated today." | `tests/gaps.mjs` |
 | AC-E8.F3.3 | Amounts written with commas, spaces, Rs, INR, ₹, "/-" or "only"; dates written day first with /, . or - | The file is loaded | The amounts and dates are read correctly | `tests/gaps.mjs` |
 | AC-E8.F3.4 | The same phone twice in the customers list; an entry for a phone that is not in the list; a customer with no name | The file is loaded | The phone is kept once; the unlisted phone becomes a customer; the customer with no name is shown by the phone number | checked by hand |
-| AC-E8.F3.5 | An entry's amount has paise | The file is loaded | The amount is kept exactly as it is in the file, so each balance and the total are the exact sum of the entries, and the message says nothing about paise | `tests/rupees.mjs`, `tests/spec-strict.mjs` |
+| AC-E8.F3.5 | An entry's amount has paise | The file is loaded | The amount is kept exactly as it is in the file, so each balance and the total are the exact sum of the entries, and the message says nothing about paise | `tests/rupees.mjs`, `tests/spec-strict.mjs`, `tests/negative.mjs` |
 | AC-E8.F3.6 | An entry carries a picture that is not an image, or one over 400,000 characters long | The file is loaded | The picture is left out, the entry is kept, and the message adds "{n} pictures were left out (not an image, or too large). Their entries were kept." | `tests/guard.mjs` |
 
 ### E8.F4 Undo a load

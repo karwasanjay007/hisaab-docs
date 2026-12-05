@@ -34,3 +34,4 @@ spec-strict: STRICT OK 75 of 75
 robot 1280: ROBOT OK | robot 375: ROBOT OK
 short-visit: SEEN 3 of 3
 phones-live: exit 0 | ALL PASS (28 checks)
+negative: exit 0 | ALL PASS (60 checks)
