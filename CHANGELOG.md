@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.5.8.0 | Today's version, on the live link | This branch, `main` |
+| 1.5.9.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -30,6 +30,15 @@ What today's version has that the first release did not:
 | Questions in words | A question typed into the paste box or quick entry is answered with the ledger's own figures |
 
 The entries below are newest first.
+
+## Version 1.5.9.0 (5 December 2026)
+
+- The date of a payment is read from its screenshot as well as the amount. A screenshot that shows "28 Nov 2026,
+  3:20 pm" sets the Date box to 28 November 2026, and the line under the picture says so. It used to stay at today,
+  so a payment made last week was saved as paid today (`shotdate.js`).
+- With no date in the picture the Date box stays at today. A date the owner picked first is not replaced, a date
+  after today is never set, and a second picture in the same form does not keep the first one's date.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v28`).
 
 ## Version 1.5.8.0 (5 December 2026)
 

@@ -19,6 +19,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
   Component(compact, "Compact layout", "compact.js, compact.css", "Quick entry pill, the + menu, summary strip, right panel, right to left for Urdu. Hooks: render")
   Component(backup, "Backup reminder", "backup.js, backup.css", "Backup notice after 7 days; Last backup line. Hooks: render, export")
   Component(seen, "First screen import", "seen.js, seen.css", "Empty shop: paste box on the first screen. Hooks: render")
+  Component(shotdate, "Date from the screenshot", "shotdate.js", "The payment's date found in the text the reader read and put in the Date box; stays at today when there is none. Listens to hisaab:shot-text")
   Component(answer, "Answer in words", "answer.js", "Words typed into the paste box or quick entry answered with the total, customers and a named balance. Nothing saved")
 
   Component(langs, "More languages", "langs.js", "Nine more languages, each fetched when chosen. Adds a language and its quick entry words")
@@ -28,7 +29,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
 }
 
 Container(i18nfiles, "Language files", "i18n/*.json", "One file per language; groups core, profile, shops, customer, extras, compact, backup; 261 text keys")
-Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v27 as the fallback; the reader in hisaab-reader-v1")
+Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v28 as the fallback; the reader in hisaab-reader-v1")
 ContainerDb(ls, "localStorage", "Web Storage", "hisaab.v1, hisaab.shops, hisaab.wa, hisaab.backup, hisaab.guard")
 
 Lay_R(profile, extras)

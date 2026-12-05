@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.5.8, the version on the live link.
+This page describes version 1.5.9, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -18,7 +18,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | --- | --- | --- |
 | [E1 Customers](#e1-customers) | 5 | 24 |
 | [E2 Entries](#e2-entries) | 6 | 26 |
-| [E3 Payment screenshot](#e3-payment-screenshot) | 3 | 13 |
+| [E3 Payment screenshot](#e3-payment-screenshot) | 4 | 18 |
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
@@ -30,9 +30,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
-| **Total** | **79** | **336** |
+| **Total** | **80** | **341** |
 
-70 of the 336 criteria are checked by hand; the rest name the script that checks them.
+70 of the 341 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -200,6 +200,18 @@ As a shop owner I know what the screenshot reader needs, so that I am not surpri
 | AC-E3.F3.2 | I choose a screenshot for the first time | The message "Reading the amount from the screenshot..." shows | The reader is fetched from `cdn.jsdelivr.net` and kept in the browser cache `hisaab-reader-v1`; the picture itself is read in the browser | `tests/offline-all.mjs` |
 | AC-E3.F3.3 | The phone is offline and the reader was never used with a signal | I choose a screenshot | The picture is attached and I type the amount myself | checked by hand |
 | AC-E3.F3.4 | The language is not English, Hindi or Telugu | I choose a screenshot | The reader looks for English text only | checked by hand |
+
+### E3.F4 Read the date from the screenshot
+
+As a shop owner I have the payment's date read from the screenshot, so that a payment made earlier is not saved as paid today.
+
+| ID | Given | When | Then | Test |
+|---|---|---|---|---|
+| AC-E3.F4.1 | I choose a screenshot that shows "Rs 450" and "28 Nov 2026, 3:20 pm" | The reading finishes | "Date" reads 28 November 2026, "Amount (₹)" reads 450, and the message says both were read | `tests/shotdate.mjs` |
+| AC-E3.F4.2 | I choose a screenshot with no date in it | The reading finishes | "Date" stays at today and no date line shows | `tests/shotdate.mjs` |
+| AC-E3.F4.3 | I picked a date before choosing the screenshot | The reading finishes | My date is left alone | `tests/shotdate.mjs` |
+| AC-E3.F4.4 | The screenshot shows only a date after today ("Valid till 31 Dec 2027") | The reading finishes | "Date" stays at today | `tests/shotdate.mjs` |
+| AC-E3.F4.5 | The date is written as "Nov 28, 2026", "28/11/2026", "28-11-26", "2026-11-28", "28th Nov 2026" or "01 Dec, 3:25 pm" | The text is read | Each gives the right day; a time alone, a reference number and "31/02/2026" give none | `tests/shotdate.mjs` |
 
 ## E4 Shop overview
 
@@ -815,7 +827,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v27`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v28`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline

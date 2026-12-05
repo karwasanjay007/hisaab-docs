@@ -1,4 +1,4 @@
-Live regression of 1.5.8.0 on https://hisaab-hazel.vercel.app, 5 December 2026 (evening run)
+Live regression of 1.5.9.0 on https://hisaab-hazel.vercel.app, 5 December 2026
 brief: exit 0 | ALL PASS
 phone-import: exit 0 | ALL PASS (12 checks)
 check:4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
@@ -26,13 +26,11 @@ guard: exit 0 | ALL PASS (48 checks)
 backup: exit 0 | ALL PASS (29 checks)
 review-dec3: exit 0 | ALL PASS 24
 review-dec4: exit 0 | ALL PASS (92 checks)
-rupees: exit 0 | ALL PASS (28 checks)
 sweep::0:31: exit 0 | ALL PASS (31 shops)
+rupees: exit 0 | ALL PASS (28 checks)
 sweep::31:61: exit 0 | ALL PASS (30 shops)
 negative: exit 0 | ALL PASS (60 checks)
+shotdate: SHOTDATE 24 of 24 pass
 spec-strict: STRICT OK 75 of 75
 robot 1280: ROBOT OK | robot 375: ROBOT OK
-short-visit: every press MOVED, no sideways scroll at 375 px
 phones-live: exit 0 | ALL PASS (28 checks)
-results-md: RESULTS OK 49 of 49
-ledger.cjs (offline): ALL PASS | i18n-check.cjs: ALL PASS (11 languages)

@@ -1,0 +1,26 @@
+PASS picker: "Paid to Lakshmi Store ₹450 28 Nov 2026, 3:20 pm" -> 2026-11-28
+PASS picker: "Completed 1 December 2026 at 15:25" -> 2026-12-01
+PASS picker: "Nov 28, 2026 03:20 PM UPI transaction ID 633312345678" -> 2026-11-28
+PASS picker: "Paid on 28/11/2026 Rs 450" -> 2026-11-28
+PASS picker: "Date 28-11-26 Amount 450.00" -> 2026-11-28
+PASS picker: "2026-11-28 15:20:11 SUCCESS" -> 2026-11-28
+PASS picker: "01 Dec, 3:25 pm To Ravi Kumar" -> 2026-12-01
+PASS picker: "28th Nov 2026 Payment successful" -> 2026-11-28
+PASS picker: "Paid 20 Dec 10:30 am" -> 2025-12-20
+PASS picker: "3:25 pm ₹1,500 paid to Sunita" -> no date
+PASS picker: "Ref 123456789012 Rs 450 only" -> no date
+PASS picker: "Valid till 31 Dec 2027. Paid 30 Nov 2026" -> 2026-11-30
+PASS picker: "31/02/2026 Rs 100" -> no date
+PASS picker: "२८/११/२०२६ रु 450" -> 2026-11-28
+PASS picker: "Sept 5, 2026 paid ₹99" -> 2026-09-05
+PASS picker: "12:05 28 Nov 2026 100%" -> 2026-11-28
+PASS a screenshot dated 28 Nov 2026: the Date box reads 2026-11-28, not today
+PASS and the amount is still read: 450
+PASS and the line says both were read
+PASS a screenshot with no date: the Date box stays at today and no date line shows
+PASS a date the owner picked first is not replaced
+PASS a date after today in the picture is not set
+PASS a second picture with no date in the same form: the Date box goes back to today
+PASS no script error in the run
+
+SHOTDATE 24 of 24 pass
