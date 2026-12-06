@@ -1,12 +1,12 @@
 # Test results
 
-Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 5 December 2026. **49 of 49 checks hold.**
+Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 6 December 2026. **54 of 54 checks hold.**
 
 Each check was done in a fresh browser on the live link. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
-- [The whole scope](#the-whole-scope): 17 items, each with the checks that show it.
+- [The whole scope](#the-whole-scope): 18 items, each with the checks that show it.
 - [The ledger in twelve languages](#the-ledger-in-twelve-languages).
-- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 22 points, each checked again.
+- [Points raised, and what the page does now](#points-raised-and-what-the-page-does-now): 27 points, each checked again.
 - [Each check with its screen](#each-check-with-its-screen).
 
 To see the same shop yourself, press **Load sample shop** in the app.
@@ -32,6 +32,7 @@ To see the same shop yourself, press **Load sample shop** in the app.
 | 15 | A UPI pay link in the reminder | [A UPI pay link in the reminder](#a-upi-pay-link-in-the-reminder) | Holds |
 | 16 | Labels in Hindi and Telugu (twelve languages in all) | [The ledger in twelve languages](#the-ledger-in-twelve-languages) | Holds |
 | 17 | The amount read from a payment screenshot | [The amount read from a payment screenshot](#the-amount-read-from-a-payment-screenshot) | Holds |
+| 18 | Delivery rounds: today's round, and a delivery by item and quantity | [Today's round lists who to visit](#todays-round-lists-who-to-visit), [A delivery by item works out its amount](#a-delivery-by-item-works-out-its-amount), [An item price with paise is kept](#an-item-price-with-paise-is-kept) | Holds |
 
 ## The ledger in twelve languages
 
@@ -82,6 +83,11 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 | 20 | Words typed into the paste box changed nothing on the page | [Words typed into the paste box on an empty shop](#words-typed-into-the-paste-box-on-an-empty-shop) | Holds |
 | 21 | A question typed into quick entry was not answered with the ledger's figures | [A question typed into quick entry](#a-question-typed-into-quick-entry) | Holds |
 | 22 | A shop file with paise was rounded to whole rupees, so the balance was not the exact sum of its entries | [A shop file with paise keeps its exact amounts](#a-shop-file-with-paise-keeps-its-exact-amounts) | Holds |
+| 23 | After "Load sample shop" the total and Ravi's row had not been seen on the page | [The sample shop, in one click](#the-sample-shop-in-one-click), [The figures after "Load sample shop"](#the-figures-after-load-sample-shop) | Holds |
+| 24 | The WhatsApp link, the 9-digit refusal, an entry after a reload, the screenshot and the import box had not been seen | [WhatsApp reminder](#whatsapp-reminder), [A wrong phone number is refused](#a-wrong-phone-number-is-refused), [Kept after a reload](#kept-after-a-reload), [A payment with its screenshot](#a-payment-with-its-screenshot), [Another shop](#another-shop), [The paste box](#the-paste-box) | Holds |
+| 25 | Quick entry used after an item was chosen saved the item's amount, not the typed one | [Quick entry after an item was chosen](#quick-entry-after-an-item-was-chosen) | Holds |
+| 26 | A change note stayed with the old phone number | [A change note follows a new phone number](#a-change-note-follows-a-new-phone-number) | Holds |
+| 27 | An item price with paise was rounded in the shop file | [An item price with paise is kept](#an-item-price-with-paise-is-kept) | Holds |
 
 ## Each check with its screen
 
@@ -161,7 +167,7 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** Choose a payment picture that shows "₹ 500", with the amount box empty
 - **Expected:** The amount box reads 500
-- **What the page showed:** The amount box reads 500. The page says: "Read Rs 500 from the screenshot. Check it before saving."
+- **What the page showed:** The amount box reads 500. The page says: "Read from the picture: a payment of Rs 500 to Lakshmi Provision Store. Check it before saving. Reading the picture more carefully…"
 - **Result:** holds
 
 ![The amount read from a payment screenshot](evidence/results/s09.png)
@@ -332,7 +338,7 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** A visit that loads the sample, saves an entry, opens five screens and changes the language, with every request and the browser log watched
 - **Expected:** No request answered 400 or above, and no error in the log
-- **What the page showed:** 43 requests, 0 failed or logged as errors
+- **What the page showed:** 52 requests, 0 failed or logged as errors
 - **Result:** holds
 
 ![No failed request](evidence/results/s28.png)
@@ -417,3 +423,48 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 - **Result:** holds
 
 ![A shop file with paise keeps its exact amounts](evidence/results/s37.png)
+
+### Today's round lists who to visit
+
+- **Done:** Load the sample shop, switch delivery rounds on with a town, a route and three customers on it, then open Today's round
+- **Expected:** The round lists those customers with what each owes, and its total
+- **What the page showed:** The round shows 3 customers, among them Ravi Kumar, Sunita Devi, Mohd Irfan. Market Road: 3 outlets owe ₹6,950
+- **Result:** holds
+
+![Today's round lists who to visit](evidence/results/s38.png)
+
+### A delivery by item works out its amount
+
+- **Done:** With delivery rounds on, choose a customer, the item Grain at ₹240 a kg and 5 kg, and save
+- **Expected:** The amount is 1200, worked out and not typed, and the balance rises by ₹1,200
+- **What the page showed:** Amount box: 1200 (worked out). Ravi Kumar: ₹670 before, ₹1870 after. Saved as 5 kg at ₹240, note "Grain 5 kg"
+- **Result:** holds
+
+![A delivery by item works out its amount](evidence/results/s39.png)
+
+### Quick entry after an item was chosen
+
+- **Done:** With Grain and 5 kg chosen (amount 1200), type another customer's name with "300 udhaar" into quick entry
+- **Expected:** The form takes 300 from the sentence and the item is cleared
+- **What the page showed:** Before: 1200. After quick entry the form reads Sunita Devi · 9000000102, amount 300, item none
+- **Result:** holds
+
+![Quick entry after an item was chosen](evidence/results/s40.png)
+
+### A change note follows a new phone number
+
+- **Done:** Edit an entry of a customer, then change that customer's phone number
+- **Expected:** The customer page under the new number still shows the Changes list and the note under the entry
+- **What the page showed:** The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries6 Dec 2026, 07:10"). Note under the entry: 1
+- **Result:** holds
+
+![A change note follows a new phone number](evidence/results/s41.png)
+
+### An item price with paise is kept
+
+- **Done:** With the item Green Tea at ₹62.50 a packet, save 2 packets, then download the shop file
+- **Expected:** The entry is ₹125 and the shop file carries the price 62.5
+- **What the page showed:** Amount box: 125. Saved: ₹125 for 2 packets at ₹62.5
+- **Result:** holds
+
+![An item price with paise is kept](evidence/results/s42.png)
