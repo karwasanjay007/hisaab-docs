@@ -1,6 +1,6 @@
 # Hisaab: tech stack
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Hisaab is plain HTML, CSS and JavaScript served as static files. There is no server of its own and no database.
 A shop's notebook belongs to one owner and sits in one pocket: it has to open at once on a cheap phone, work
@@ -18,7 +18,7 @@ does not follow the owner to a second device by itself; the backup file does tha
 | Features beside the ledger | Separate script and style files that reach the ledger through one object, `window.Hisaab` ([the files](ARCHITECTURE.md#the-files)) | A feature that fails cannot stop the ledger | Nothing |
 | QR code | qrcode-generator, kept on the site as `vendor/qrcode.min.js` (MIT licence), loaded when a QR code or a statement is first drawn | The QR is drawn on the device as SVG and still works offline | Nothing |
 | Fonts | Fraunces, Inter, Baloo 2, Noto Sans, Noto Sans Devanagari and Noto Sans Telugu, served from the site: `fonts/fonts.css` and sixteen `.woff2` files, each family with its OFL licence text. Other scripts use the fonts of the device | Hindi and Telugu draw properly, and a visit asks no font host | Nothing |
-| Languages | English, Hindi and Telugu inside the main script; nine more as one JSON file each in `i18n/`, fetched from the site when chosen and kept offline from the first visit | A visit in a built-in language fetches nothing extra, and every language works with no signal | Nothing |
+| Languages | English, Hindi and Telugu inside the main script; nine more as one JSON file each in `i18n/`, fetched from the site when chosen and kept offline from the first visit. The words of delivery rounds and change notes are in their own script file in English, Hindi, Telugu and Kannada, and show in English in the other eight | A visit in a built-in language fetches nothing extra, and every language works with no signal | Nothing |
 | Screenshot | Shrunk in the browser on a canvas and kept as a JPEG inside the entry | A full-size picture would fill the browser's storage quickly | Nothing |
 | Screenshot reader | Tesseract.js 5.1.1, fetched from `https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js` only when a screenshot is chosen. It then fetches its own engine and language files; the service worker keeps them, so it works offline after one use. The picture is read in the browser | No key and no server; too large to carry on every visit | Nothing |
 | Voice entry | The browser's own speech recognition. In most browsers the audio goes to the browser maker's service. The microphone button is hidden where the browser has none | No key and no server; typing always works | Nothing |

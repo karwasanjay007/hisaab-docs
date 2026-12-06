@@ -1,0 +1,43 @@
+PASS the second context runs without rounds.js
+PASS total outstanding is the same with and without rounds.js | ₹11,820 11820 vs ₹11,820 11820
+PASS the customer rows are the same with and without rounds.js | 8 rows
+PASS a shop that never touched the switch stores nothing new
+PASS the stored shop has no rounds key | customers,entries,shop,upi
+PASS the block is in Shop settings
+PASS the switch is off by default
+PASS with the switch off, the lists are hidden
+PASS the settings and profile forms are still there
+PASS with the switch on, the lists show
+PASS empty towns say so | No towns yet. Add one to start.
+PASS empty routes say so
+PASS empty items say so
+PASS a route with no town is refused | Add a town first, then choose it for the route.
+PASS a town with no name is refused
+PASS the same town twice is refused | This name is already in the list.
+PASS two towns are kept
+PASS two routes are kept under Riverside
+PASS a town with routes is not removed | Riverside still has 2 routes. Remove them or move them to another town first.
+PASS the tea set-up adds Dust, Grain and Hotel Mix by the kilo | Dust, Grain, Hotel Mix
+PASS and the four customer types, each with an id | Home, Tea stall, Hotel, Canteen
+PASS a price not yet given shows "Not set"
+PASS using the set-up twice adds nothing twice
+PASS Grain is priced at 420 for 1 kg
+PASS a price below zero is refused and the old price stays | Enter a price of zero or more, in rupees.
+PASS another item with its own unit and price is added | {"id":"imxb914pj2mfoc","name":"Green Tea","unit":"packet","price":62.5}
+PASS a renamed route keeps its id
+PASS an item used in an entry is not removed | Grain is used in 1 entries, so it stays in the list.
+PASS after a reload the switch, towns, routes and items are still there
+PASS and the price shows in its box
+PASS with the switch on, total and rows are still the same | ₹11,820 11820
+PASS the backup file carries the lists
+PASS loading a shop file without the lists leaves the shop's own lists in place
+PASS loading the backup file on a clean phone brings the lists back
+PASS and the ledger from that file is the same | ₹11,820 11820
+PASS a damaged list in a file is made safe | {"on":false,"towns":[{"id":"t1","name":"A"}],"routes":[],"items":[{"id":"i1","name":"Rice","unit":"piece","price":0}],"kinds":[],"collectDays":30}
+PASS no sideways scroll at 375 px in Telugu | 0
+PASS the block speaks Telugu | డెలివరీ రౌండ్లు
+PASS every button and box in the block is at least 44 px high | 0 too small
+PASS and Hindi | डिलीवरी राउंड
+PASS no sideways scroll at 320 px in Hindi | 0
+PASS no page errors | 
+ROUNDS OK 42/42

@@ -1,0 +1,37 @@
+@startuml j13-set-up-rounds
+!include c4-sequence.iuml
+title J13 Set up delivery rounds
+actor "Owner" as O <<person>>
+box "Hisaab in the browser"
+participant "Delivery rounds in\nShop settings\n(rounds.js)" as R <<component>>
+participant "Route and type\non a customer\n(outlets.js)" as C <<component>>
+database "Browser storage\n(localStorage)" as S <<store>>
+end box
+== Turn it on ==
+O -> R : open "Shop settings", tick\n"Use delivery rounds in this shop"
+R -> S : save the switch with the shop
+R --> O : "Delivery rounds are on for this shop."\nand the lists appear
+note over R : off by default; with it off\nonly the switch shows
+== A starting set-up ==
+O -> R : under "Start from a set-up" choose\n"Tea agency", press "Use this set-up"
+R -> S : add its items and customer types
+R --> O : "Set-up added: 3 items and\n4 customer types."
+== Towns, routes, items and prices ==
+O -> R : add a town under "Towns", a route under\n"Routes" with its "Town of the route", and\ntype each "Price for 1 kg, in rupees"
+R -> S : save the lists
+O -> R : press "Remove" on a row
+alt the row is still in use
+  R --> O : it stays, and the block says why
+else nothing uses it
+  R -> S : save the list without the row
+  R --> O : "{name} removed."
+end
+== Route and type on a customer ==
+O -> C : in "Add a customer" or "Customer details"\nchoose a "Route" and a "Type", and save
+C -> S : keep the route and the type\nwith the customer
+C --> O : the customer's page shows\ntown, route and type
+== Filter by town and route ==
+O -> C : open "Customers", choose a "Town"\nand a "Route" above the list
+C --> O : only that route's rows, and\n"Market Road: 2 outlets, ₹4,600 owed"
+note over C : the first screen shows no filter\nand hides no row
+@enduml

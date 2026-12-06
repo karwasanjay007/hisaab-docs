@@ -1,6 +1,6 @@
 # Hisaab: implementation plan
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 How a developer runs Hisaab, tests it and releases it, and the order it was built in. What each file does is in
 [the architecture](ARCHITECTURE.md#the-files).
@@ -63,6 +63,21 @@ Each result is kept as `tests/last-<name>-live.txt`. A run is good when its last
 test `check.mjs` ends with a line of totals in its place. The latest results are in
 [the report](REPORT.md#latest-results-on-the-live-link).
 
+Delivery rounds and change notes have seven test files, run the same way:
+
+| Test | What it checks |
+| --- | --- |
+| `rounds.mjs` | The switch in Shop settings, the four lists, the starting set-ups, and that the ledger is the same with the switch off |
+| `outlets.mjs` | Route and type on a customer, and the Town and Route filter on Customers and Overdue |
+| `round.mjs` | Today's round: the list, the total line, Collect, Deliver and Remind, and the return to the round after a save |
+| `deliver.mjs` | Delivery by item and quantity, the price kept on the entry, "Save and add another", and Paid by |
+| `changes.mjs` | Change notes after an edit and a delete, and their removal on Undo |
+| `lastline.mjs` | The last delivery line in the reminder and the receipt |
+| `rounds-contrast.mjs` | Text contrast of these screens in light and dark, at 1280 and 375 px |
+
+The older tests are also run once with delivery rounds switched on, so a shop that uses them keeps everything
+the ledger did before.
+
 After a change, run the tests of what the change touches and `brief.mjs`. Run every test before a release and
 again on the live link after it. A new feature brings its own test file; an earlier test is not edited to make a
 change pass.
@@ -70,7 +85,7 @@ change pass.
 ## Release it
 
 1. **Raise the offline cache name.** In `sw.js`, raise the number in the cache name with every release (today
-   `hisaab-v29`). Without it a returning visitor can keep old files. A new file of the app is also added to the
+   `hisaab-v31`). Without it a returning visitor can keep old files. A new file of the app is also added to the
    list the worker keeps ([offline](ARCHITECTURE.md#offline)).
 2. **Set the version.** Put the new number on the first line of `VERSION`.
 3. **Run every test locally**, the two Node scripts first. All must pass.
@@ -110,5 +125,9 @@ A release that fails on the live link is rolled back by promoting the earlier de
 15. Fonts and the QR library served from the site, and unit tests of the ledger maths.
 16. The desktop layout with its right panel, and Urdu right to left.
 17. Questions typed in words answered with the ledger's own figures, and a shop file's paise kept exactly.
+18. A bill or a payment receipt read as a whole: the amount, the date, who it is from or to, and its number.
+19. Delivery rounds behind one switch: the set-up in Shop settings, route and type on a customer, Today's round,
+    delivery by item, and how a payment was made.
+20. Change notes for every shop, and the last delivery in a reminder and a receipt.
 
 The dated history, version by version, is in [the changelog](CHANGELOG.md).

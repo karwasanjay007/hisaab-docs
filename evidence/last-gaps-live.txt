@@ -13,7 +13,7 @@ PASS edit offers Undo
 PASS edit applied
 PASS undo restored the entry
 PASS balance back to 3,470
-hi ocr msg: स्क्रीनशॉट से रु 450 पढ़ा। सेव करने से पहले जाँच लें। | amount: 450
+hi ocr msg: तस्वीर से पढ़ा: रु 450। सेव करने से पहले जाँच लें। | amount: 450
 PASS Hindi screenshot amount read
 PASS no console errors 
 ALL PASS

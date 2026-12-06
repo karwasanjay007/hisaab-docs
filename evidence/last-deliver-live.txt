@@ -1,0 +1,39 @@
+PASS with the switch off the ledger is the same as without the add-ons
+PASS with the switch off the form has no item, quantity or cash and UPI choice
+PASS with the switch off a large payment saves at once and the entry has no new field
+PASS a credit shows the item list; quantity waits for an item
+PASS the list holds the shop's items | No item, only an amount|Grain|Dust|Packet 250
+PASS 5 kg of Grain at 240 fills the amount with 1200 | 1200
+PASS and shows the sum | 5 kg × ₹240 = ₹1,200
+PASS saving raises the balance by exactly 5 times the price
+PASS the entry reads "Grain 5 kg" and keeps item, unit, quantity and price | {"id":"emxb8yftubos2a","type":"credit","amount":1200,"note":"Grain 5 kg","itemId":"i1","item":"Grain","unit":"kg","qty":5,"price":240}
+PASS the customer page shows "Grain 5 kg"
+PASS after saving the form is clear and the amount can be typed again
+PASS 2.5 packets at 85 is 213, a whole rupee amount | 213
+PASS an item with no price says "Set the price for Dust in Settings first." and saves nothing
+PASS an item with no quantity asks for it and saves nothing
+PASS "Save and add another" shows once an item is chosen
+PASS it saves the item and stays on the form
+PASS the second item of the delivery is its own entry | Packet 250 4 packet 340
+PASS a credit with no item saves as before
+PASS a note the owner typed is kept; the item is still on the entry
+PASS a new price does not change an old entry
+PASS editing the entry opens its item and quantity | editing true
+PASS and 6 kg uses the price of that day, 240 | 1440
+PASS the edited entry reads "Grain 6 kg" at 1440
+PASS Collect opens a payment of the full balance with Cash chosen
+PASS the second tap saves it: the balance is 0 and the entry says Cash | {"id":"emxb8yjz781c5a","type":"payment","amount":3470,"note":"Cash","mode":"cash"}
+PASS back on the round, and the route total dropped by that amount | 3470
+PASS a payment larger than the balance asks first and saves nothing | This is more than the ₹3,245 owed. Press Save again to record it.
+PASS the second press saves it, marked UPI
+PASS the payment photo box is still there
+PASS the shop file carries the item, quantity and price of an entry
+PASS loading that file into another shop brings every entry back the same
+PASS loading a plain copy of the same shop keeps what the entries were made of
+PASS an item that entries use cannot be removed | Grain is used in 3 entries, so it stays in the list.
+PASS the form speaks Kannada | ಪ್ರಮಾಣ (ಕೆಜಿ)
+PASS no sideways scroll at 375 px in Kannada | 0
+PASS no sideways scroll at 320 px | 0
+PASS the new boxes and the button are at least 44 px high | 0
+PASS no page errors | 
+DELIVER OK 38/38

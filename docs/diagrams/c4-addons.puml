@@ -23,6 +23,13 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
   Component(shotread, "Bill and receipt reader", "shotread.js", "Reads the picture twice more, then decides kind, amount, date, other party and reference; fills Amount, Date and Note. Listens to hisaab:shot-text")
   Component(answer, "Answer in words", "answer.js", "Words typed into the paste box or quick entry answered with the total, customers and a named balance. Nothing saved")
 
+  Component(rounds, "Delivery set-up", "rounds.js, rounds.css", "The switch in Shop settings; towns, routes, items with prices, customer types. Sets Hisaab.rounds. Hooks: render, imported, export")
+  Component(outlets, "Route and type", "outlets.js", "Route and type on a customer; the Town and Route filter on Customers and Overdue. Hooks: render, imported")
+  Component(round, "Today's round", "round.js", "The view #/s/round: a route's customers who owe, with Collect, Deliver and Remind. Hooks: render")
+  Component(deliver, "Delivery and paid by", "deliver.js", "Item and quantity on a credit; Cash or UPI on a payment; a payment above the balance asks once. Hooks: render, imported, export")
+  Component(changes, "Change notes", "changes.js", "Keeps what an edited or deleted entry was, in every shop; the Changes card. Hooks: render, imported, export")
+  Component(lastline, "Last delivery line", "lastline.js", "Adds the last delivery to the reminder and the receipt. Hooks: render")
+
   Component(langs, "More languages", "langs.js", "Nine more languages, each fetched when chosen. Adds a language and its quick entry words")
   Component(shops, "Several shops", "shops.js, shops.css", "Add, switch and remove shops; Import as a new shop. Hooks: render, imported; replaces the shop")
   Component(wacheck, "WhatsApp check", "wacheck.js", "Hello message and the owner's answer per number. Hooks: render, imported")
@@ -30,7 +37,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
 }
 
 Container(i18nfiles, "Language files", "i18n/*.json", "One file per language; groups core, profile, shops, customer, extras, compact, backup; 261 text keys")
-Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v29 as the fallback; the reader in hisaab-reader-v1")
+Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v31 as the fallback; the reader in hisaab-reader-v1")
 ContainerDb(ls, "localStorage", "Web Storage", "hisaab.v1, hisaab.shops, hisaab.wa, hisaab.backup, hisaab.guard")
 
 Lay_R(profile, extras)
@@ -46,6 +53,12 @@ Lay_R(shops, wacheck)
 Lay_R(wacheck, guard)
 Lay_D(guard, seen)
 Lay_R(seen, answer)
+Lay_D(langs, rounds)
+Lay_R(rounds, outlets)
+Lay_R(outlets, round)
+Lay_R(round, deliver)
+Lay_D(rounds, changes)
+Lay_R(changes, lastline)
 
 Rel(app, profile, "window.Hisaab: every add-on starts only if it exists")
 Rel(langs, i18nfiles, "Fetches the chosen language", "fetch")

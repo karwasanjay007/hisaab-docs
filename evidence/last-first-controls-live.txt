@@ -7,11 +7,11 @@ PASS 375 dark: "Load sample shop" is control 6 of the page | Skip to the ledger 
 PASS 375 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
 PASS 375 dark: no page error | 
 PASS 768 light: the shop starts empty
-PASS 768 light: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Speak the entry
+PASS 768 light: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Load shop
 PASS 768 light: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
 PASS 768 light: no page error | 
 PASS 768 dark: the shop starts empty
-PASS 768 dark: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Speak the entry
+PASS 768 dark: "Load sample shop" is control 5 of the page | Skip to the ledger | Smart AI for Business (opens in a new tab) | Hisaab home | Switch light or dark | Load sample shop | Add a customer | Load shop
 PASS 768 dark: the top-bar button shows from 1024 px only; nothing scrolls sideways | {"n":0,"total":"₹0 0","top":false,"side":0,"hash":""}
 PASS 768 dark: no page error | 
 PASS 1024 light: the shop starts empty

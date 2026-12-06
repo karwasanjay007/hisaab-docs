@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.6.0.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 ## Status
 
@@ -18,8 +18,10 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). On 5 December 2026, 30 runs of the suites below on the live link all passed; the
-`check` estimate read 100 of 100, with 61 hidden shops loaded and every figure matching.
+[evidence/](evidence/). On 6 December 2026, 51 runs of the suites below on the live link all passed; the
+`check` estimate read 100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
+off until a shop switches them on, so the older suites ran on the live link with the switch off; the same
+suites were also run once with the switch on for every shop, on a copy of the same files, and all passed.
 
 ### The specification
 
@@ -60,6 +62,13 @@ Each test runs in a fresh browser against the live link and writes its result to
 | `offline-all` | All twelve languages offline after one visit; the screenshot reader offline after one use | All pass |
 | `backup` | The backup reminder: when it shows, "Not now", "Backup now", the last backup date, every language at 375 px | All pass |
 | `local-assets` | Fonts and the QR library come from the site; no other host asked | All pass, 13 checks |
+| `rounds` | The delivery rounds switch and its set-up: towns, routes, items with a unit and a price, customer types, the starting set-ups; with the switch off none of it shows | All pass, 42 checks |
+| `outlets` | A route and a type on a customer; the Town and Route filter and the route total on Customers and Overdue; the first screen unchanged | All pass, 45 checks |
+| `round` | Today's round: the owing outlets of a route longest unpaid first, "Collect before delivering", Collect, Deliver, Remind, back to the round after a save | All pass, 36 checks |
+| `deliver` | A credit by item and quantity at the price of the day; "Save and add another"; Cash or UPI on a payment; a payment above the balance asked once; the shop file carries it | All pass, 38 checks |
+| `changes` | Change notes: what an edited or deleted entry was, under the entry and in the Changes list; Undo removes the note; balances untouched | All pass, 24 checks |
+| `lastline` | The last delivery line in the WhatsApp reminder, the receipt, SMS, pick a contact and Copy | All pass, 20 checks |
+| `rounds-contrast` | Every text of the delivery rounds screens readable in light and dark, at 1280 and 375 px | All pass, 28 checks |
 
 ### Layout and look
 
@@ -168,8 +177,22 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 | N/A | Chat-style layout on phone and desktop | Pass |
 | N/A | Urdu right to left | Pass |
 | N/A | Fonts and the QR library served from the site | Pass |
+| N/A | Change notes: what an edited or deleted entry was | Pass |
+| N/A | Delivery rounds: one switch per shop, with towns, routes, items and customer types | Pass |
+| N/A | A route and a type on a customer; a Town and Route filter with the route total | Pass |
+| N/A | Today's round, longest unpaid first, with Collect, Deliver and Remind | Pass |
+| N/A | A delivery by item and quantity at the price of the day | Pass |
+| N/A | Cash or UPI on a payment; a payment above the balance asked once | Pass |
+| N/A | The last delivery in the reminder and the receipt | Pass |
 
 ## Known limits
+
+- **Delivery rounds are for one phone at a time.** The round, like the ledger, is in one browser. A second
+  person on the round needs the shop file handed over. A delivery does not count stock, and an entry holds one
+  item; a delivery of two items is two entries, saved one after the other with "Save and add another".
+- **The words of the delivery rounds screens are in four languages.** English, Hindi, Telugu and Kannada; the
+  other eight languages show these words in English.
+- **"Collect before delivering" is at 30 days.** There is no setting for it on the screen yet.
 
 - **One browser, one ledger.** The data is in the browser of one device. It does not follow the owner to
   another phone, and it is lost if that browser's data is cleared, unless a backup file was exported first.
@@ -203,3 +226,8 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 - Step 7 of the README's "Try it" (opening the app with no connection) was not tried again by hand on the
   live link; steps 1 to 6 were.
 - Other browsers than the one the tests drive.
+- The Hindi, Telugu and Kannada words of the delivery rounds screens were not read by a native speaker.
+- WhatsApp itself was not opened for the last delivery line; the message was read from the link the button
+  opens.
+- Quick entry and the screenshot reader used together with an item chosen on a delivery.
+- A whole customer deleted, or entries moved between shops, with change notes present.

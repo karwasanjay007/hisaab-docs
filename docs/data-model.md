@@ -1,6 +1,6 @@
 # Hisaab: data model
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 ## Where data is kept
 
@@ -9,12 +9,12 @@ database, no account, no IndexedDB, no session storage and no cookie.
 
 | What | Where exactly | Who can read it | How long it stays | When the browser's storage is cleared |
 | --- | --- | --- | --- | --- |
-| The open shop: its name, UPI ID, profile, customers, entries and screenshots | `localStorage` key `hisaab.v1`, in the browser on the device | Anyone who can open that browser on that device. Nobody else | Until the owner deletes it, loads another shop over it, or clears the browser | Lost. Only an exported file brings it back |
+| The open shop: its name, UPI ID, profile, customers, entries and screenshots, its delivery set-up and its change notes | `localStorage` key `hisaab.v1`, in the browser on the device | Anyone who can open that browser on that device. Nobody else | Until the owner deletes it, loads another shop over it, or clears the browser | Lost. Only an exported file brings it back |
 | The other shops, when the owner keeps more than one | `localStorage` key `hisaab.shops` | The same | Until the shop is removed | Lost |
 | The owner's answer to the WhatsApp check, per phone number | `localStorage` key `hisaab.wa` | The same | Until the browser is cleared | Lost; numbers show as not checked |
 | When the last backup file was made, and the backup notice | `localStorage` key `hisaab.backup` | The same | Until the browser is cleared | Lost; "No backup yet" shows and the 7 days count again |
 | The chosen language and theme | `localStorage` keys `hisaab.lang`, `hisaab.theme` | The same | Until changed | Back to English and the device's theme |
-| Copies of the site's files, for offline use | The browser cache `hisaab-v29`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
+| Copies of the site's files, for offline use | The browser cache `hisaab-v31`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
 | The screenshot reader's files, after its first use | The browser cache `hisaab-reader-v1`, written by the service worker | The same; it holds no ledger data | A new release keeps it | Fetched again the next time the reader is used online |
 | Exported files | The device's downloads folder, where the browser saves them | Whoever has the file | Until deleted | Not touched |
 
@@ -36,6 +36,8 @@ at the top of the page. What reaches another party, and when, is under
 | `owner`, `address`, `logo` | text, optional | Shop profile: owner up to 60 characters, address up to 160, logo as a `data:image/` URL |
 | `customers` | list of Customer | In the order added |
 | `entries` | list of Entry | In the order added |
+| `rounds` | Rounds, optional | The delivery set-up, written by `rounds.js`. Absent until the owner uses the switch "Use delivery rounds in this shop" |
+| `changes` | list of Change, optional | What edited and deleted entries were, written by `changes.js`. Absent until the first change; newest last, at most 500 |
 
 A stored value without `customers` and `entries` lists is ignored, and the app starts with an empty shop.
 The diagram draws `shop`, `upi` and `nativeDigits` as Shop settings and `owner`, `address` and `logo` as Shop
@@ -48,6 +50,7 @@ profile; all six sit at the top level of the document.
 | `phone` | 10 digits | The customer's identity; no two customers share one. Entries point to it. "Change phone number" moves the entries to the new number |
 | `name` | text | At most 60 characters typed |
 | `name_hi`, `name_te` | text, optional | The owner's own spelling in Hindi and Telugu; when absent the app works one out |
+| `routeId`, `kindId` | text, optional | The id of the customer's route and of the customer's type in the delivery set-up. Each is stored only when chosen |
 
 ### Entry
 
@@ -61,6 +64,36 @@ profile; all six sit at the top level of the document.
 | `note` | text | Up to 80 characters typed, 200 from a file |
 | `shot` | JPEG data URL or `null` | The payment screenshot |
 | `seq` | whole number | Orders entries that share a date |
+| `itemId`, `item`, `unit`, `qty`, `price` | text and numbers, optional | On a credit recorded as a delivery: the item's id, its name and unit, the quantity, and the price for one unit on that day. A later change of price alters no saved entry |
+| `mode` | `cash` or `upi`, optional | On a payment saved while delivery rounds are in use: how it was paid |
+
+### Rounds (the delivery set-up)
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `on` | true or false | The switch in Shop settings. Off until the owner turns it on |
+| `towns` | list of `{ id, name }` | |
+| `routes` | list of `{ id, name, townId }` | Each route belongs to one town |
+| `items` | list of `{ id, name, unit, price }` | The unit is one of kg, g, litre, ml, piece, packet, box, dozen. The price is in rupees for one unit, from 0 to 10,00,000; 0 means not set |
+| `kinds` | list of `{ id, name }` | The customer types, for example "Hotel" |
+| `collectDays` | whole number | From 1 to 365, 30 unless set. At this many days without paying, Today's round says "Collect before delivering" |
+
+Each list holds at most 60 rows. A renamed row keeps its id, so customers and entries still point to it.
+
+### Change
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | text | |
+| `entryId` | text | The entry that was edited or deleted |
+| `phone` | 10 digits | The customer of that entry |
+| `kind` | `edit` or `delete` | |
+| `was` | `{ type, amount, date, note }` | The entry as it stood before the change |
+| `at` | text | When the change was made |
+
+A change is written when an entry's type, amount or date is edited, or an entry is deleted. An edit of the note
+alone writes none. Undo, or editing the entry back to what it was, removes the change. Changes never alter a
+balance.
 
 ## Derived values
 
@@ -85,7 +118,7 @@ Money is rounded to two decimals in the sums and shown with Indian grouping (1,0
 
 | Key | Written by | Holds |
 | --- | --- | --- |
-| `hisaab.v1` | `app.js` | The open shop, as one JSON document ([its shape](schema/stored-state.schema.json)) |
+| `hisaab.v1` | `app.js` | The open shop, as one JSON document ([its shape](schema/stored-state.schema.json)). `rounds.js`, `outlets.js`, `deliver.js` and `changes.js` add their fields to the same document |
 | `hisaab.shops` | `shops.js` | `{ active: id, list: [{ id, name, data }] }`, plus `pending: id` while a switch is under way. Each `id` is `s`, the time and random letters. The open shop's entry has `data: null`, because its ledger is under `hisaab.v1`; every other entry's `data` is a whole shop document. Not written until a second shop exists; removed when one shop is left |
 | `hisaab.lang` | `app.js` | The language code, one of the twelve; `en` when absent |
 | `hisaab.theme` | `app.js` | `light` or `dark`; absent means follow the device |
@@ -93,7 +126,7 @@ Money is rounded to two decimals in the sums and shown with Indian grouping (1,0
 | `hisaab.backup` | `backup.js` | `{ last, since, snooze }`, each `YYYY-MM-DD` and left out when not set: `last` is the day the last backup file was made, `since` the first day this device held entries, `snooze` the day "Not now" hides the notice until. Outside the ledger, so it is in no shop file |
 | `hisaab.guard` | `guard.js` | A test write of `1` when the page opens, removed at once, to find out whether storage works |
 
-The service worker's caches are named `hisaab-v29` (the site's files) and `hisaab-reader-v1` (the screenshot
+The service worker's caches are named `hisaab-v31` (the site's files) and `hisaab-reader-v1` (the screenshot
 reader). They are in the browser's Cache API, not in `localStorage`
 ([what it holds](../ARCHITECTURE.md#offline)).
 
@@ -118,6 +151,10 @@ reader). They are in the browser's Cache API, not in `localStorage`
 - `hisaab-<shop>.json`, the backup file: `shop`, `upi`, `customers` (`name`, `phone`, `name_hi`, `name_te`),
   `entries` (`phone`, `type`, `amount`, `date`, `note`), and `owner`, `address`, `logo` when set. "Load shop"
   also reads `shop_name` or `name` for the shop, `upi_id` for the UPI ID, and `shot` and `name` in an entry.
+- The backup file also carries `rounds`, each customer's `routeId` and `kindId`, each entry's `itemId`, `item`,
+  `unit`, `qty`, `price` and `mode`, and `changes`, where an edited entry is named by its place in the file.
+  "Load shop" reads them back. A route or type that the file's set-up does not have is dropped. A file without
+  a set-up leaves the shop's own set-up in place, and customers the shop already knows keep their route.
 - `hisaab-<shop>-entries.csv`: `date`, `name`, `phone`, `type`, `amount`, `note`, `has_screenshot` (`yes` or
   `no`), one row per entry.
 - `hisaab-<shop>-balances.csv`: `name`, `phone`, `total_credit`, `total_payment`, `balance`, `last_payment`,

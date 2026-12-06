@@ -1,0 +1,29 @@
+PASS light 1280 px: the app is in the light theme | light
+PASS light 1280 px: Shop settings, 37 texts readable
+PASS light 1280 px: Customers with the route filter, 22 texts readable
+PASS light 1280 px: Add a customer, 14 texts readable
+PASS light 1280 px: Today's round, 82 texts readable
+PASS light 1280 px: a delivery on the customer page, 19 texts readable
+PASS light 1280 px: a payment above the balance, 16 texts readable
+PASS light 375 px: the app is in the light theme | light
+PASS light 375 px: Shop settings, 36 texts readable
+PASS light 375 px: Customers with the route filter, 11 texts readable
+PASS light 375 px: Add a customer, 2 texts readable
+PASS light 375 px: Today's round, 81 texts readable
+PASS light 375 px: a delivery on the customer page, 18 texts readable
+PASS light 375 px: a payment above the balance, 15 texts readable
+PASS dark 1280 px: the app is in the dark theme | dark
+PASS dark 1280 px: Shop settings, 37 texts readable
+PASS dark 1280 px: Customers with the route filter, 22 texts readable
+PASS dark 1280 px: Add a customer, 14 texts readable
+PASS dark 1280 px: Today's round, 82 texts readable
+PASS dark 1280 px: a delivery on the customer page, 19 texts readable
+PASS dark 1280 px: a payment above the balance, 16 texts readable
+PASS dark 375 px: the app is in the dark theme | dark
+PASS dark 375 px: Shop settings, 36 texts readable
+PASS dark 375 px: Customers with the route filter, 11 texts readable
+PASS dark 375 px: Add a customer, 2 texts readable
+PASS dark 375 px: Today's round, 81 texts readable
+PASS dark 375 px: a delivery on the customer page, 18 texts readable
+PASS dark 375 px: a payment above the balance, 15 texts readable
+ROUNDS-CONTRAST OK 28/28

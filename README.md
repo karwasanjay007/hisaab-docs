@@ -1,9 +1,11 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.5.5, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
-reminder with a pay link in one tap.
+reminder with a pay link in one tap. A shop that delivers on credit along routes, such as a tea agency, a milk
+round or a wholesaler, can switch on delivery rounds: towns, routes, items with prices, and a list of who to
+collect from on today's round. Every shop also keeps a note of what an entry was before it was edited or deleted.
 
 | | |
 | --- | --- |
@@ -12,8 +14,8 @@ reminder with a pay link in one tap.
 | Code | Private |
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
-| Versions | 1.6.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
-| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 39 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
+| Versions | 1.7.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
+| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 56 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
 ## Try it in two minutes
@@ -45,6 +47,29 @@ Open https://hisaab-hazel.vercel.app on a phone or a computer. No sign-in is ask
    left. The button beside it switches light and dark.
 7. **Go offline.** Turn on flight mode or switch the network off, then reload. The app opens with the shop
    as you left it, and the QR code still draws.
+
+## Try delivery rounds
+
+Delivery rounds are off until the owner turns them on, and a shop that leaves them off sees none of this. With
+the sample shop loaded:
+
+1. **Turn it on.** Open **Shop settings**. Under "Delivery rounds" tick **Use delivery rounds in this shop**. The
+   message reads "Delivery rounds are on for this shop." and the lists for towns, routes, items and customer
+   types appear.
+2. **Load a starting set-up.** Under "Start from a set-up" choose **Tea agency**, **Milk round** or **General
+   delivery** and press **Use this set-up**. The message says how many items and customer types were added. Give
+   each item its price under "Items and prices".
+3. **Add a town and a route.** Type a name in "New town" and press **Add**. Then type a name in "New route",
+   choose its town and press **Add**.
+4. **Put customers on the route.** Open a customer, open Customer details and choose the **Route** and the
+   **Type**. The customer page then shows the town, the route and the type. Add a customer has the same two boxes.
+5. **Open Today's round.** **Today's round** is in the side menu after Overdue, and under More on a phone. Choose
+   the route under "Route for this round". The customers of the route who owe are listed, longest unpaid first,
+   with a line such as "Market Road: 2 outlets owe ₹4,600". Those who owe nothing are below under "Nothing due".
+6. **Collect, deliver or remind.** **Collect** opens the customer with a payment of the full balance ready.
+   **Deliver** opens a credit entry: choose the **Item delivered**, type the quantity, and the amount is worked
+   out, for example "5 kg × ₹240 = ₹1,200". **Remind** opens the WhatsApp reminder. After a save the app returns
+   to the round with "Saved for {name}. On to the next outlet."
 
 ## What Hisaab supports
 
@@ -92,6 +117,24 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Backup reminder | After 7 days with entries and no backup, a notice on the home screen with "Backup now"; "Last backup: {date}" in Shop settings |
 | N/A | Every language and the screenshot reader offline | All twelve languages from the first visit; the screenshot reader after its first use with a signal |
 | N/A | Says so when a change could not be kept | Notices for a full or blocked browser store, with a backup button |
+| N/A | Change notes | Yes, in every shop; an edited entry shows "Changed from ₹500 on 6 Dec 2026", and a Changes card on the customer page lists edits and deleted entries, newest first. Undo removes the note |
+
+### With delivery rounds switched on
+
+These are off until the owner ticks "Use delivery rounds in this shop" in Shop settings. With the switch off the
+ledger is as described above.
+
+| Requirement | Feature | Supported |
+| --- | --- | --- |
+| N/A | Towns, routes, items with prices and customer types | Yes; each list is kept in Shop settings, with rename, Remove and Add. A row that is in use cannot be removed, and the page says why |
+| N/A | A starting set-up | Tea agency, Milk round or General delivery, loaded with one button; it only adds rows |
+| N/A | Route and type on a customer | Yes; chosen when adding a customer or in Customer details, and shown on the customer page |
+| N/A | Customers and Overdue by town and route | Yes; a Town and Route filter above each list and a line such as "Market Road: 2 outlets, ₹4,600 owed" |
+| N/A | Today's round | The customers of one route who owe, longest unpaid first, with Collect, Deliver and Remind on each; "Collect before delivering" marks those unpaid for 30 days or more |
+| N/A | Delivery by item | Yes; item and quantity give the amount at that day's price, one item per entry, with "Save and add another" for the next item |
+| N/A | How a payment was made | Paid by Cash or UPI; a payment larger than what is owed asks for a second press of Save |
+| N/A | The last delivery in a reminder and a receipt | Yes; one line such as "Last delivery: Grain 5 kg on 5 Dec 2026" before the pay link |
+| N/A | Words of these screens in other languages | English, Hindi, Telugu and Kannada. The Hindi, Telugu and Kannada words were not read by a native speaker. The other eight languages show these words in English |
 
 Each feature with its acceptance criteria and the test that proves it is in [the epics](docs/epics.md).
 
@@ -107,7 +150,7 @@ Each feature with its acceptance criteria and the test that proves it is in [the
 | [TECH-STACK.md](TECH-STACK.md) | Each technology chosen, why, and what it costs |
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | How to run it, test it and release it |
 | [docs/epics.md](docs/epics.md) | Epics, features and acceptance criteria, each with its test |
-| [docs/journeys.md](docs/journeys.md) | Twelve journeys step by step, each with its diagram |
+| [docs/journeys.md](docs/journeys.md) | Sixteen journeys step by step, each with its diagram |
 | [docs/data-model.md](docs/data-model.md) | Where every piece of data is kept and its fields |
 | [docs/schema/](docs/schema/) | The shop file, the CSV exports and the links the app builds |
 | [evidence/](evidence/) | The test records from the live link, one file per test |

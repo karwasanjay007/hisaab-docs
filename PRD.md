@@ -1,6 +1,6 @@
 # Hisaab: product requirements
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger, the khata a small shop keeps for who owes what. This page says what it must do
 and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the tech stack](TECH-STACK.md).
@@ -10,6 +10,10 @@ and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the
 - **The shop owner.** Runs a small shop in India, sells to regular customers on credit and writes it in a
   notebook. Works on a phone, often with a customer waiting, sometimes without signal. May prefer Hindi, Telugu
   or another Indian language to English.
+- **The owner of a shop that delivers on credit along routes.** A tea agency, a milk round or a wholesaler. Goes
+  out with goods, calls at the same outlets in the same order, and needs to know at each door what is owed and
+  whether to collect before delivering more. Delivery rounds are switched on for this shop in Shop settings; a
+  shop that does not deliver leaves them off.
 - **The customer.** Receives a polite message with the exact amount owed and a way to pay it.
 
 There is one kind of user of the app itself: the owner. Nobody signs in.
@@ -23,6 +27,13 @@ figures and writing a message by hand, so it is put off. A notebook can also be 
 Hisaab keeps the same notebook on the owner's phone. It shows the total and every balance, records a sale on
 credit or a payment in a few seconds, and opens a WhatsApp reminder with the name, the amount and a pay link
 already written.
+
+A shop that delivers has a second notebook problem: the pages are in the order customers were added, not the
+order of the road. Hisaab groups customers by town and route, lists who owes on today's route with the longest
+unpaid first, and works out the amount of a delivery from the item, the quantity and the price.
+
+A corrected figure in a paper khata leaves a crossing-out that both sides can see. Hisaab keeps the same trace:
+what an entry was before it was edited or deleted.
 
 ## Requirements
 
@@ -74,6 +85,27 @@ optional features are marked "Optional", and its one rule about the date is mark
 | I can type an entry as one sentence, such as "Sunita 500 udhaar", and the form is filled for me to check | Quick entry, typed and by voice |
 | I can speak the same sentence, and when voice does not work I am told why and what to do instead | Quick entry, typed and by voice |
 | A name the app does not know is offered as a new customer | Quick entry, typed and by voice |
+| When I change an entry's type, amount or date, or delete an entry, I can see what it was, under the entry and in a list on the customer's page; a change I undo leaves no note, and no balance is touched | Change notes |
+
+### Beyond the specification: delivery rounds
+
+These apply only when the owner has ticked "Use delivery rounds in this shop" in Shop settings. With the switch
+off, nothing of them shows and the ledger is the same.
+
+| Requirement | Epic |
+| --- | --- |
+| I can turn delivery rounds on or off for my shop, and what I set up is kept when I turn them off | Delivery rounds |
+| I can keep my towns, my routes, the items I sell with a unit and a price, and my types of customer, and rename or remove a row that is not in use | Delivery rounds |
+| I can start from a set-up for a tea agency, a milk round or general delivery with one button | Delivery rounds |
+| I can give a customer a route and a type, and see them on the customer's page | Delivery rounds |
+| I can narrow the Customers and Overdue lists to one town or route and see how many outlets it has and what they owe | Delivery rounds |
+| I can open Today's round, choose a route and see who owes, longest unpaid first, with the last payment and a mark on those to collect from before delivering | Delivery rounds |
+| From the round I can collect the full balance, record a delivery or send a reminder for each outlet, and I am brought back to the round after saving | Delivery rounds |
+| I can record a delivery as an item and a quantity, and the amount is worked out at today's price; an old entry keeps the price of its day | Delivery rounds |
+| I can save one item and stay on the form for the next item of the same delivery | Delivery rounds |
+| I can say whether a payment was in cash or by UPI, and I am asked once before a payment larger than what is owed is saved | Delivery rounds |
+| The reminder and the receipt tell the customer what was last delivered and when | Delivery rounds |
+| The shop file carries my set-up, routes, items, ways of paying and change notes, so a backup brings them back | Delivery rounds |
 
 ### Beyond the specification: the shop, languages and the device
 
@@ -105,7 +137,10 @@ optional features are marked "Optional", and its one rule about the date is mark
 | Accounts, sign-in and staff logins | One owner, one device. There is no server to sign in to |
 | The same ledger on two devices at once | Everything a shop records stays in the browser of one device ([where data is kept](docs/data-model.md#where-data-is-kept)). The backup file moves a shop to another device by hand |
 | Taking the payment | The app builds a pay link and a QR code. The money moves in the customer's own UPI app, and the owner records the payment |
-| Stock, billing and invoices | The specification asks for a credit ledger only |
+| Stock, billing and invoices | The specification asks for a credit ledger only. A delivery by item records what was given and its amount; it does not count stock |
+| A ledger shared between phones on a round | One phone per round. The shop file hands the ledger from one phone to another |
+| More than one item in an entry | Each entry holds one item. "Save and add another" records the next item of the same delivery as its own entry |
+| The words of the delivery screens in all twelve languages | They are in English, Hindi, Telugu and Kannada; the other eight languages show these words in English. The Hindi, Telugu and Kannada words were not read by a native speaker |
 | Paise in typed amounts | Typed amounts are whole rupees; paise in a shop file are kept |
 | Looking up whether a number is on WhatsApp | No such lookup exists without a business account and a server. The owner answers after a hello message |
 

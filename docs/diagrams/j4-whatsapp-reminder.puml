@@ -14,6 +14,9 @@ participant "UPI app" as U <<external>>
 == The reminder ==
 O -> H : tap the WhatsApp button\non a customer's row
 H -> WA : open a chat with +91 and the customer's number;\nthe message is typed in: name, shop, balance,\n"UPI pay link" and "Pay by UPI"
+opt delivery rounds are on and the customer has a delivery by item
+  H -> WA : the message also has, before the pay link,\n"Last delivery: Grain 5 kg on 5 Dec 2026"
+end
 note over WA : nothing is sent until\nthe owner presses Send\nin WhatsApp
 O -> WA : press Send in WhatsApp
 == The customer pays ==

@@ -1,0 +1,35 @@
+@startuml j14-todays-round
+!include c4-sequence.iuml
+title J14 Today's round
+actor "Owner" as O <<person>>
+box "Hisaab in the browser"
+participant "Today's round\n(round.js)" as R <<component>>
+participant "Customer page\n(app.js)" as H <<container>>
+database "Browser storage\n(localStorage)" as S <<store>>
+end box
+participant "WhatsApp" as WA <<external>>
+== Pick the route ==
+O -> R : open "Today's round", choose a route\nunder "Route for this round"
+R -> S : read the route's customers\nand what each owes
+R --> O : "Market Road: 2 outlets owe ₹4,600" and those\nwho owe, longest unpaid first: days, name, type,\n"Last paid {date}" or "No payment yet", amount
+opt the days reach the shop's limit of 30
+  R --> O : "Collect before delivering"\non that row
+end
+note over R : customers of the route who owe\nnothing are under "Nothing due"
+== Collect ==
+O -> R : press "Collect" on a row
+R -> H : open the customer with a payment\nof the full balance ready
+O -> H : check the amount, press "Save entry"
+H -> S : save the payment
+R --> O : the round again, the same route:\n"Saved for {name}. On to the next outlet."
+== Deliver ==
+O -> R : press "Deliver" on a row
+R -> H : open a credit for the customer,\nthe amount empty
+O -> H : fill it in, press "Save entry"
+H -> S : save the credit
+R --> O : the round again:\n"Saved for {name}. On to the next outlet."
+== Remind ==
+O -> R : press "Remind" on a row
+R -> WA : open the customer's chat with\nthe reminder typed in
+note over WA : nothing is sent until\nthe owner presses Send
+@enduml

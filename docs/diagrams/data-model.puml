@@ -17,8 +17,32 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     --
     * customers : Customer[]
     * entries : Entry[]
+      rounds : Rounds <<NULL>> (from rounds.js)
+      changes : Change[] <<NULL>> (at most 500)
       the fields of Shop settings and
       Shop profile, at the top level
+  }
+
+  entity "Rounds" as rounds <<record>> {
+    the delivery set-up, from rounds.js
+    --
+    * on : boolean (the switch; false at first)
+    * towns : {id, name}[]
+    * routes : {id, name, townId}[]
+    * items : {id, name, unit, price}[]
+    * kinds : {id, name}[] (customer types)
+    * collectDays : integer (1 to 365; 30)
+      at most 60 rows in each list
+  }
+
+  entity "Change" as change <<record>> {
+    * id : string <<PK>>
+    --
+    * entryId : string <<FK>> (Entry.id)
+    * phone : string <<FK>> (Customer.phone)
+    * kind : "edit" | "delete"
+    * was : {type, amount, date, note}
+    * at : string (when it was changed)
   }
 
   entity "Shop profile" as profile <<record>> {
@@ -35,6 +59,8 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * name : string (at most 60 typed)
       name_hi : string <<NULL>> (Devanagari)
       name_te : string <<NULL>> (Telugu script)
+      routeId : string <<FK>> <<NULL>> (Rounds.routes)
+      kindId : string <<FK>> <<NULL>> (Rounds.kinds)
   }
 
   entity "Entry" as entry <<record>> {
@@ -47,6 +73,10 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     * note : string (may be "", up to 80 typed)
       shot : string <<NULL>> (JPEG data URL, or null)
     * seq : integer (order within a date)
+      itemId : string <<FK>> <<NULL>> (Rounds.items)
+      item, unit : string <<NULL>> (as delivered)
+      qty, price : number <<NULL>> (of that day)
+      mode : "cash" | "upi" <<NULL>> (a payment)
   }
 
   entity "hisaab.wa" as wa <<key>> {
@@ -97,7 +127,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
 }
 
 package "Browser cache (service worker)" <<browser>> {
-  entity "hisaab-v29" as cache <<file>> {
+  entity "hisaab-v31" as cache <<file>> {
     the site's own files: pages, scripts, styles,
     fonts, icons, QR library, sample-data.json,
     the twelve language files
@@ -110,11 +140,16 @@ package "Files the owner saves or loads" <<file>> {
     made from: the whole hisaab.v1 document
     (Backup file writes it; Load shop reads it)
     --
-    * customers : {name, phone, name_hi?, name_te?}[]
+    * customers : {name, phone, name_hi?, name_te?,
+      routeId?, kindId?}[]
       shop : string (also read as shop_name, name)
       upi : string <<NULL>> (also read as upi_id)
-      entries : {phone, type, amount, date, note, shot?, name?}[]
+      entries : {phone, type, amount, date, note, shot?, name?,
+      itemId?, item?, unit?, qty?, price?, mode?}[]
       owner, address, logo : string <<NULL>>
+      rounds : Rounds <<NULL>>
+      changes : Change[] <<NULL>> (an edited entry
+      named by its place in the file)
   }
 
   entity "hisaab-<shop>-entries.csv" as csvE <<file>> {
@@ -139,6 +174,10 @@ shop ||-right-o| profile : "holds zero\nor one profile"
 shop ||-down-o{ customer : "customers[]"
 shop ||-down-o{ entry : "entries[]"
 customer ||.right.o{ entry : "by phone,\nnot enforced"
+shop ||-down-o| rounds : "rounds"
+shop ||-down-o{ change : "changes[]"
+rounds ||.left.o{ customer : "routeId, kindId,\nby value"
+entry ||.right.o{ change : "entryId,\nby value"
 
 ' the keys beside the document
 customer ||.down.o| wa : "same phone,\nby value"

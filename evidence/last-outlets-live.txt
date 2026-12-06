@@ -1,0 +1,46 @@
+PASS with the switch off, total, customer rows and overdue rows are the same as without the add-ons | 8 rows
+PASS with the switch off, no filter shows
+PASS and no row carries a route line
+PASS Add a customer has no Route or Type box with the switch off
+PASS set-up done: 2 towns, 3 routes, 4 types
+PASS a customer type can be added
+PASS and renamed, keeping its id
+PASS Add a customer shows Route and Type with the switch on
+PASS routes are grouped by town in the box
+PASS the new customer has the route and the type | {"name":"Ravi Tea Stall","phone":"9000000001","routeId":"rmxb8xip50igkv","kindId":"kmxb8xip7bf6zl"}
+PASS a customer added with no route stores nothing extra
+PASS the customer page shows town, route and type | Riverside · Market Road · Hotel
+PASS and the details form shows the saved route
+PASS the Overview stays compact: no filter and no place line there
+PASS the customer row shows town, route and type | Riverside · Market Road · Hotel
+PASS the total outstanding is unchanged | ₹11,820 11820
+PASS every customer row and balance is still in the page | 10
+PASS the Town and Route filter shows above the customers
+PASS picking Riverside leaves its three outlets | 9000000102,9000000101,9000000001
+PASS picking Market Road leaves only its outlets | 9000000101,9000000001
+PASS the route total names the route, counts 2 outlets and sums what they owe | Market Road: 2 outlets, ₹670 owed
+PASS the overdue filter follows the same choice
+PASS overdue shows only that route | 9000000101
+PASS the shop total does not change with the filter
+PASS search inside a route can narrow to nothing
+PASS clearing the search shows the route again
+PASS an empty route says so and offers Add a customer
+PASS All towns shows everyone again
+PASS a route with customers is not removed | Market Road is used by 2 customers. Move them to another route first.
+PASS a type with customers is not removed | Hotel is used by 2 customers. Change their type first.
+PASS the backup file carries the customer route
+PASS loading a plain shop file leaves a known customer on its route
+PASS the backup file on a clean phone puts each customer back on its route
+PASS a route or type the shop does not have is dropped on load
+PASS switching off hides the filter and the route lines
+PASS and each customer keeps its route for when it is switched on again
+PASS the settings block speaks Kannada | ಡೆಲಿವರಿ ರೌಂಡ್‌ಗಳು
+PASS no sideways scroll in Shop settings at 375 px in Kannada | 0
+PASS the filter speaks Kannada | ಎಲ್ಲಾ ಊರುಗಳು
+PASS the route total speaks Kannada | Market Road: 2 ಗ್ರಾಹಕರು, ₹670 ಬಾಕಿ
+PASS no sideways scroll on Customers at 375 px in Kannada | 0
+PASS the filter boxes are at least 44 px high
+PASS Add a customer speaks Telugu | రూట్
+PASS no sideways scroll on Add a customer at 320 px in Telugu | 0
+PASS no page errors | 
+OUTLETS OK 45/45

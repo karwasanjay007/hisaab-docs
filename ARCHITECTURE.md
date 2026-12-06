@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -49,27 +49,33 @@ there, so the ledger works without any of them.
 - It reads and changes the shop through `state()`, `replace(next)`, `save` and `render()`.
 - It reads the sums through `balances()`, `overdue()` and the frozen `ledger` object, and the text through
   `text(key, vars)`, `lang()`, `addLanguage(code, table)` and `quickWords(...)`.
+- An add-on can offer its own functions to the others the same way: `rounds.js` sets `Hisaab.rounds` (`get()`,
+  `tr()`, `units`, `on()`), and `outlets.js`, `round.js`, `deliver.js` and `lastline.js` read the delivery
+  set-up through it. Delivery rounds and change notes use only the `render`, `imported` and `export` events,
+  and `app.js` holds no line about them.
 - `window.hisaabParseQuick(text)` returns what quick entry understood from a sentence
   ([its shape](docs/schema/quick-entry-result.schema.json)).
 
 The routes are hash routes: `#/` for the overview, `#/s/<section>` for one section (`record`, `customers`,
-`overdue`, `recent`, `add`, `data`, `settings`) and `#/c/<10 digits>` for one customer. What a person does on
-each screen is in [the journeys](docs/journeys.md).
+`overdue`, `recent`, `add`, `data`, `settings`) and `#/c/<10 digits>` for one customer. `round.js` adds
+`#/s/round` for Today's round; while delivery rounds are switched off that address opens the overview. What a
+person does on each screen is in [the journeys](docs/journeys.md).
 
 ## Add-ons
 
 ![Hisaab add-ons](docs/diagrams/c4-addons.svg)
 
-Eleven add-on files are loaded after `app.js`. The picture shows what each one adds, which events it listens
+The add-on scripts are loaded after `app.js`. The picture shows what each one adds, which events it listens
 to, and which of them touch `localStorage` or the language files.
 
 ## The files
 
 `index.html` loads the style sheets in this order: `fonts/fonts.css`, `styles.css`, `profile.css`,
 `shops.css`, `extras.css`, `customer.css`, `polish.css`, `brand.css`, `compact.css`, `backup.css`, `reach.css`,
-`seen.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
+`seen.css`, `rounds.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
 `shops.js`, `langs.js`, `extras.js`, `customer.js`, `names.js`, `sendways.js`, `wacheck.js`, `assist.js`,
-`guard.js`, `compact.js`, `reach.js`, `seen.js`, `shotdate.js`, `shotread.js`, `answer.js`, `backup.js`.
+`guard.js`, `compact.js`, `reach.js`, `seen.js`, `shotdate.js`, `shotread.js`, `answer.js`, `rounds.js`, `outlets.js`, `round.js`, `deliver.js`, `changes.js`, `lastline.js`,
+`backup.js`.
 
 | File | Job |
 | --- | --- |
@@ -91,6 +97,12 @@ to, and which of them touch `localStorage` or the language files.
 | `answer.js` | A question or plain words (no digits, not a shop file) typed into the paste box (`#import-box`) or quick entry (`#quick-input`) are answered in the status line with the ledger's own figures: the total outstanding, the number of customers, and the balance of a customer whose name is in the words. On an empty shop the answer says so and gives the sample shop's figures, worked out from the sample file by the ledger's balance function. Nothing is saved. It listens to the boxes' input, the "Load shop" button and the quick-entry form |
 | `shotdate.js` | The date picker for a picture's text: "28 Nov 2026", "Nov 28, 2026", "28/11/2026", "28-11-26", "2026-11-28", "28 Nov, 3:20 pm"; never a date after today. `shotread.js` uses it | Nothing |
 | `shotread.js` | A bill or a payment receipt is read as a whole. It takes the reader's text from the page event `hisaab:shot-text`; unless that is a clear payment receipt it reads the picture twice more (scattered text, then one block) and keeps where each word is. It decides the kind (receipt or bill), the amount (receipt: the amount shown most often, never one in an offer line; bill: the number beside "Grand Total", else the amount with a rupee sign, else beside "Total"), the date, the other party and the UTR or invoice number, fills Amount, Date and Note where the owner has not typed, says what it read in one line, and offers "You gave (credit)" for a bill as a button | Nothing; it changes only the boxes of the open entry form |
+| `rounds.js`, `rounds.css` | Delivery rounds for a shop that delivers on credit along routes. The block in Shop settings with the switch "Use delivery rounds in this shop", off by default; the lists of towns, routes, items with prices and customer types; three starting set-ups (tea agency, milk round, general delivery); the words of all six delivery files in English, Hindi, Telugu and Kannada. It sets `Hisaab.rounds`. `rounds.css` styles all six. Hooks: `render`, `imported`, `export` |
+| `outlets.js` | Route and Type in "Add a customer" and in the customer's details, the place line on the customer page, and the Town and Route filter with the route's total on the Customers and Overdue views. The overview is left as it is. Hooks: `render`, `imported` |
+| `round.js` | Today's round, the view at `#/s/round` with its item in the navigation and in the More sheet: the chosen route's customers who owe, longest unpaid first, each with Collect, Deliver and Remind, and the way back to the round after a save. Hook: `render` |
+| `deliver.js` | On a credit: Item delivered and Quantity, the amount worked out as quantity times price, "Save and add another". On a payment: Paid by Cash or UPI, and one warning before a payment above the balance is saved. Hooks: `render`, `imported`, `export`, the entry form's submit |
+| `changes.js` | Change notes, in every shop: what an entry was before its type, amount or date was edited or it was deleted, the line "Changed from ..." under an edited entry and the Changes card on the customer page. Hooks: `render`, `imported`, `export` |
+| `lastline.js` | Adds the line "Last delivery: ..." before the pay link in the reminder and the receipt, on every link that carries them. Hook: `render` |
 | `reach.js`, `reach.css` | The empty-shop line at the top of every view (`#reach-empty`) with "Load sample shop" and "Add a customer"; on an empty shop, quick entry's message brought into view with "Load sample shop and fill", or "Load sample shop" when no name was typed; "Load sample shop" in the top bar from 1024 px while the shop is empty (`#top-load-sample`); words typed before the sample was loaded read again after it; the visible label of the shop-file box; on a phone the one-line top bar and the solid quick-entry dock; the toast above the quick-entry bar. Hook: `render` |
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, typed amounts in whole rupees, the one-tap offer to round stored amounts with paise (a shop file keeps its exact amounts). Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
@@ -118,12 +130,12 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v29`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v31`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
   uses the last copy when the network fails. A page request with no copy gets `index.html`.
-- On install it precaches 63 entries: the page, `pay.html`, every script and style sheet in the table above,
+- On install it precaches 70 entries: the page, `pay.html`, every script and style sheet in the table above,
   `sample-data.json`, the manifest, the two SVG files, `vendor/qrcode.min.js`, `fonts/fonts.css`, the 16
   font files and the 12 `i18n/` files, so every language works offline from the first visit.
 - The screenshot reader (Tesseract.js, its worker, its core and its language data, from `cdn.jsdelivr.net`)
@@ -175,7 +187,9 @@ The app follows the device's light or dark setting until the owner chooses, and 
 Twelve languages. English, Hindi and Telugu are inside `app.js`; Bengali, Marathi, Tamil, Gujarati, Kannada,
 Malayalam, Punjabi, Odia and Urdu are each one file in `i18n/`, fetched when chosen. Each language file has
 261 text keys in seven groups: `core` 159, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
-A missing key falls back to English. The messages of `guard.js` exist in English, Hindi and Telugu only.
+A missing key falls back to English. The messages of `guard.js` exist in English, Hindi and Telugu only. The
+words of delivery rounds and change notes are in a table inside `rounds.js`, in English, Hindi, Telugu and
+Kannada; the other eight languages show them in English.
 
 Urdu is written right to left: `compact.js` sets `dir="rtl"` on the page, and mirrors the arrow keys and the
 position of the "+" menu. Amounts and balances keep their left-to-right order. Hindi and Telugu digits are an

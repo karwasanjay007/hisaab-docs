@@ -1,6 +1,6 @@
 # Hisaab: specification check
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Hisaab was built against a written specification. Each requirement is listed here with whether Hisaab meets
 it, how, and the test that shows it. The tests run in a fresh browser against the live link; their latest
@@ -59,5 +59,5 @@ The seven optional items, B1 to B7. All seven are built.
 
 ## Beyond the specification
 
-More languages, quick entry, several shops, customer tools and a chat-style layout among others. They are
-listed in the README under [What Hisaab supports](README.md#what-hisaab-supports).
+More languages, quick entry, several shops, customer tools, a chat-style layout, change notes and delivery
+rounds among others. They are listed in the README under [What Hisaab supports](README.md#what-hisaab-supports).

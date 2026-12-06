@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.6.0, the version on the live link.
+This page describes version 1.7.0.0, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -34,6 +34,10 @@ Three things hold for every journey:
 | J10 Customer tools | The owner calls a customer, corrects a number or removes a customer |
 | J11 Languages, right to left and native digits | The owner reads the ledger in their own language |
 | J12 Offline and install | The owner keeps working in a shop with no signal |
+| J13 Set up delivery rounds | An owner who delivers on credit along routes adds towns, routes, items and prices |
+| J14 Today's round | The owner works along one route: who owes, who pays first, who gets a delivery |
+| J15 A delivery by item, and how a payment was made | The owner records what was delivered by quantity, and whether a payment came as cash or by UPI |
+| J16 Change notes | The owner sees what an entry was before it was edited or deleted |
 
 ## J1 First open and the sample shop
 
@@ -146,20 +150,23 @@ the owner sends the same message another way.
 2. WhatsApp opens a chat with that number and the message typed in: the customer's name, the shop, the balance,
    a "UPI pay link" and a "Pay by UPI" link. A customer who owes nothing gets a message that says so, with no
    pay link.
-3. Press Send in WhatsApp. Hisaab never sends by itself; the message leaves the device only at this press.
-4. The customer taps the "UPI pay link" in the message.
-5. The pay page opens in the customer's browser with "Pay to", the shop, the amount, the button "Open your UPI
+3. In a shop that uses delivery rounds, a customer who has a delivery by item gets one more line before the pay
+   link: "Last delivery: Grain 5 kg on 5 Dec 2026". It names every item of the latest delivery day, three at
+   most. The receipt behind "Send receipt" and the messages under "Other ways to send" carry the same line.
+4. Press Send in WhatsApp. Hisaab never sends by itself; the message leaves the device only at this press.
+5. The customer taps the "UPI pay link" in the message.
+6. The pay page opens in the customer's browser with "Pay to", the shop, the amount, the button "Open your UPI
    app" and "Copy" for the UPI ID. The shop, the name, the UPI ID and the amount travel inside the link itself.
-6. On a phone the page opens the customer's UPI app with the amount filled in.
-7. If WhatsApp says the number is not on WhatsApp, open the customer and open "Other ways to send".
-8. It offers "Send as SMS", "Choose a contact in WhatsApp" and "Copy the message", all with the same message.
-9. To find out before the first reminder, tap "Check on WhatsApp" on the customer's page.
-10. WhatsApp opens a chat with a short hello message that names the customer and the shop.
-11. Back in Hisaab, answer "Yes, the chat opened" or "No, it said the number is not on WhatsApp".
-12. The answer is kept in the browser for that number.
-13. The page then reads "Checked: this number is on WhatsApp." or "Not on WhatsApp. Send by SMS, or change the
+7. On a phone the page opens the customer's UPI app with the amount filled in.
+8. If WhatsApp says the number is not on WhatsApp, open the customer and open "Other ways to send".
+9. It offers "Send as SMS", "Choose a contact in WhatsApp" and "Copy the message", all with the same message.
+10. To find out before the first reminder, tap "Check on WhatsApp" on the customer's page.
+11. WhatsApp opens a chat with a short hello message that names the customer and the shop.
+12. Back in Hisaab, answer "Yes, the chat opened" or "No, it said the number is not on WhatsApp".
+13. The answer is kept in the browser for that number.
+14. The page then reads "Checked: this number is on WhatsApp." or "Not on WhatsApp. Send by SMS, or change the
     number."
-14. While the shop has no UPI ID of its own, Shop settings says "Demo UPI ID in use. Put your shop's own UPI ID
+15. While the shop has no UPI ID of its own, Shop settings says "Demo UPI ID in use. Put your shop's own UPI ID
     here before sending real reminders."
 
 **What to check**
@@ -388,3 +395,143 @@ once while online. After that one use, the reader works offline too.
 - Load the page once, switch the device to flight mode and reload: the ledger opens with the same total.
 - Record an entry offline, go back online and reload: the entry is there.
 - Offline, "UPI QR code" on a customer who owes still draws the code.
+
+## J13 Set up delivery rounds
+
+An owner who delivers on credit along routes tells Hisaab the towns, the routes and what is sold at which price.
+A shop that does not deliver leaves the switch off and sees none of this.
+
+![J13 Set up delivery rounds](diagrams/j13-set-up-rounds.svg)
+
+1. Tap "+", then "Shop settings". Under "Delivery rounds" tick "Use delivery rounds in this shop".
+2. The switch is saved with the shop.
+3. The block says "Delivery rounds are on for this shop." and shows "Start from a set-up", "Towns", "Routes",
+   "Items and prices" and "Customer types".
+4. Under "Start from a set-up" choose "Tea agency", "Milk round" or "General delivery" and press "Use this
+   set-up".
+5. Its items and customer types are added to the shop. Nothing that is already there is changed.
+6. For "Tea agency" the block says "Set-up added: 3 items and 4 customer types.": Dust, Grain and Hotel Mix by
+   the kg, and the types Home, Tea stall, Hotel and Canteen.
+7. Type a "New town" and press "Add". Type a "New route", choose the "Town of the route" and press "Add". For
+   each item type the "Price for 1 kg, in rupees". Prices are in whole rupees. A name in any list can be
+   changed where it stands.
+8. Each list is saved in the browser as it changes.
+9. Press "Remove" on a row of any list.
+10. A row that is still in use stays, and the block says why: a town that has routes, a route or a type that a
+    customer has, an item that an entry names. For a route it reads "{name} is used by {n} customers. Move them
+    to another route first."
+11. A row that nothing uses is taken out of the list.
+12. The block says "{name} removed."
+13. In "Add a customer", or under "Customer details" on a customer's page, choose a "Route" and a "Type" and
+    save. The routes are grouped by town.
+14. The route and the type are kept with the customer.
+15. The customer's page shows the town, the route and the type in one line.
+16. Open "Customers" and choose a "Town" and a "Route" above the list. "Overdue" has the same two boxes, and
+    one choice holds for both.
+17. Only the customers of that route are listed, each with its place under the name, and a line gives the
+    route's total, for example "Market Road: 2 outlets, ₹4,600 owed". A route with no customers says "No outlets
+    on this route yet. Add one." The first screen shows no filter and hides no customer.
+
+**What to check**
+
+- Untick the switch: the block says "Delivery rounds are off. Your towns, routes and prices are kept." and the
+  filters, "Today's round" and the item boxes are gone. Tick it again and the lists are as you left them.
+- Pressing "Use this set-up" a second time gives "This set-up is already in the shop."
+- With "All towns" and "All routes" chosen, every customer is listed again.
+
+## J14 Today's round
+
+The owner is out on one route and wants to see who owes, collect from those who have waited longest, and record
+each delivery without losing the place in the list. Delivery rounds must be on, with at least one route.
+
+![J14 Today's round](diagrams/j14-todays-round.svg)
+
+1. Open "Today's round", in the left navigation after "Overdue" or in the "+" menu. Choose a route under "Route
+   for this round".
+2. The route's customers and what each owes are read from the ledger.
+3. A line gives the total, for example "Market Road: 2 outlets owe ₹4,600". Under it are the customers who owe,
+   longest unpaid first. Each row has the days, the name, the type, "Last paid {date}" or "No payment yet", and
+   the amount owed.
+4. A row that has reached the shop's limit of 30 days also says "Collect before delivering". Customers of the
+   route who owe nothing are listed below under "Nothing due".
+5. Press "Collect" on a row.
+6. The customer opens with a payment of the full balance ready in the entry form.
+7. Check the amount, change it if less was paid, and press "Save entry".
+8. The payment is saved in the browser.
+9. The round opens again with the same route chosen and the line "Saved for {name}. On to the next outlet."
+10. Press "Deliver" on a row.
+11. The customer opens with a credit ready and the amount empty.
+12. Fill in what was delivered and press "Save entry".
+13. The credit is saved in the browser.
+14. The round opens again with the same line.
+15. Press "Remind" on a row.
+16. WhatsApp opens the customer's chat with the reminder typed in. Nothing is sent until you press Send.
+
+**What to check**
+
+- The first row is the customer with the most days, and the amounts of the rows add up to the total in the
+  line above them.
+- After "Collect" and "Save entry" for the full balance, that customer is under "Nothing due".
+- While a round is open, the customer's page has the link "Back to today's round".
+- A route where nobody owes says "Nobody on this route owes anything. Well done."
+
+## J15 A delivery by item, and how a payment was made
+
+The owner records a delivery as so many kilos of an item and lets Hisaab work out the amount. A payment is
+marked as cash or UPI. Delivery rounds must be on, with at least one item in "Items and prices".
+
+![J15 A delivery by item, and how a payment was made](diagrams/j15-deliver-and-pay.svg)
+
+1. In the entry form choose the "Customer" and "You gave (credit)". Choose an "Item delivered" and type the
+   "Quantity (kg)". The first choice, "No item, only an amount", leaves the form as it is for any other credit.
+2. The amount is the quantity times the item's price, rounded to whole rupees, and cannot be typed over. The
+   line under it shows the sum, for example "5 kg × ₹240 = ₹1,200". An empty "Note" becomes "Grain 5 kg".
+3. Press "Save entry", or "Save and add another" when the delivery has more items.
+4. If the item has no price yet, nothing is saved and the form says "Set the price for Grain in Settings
+   first."
+5. If no quantity was typed, nothing is saved and the form says "Enter how much was delivered."
+6. Otherwise the entry is saved with the item, the unit, the quantity and the price of that day. A later change
+   of price alters no saved entry, and editing an entry uses the entry's own price.
+7. A bar says "Saved." After "Save and add another" the form stays open for the next item of the same delivery.
+8. For a payment choose "You got (payment)", then "Paid by": "Cash", which is already chosen, or "UPI". Type
+   the "Amount (₹)" and press "Save entry".
+9. If the amount is more than the customer owes, the first press saves nothing and the form says "This is more
+   than the ₹1,200 owed. Press Save again to record it."
+10. Press "Save entry" again to record it as typed.
+11. The payment is saved with how it was paid. An empty "Note" becomes "Cash" or "UPI".
+12. A bar says "Saved."
+
+**What to check**
+
+- Set the price of Grain to 240 in Shop settings and deliver 5 kg: the amount reads 1,200 and the customer's
+  balance rises by ₹1,200.
+- Change the price to 260 afterwards: the saved entry still shows ₹1,200.
+- A payment of exactly what is owed is saved at the first press.
+
+## J16 Change notes
+
+An entry was typed wrongly and is corrected, or is deleted. The owner, or anyone the owner shows the ledger to,
+can see what it was before. This works in every shop and needs no switch.
+
+![J16 Change notes](diagrams/j16-change-notes.svg)
+
+1. Open a customer, press "Edit" on an entry, change the amount and press "Update entry". A change of the type
+   or the date counts in the same way.
+2. The changed entry is saved.
+3. The shop keeps what the entry was: its type, amount, date and note.
+4. Under the entry a line says what it was, for example "Changed from ₹500 on 6 Dec 2026". A change of the note
+   alone writes nothing.
+5. Press "Delete" on an entry.
+6. The shop is saved without that entry.
+7. The shop keeps what the deleted entry was.
+8. On the customer's page the card "Changes" lists each entry that was "Edited" or "Deleted", newest first,
+   under the line "What an entry was before it was edited or deleted."
+9. Tap "Undo" on the bar that follows an edit or a delete.
+10. The entry is put back as it was.
+11. The note about it is removed. Editing an entry back to what it was removes its note too.
+
+**What to check**
+
+- Change an entry from ₹500 to ₹600: the balance rises by ₹100 and the line under the entry names ₹500.
+- Delete an entry: the balance changes by its amount, and "Changes" still shows the entry.
+- The notes never alter a balance: the "Balance" on the page is the same with or without them.

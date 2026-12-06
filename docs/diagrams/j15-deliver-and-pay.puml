@@ -1,0 +1,32 @@
+@startuml j15-deliver-and-pay
+!include c4-sequence.iuml
+title J15 A delivery by item, and how a payment was made
+actor "Owner" as O <<person>>
+box "Hisaab in the browser"
+participant "Entry form\n(app.js)" as F <<container>>
+participant "Item, quantity\nand paid by\n(deliver.js)" as D <<component>>
+database "Browser storage\n(localStorage)" as S <<store>>
+end box
+== A credit by item and quantity ==
+O -> D : choose "You gave (credit)", an\n"Item delivered", type the "Quantity (kg)"
+D --> O : the amount is filled and cannot be typed over:\n"5 kg × ₹240 = ₹1,200"
+note over D : amount = quantity × price,\nin whole rupees
+O -> F : press "Save entry" or\n"Save and add another"
+alt the item has no price
+  D --> O : "Set the price for Grain in Settings first."
+else no quantity was typed
+  D --> O : "Enter how much was delivered."
+else item, quantity and price are there
+  F -> S : save the entry with the item, the unit,\nthe quantity and the price of the day
+  F --> O : "Saved."; after "Save and add another"\nthe form stays open for the next item
+end
+note right of S : a later change of price\nalters no saved entry
+== A payment by Cash or UPI ==
+O -> D : choose "You got (payment)", "Paid by"\n"Cash" or "UPI", type the "Amount (₹)",\npress "Save entry"
+opt the amount is more than the customer owes
+  D --> O : "This is more than the ₹1,200 owed.\nPress Save again to record it."
+  O -> F : press "Save entry" again
+end
+F -> S : save the payment with how it was paid
+F --> O : "Saved."
+@enduml

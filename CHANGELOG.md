@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.6.0.0 | Today's version, on the live link | This branch, `main` |
+| 1.7.0.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -28,8 +28,44 @@ What today's version has that the first release did not:
 | An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action and the paste box for a shop file; on a wide screen the same button is in the top bar |
 | What a press did | Said in words in a status line that stays until the next press, with the figures after a shop is loaded |
 | Questions in words | A question typed into the paste box or quick entry is answered with the ledger's own figures |
+| Delivery rounds | For a shop that delivers on credit along routes, behind one switch in Shop settings: towns, routes, items with prices, customer types, Today's round, delivery by item, and how a payment was made |
+| Change notes | What an entry was before it was edited or deleted, under the entry and in a Changes card on the customer page |
 
 The entries below are newest first.
+
+## Version 1.7.0.0 (6 December 2026)
+
+- Delivery rounds, for a shop that delivers on credit along routes, such as a tea agency, a milk round or a
+  wholesaler. One switch in Shop settings, "Use delivery rounds in this shop", off by default. With it off the
+  ledger is as it was (`rounds.js`, `rounds.css`).
+- With the switch on, Shop settings keeps four lists: Towns, Routes, Items and prices, and Customer types. Each
+  has rename, Remove and Add. A town with routes, a route or a type a customer uses, and an item an entry uses
+  cannot be removed, and the page says why. Three starting set-ups load with one button: Tea agency, Milk round
+  and General delivery.
+- A customer can have a Route and a Type, chosen in Add a customer or in Customer details and shown on the
+  customer page. The Customers and Overdue views gain a Town and Route filter and a line such as "Market Road: 2
+  outlets, ₹4,600 owed". The first screen is unchanged (`outlets.js`).
+- Today's round is a new view, after Overdue in the side menu and under More on a phone. It lists the customers
+  of one route who owe, longest unpaid first, with Collect, Deliver and Remind on each row and "Collect before
+  delivering" on those unpaid for 30 days or more. After a save the app returns to the round (`round.js`).
+- A credit entry can name the Item delivered and its Quantity. The amount is quantity × price in whole rupees,
+  shown as "5 kg × ₹240 = ₹1,200". The entry keeps the name and price of that day, so a later price change alters
+  no old entry. "Save and add another" takes the next item of the same delivery (`deliver.js`).
+- A payment has Paid by: Cash or UPI. A new payment larger than what is owed is stopped once with "This is more
+  than the ₹1,200 owed. Press Save again to record it."
+- The WhatsApp reminder and the receipt gain one line before the pay link for a customer with a delivery by item:
+  "Last delivery: Grain 5 kg on 5 Dec 2026" (`lastline.js`).
+- Change notes, in every shop and with no switch. When an entry's type, amount or date changes, or an entry is
+  deleted, the shop keeps what it was. An edited entry shows "Changed from ₹500 on 6 Dec 2026", and a Changes card
+  on the customer page lists edits and deleted entries, newest first. Undo, or editing the entry back, removes the
+  note. Balances are never touched (`changes.js`).
+- The shop file carries the set-up, each customer's route and type, each entry's item, quantity, price and way of
+  paying, and the change notes, and a load reads them back.
+- The words of the new screens are in English, Hindi, Telugu and Kannada. The Hindi, Telugu and Kannada words were
+  not read by a native speaker. The other eight languages show these words in English.
+- Not in this version: a ledger shared between phones, a stock count, and more than one item in an entry.
+- Seven new tests: `rounds`, `outlets`, `round`, `deliver`, `changes`, `lastline` and `rounds-contrast`.
+- Phones pick up the new version the next time they open the app (offline copy `hisaab-v31`).
 
 ## Version 1.6.0.0 (5 December 2026)
 

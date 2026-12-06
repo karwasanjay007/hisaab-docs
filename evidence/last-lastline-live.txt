@@ -1,0 +1,21 @@
+PASS with the switch off every reminder link is the same as without the add-on
+PASS with the switch on and no delivery by item the links are still the same
+PASS the receipt of the delivery names the shop, the amount and "Last delivery: Grain 5 kg on 5 Dec 2026" | Namaste Ravi Kumar, Sample Tea Agency: Rs 1,200 added to your account on 5 Dec 2026. Balance now Rs 1,870. / Last delivery: Grain 5 kg on 5 Dec 2026
+PASS the reminder on the customer page has the line
+PASS and still the outlet name, the shop name and the amount owed | Namaste Ravi Kumar, this is a reminder from Sample Tea Agency. Your balance is Rs 1,870. / Last delivery: Grain 5 kg on 
+PASS the pay link and the UPI link stay
+PASS SMS, pick a contact and Copy under "Other ways to send" carry the same message
+PASS the line comes once, before the pay link
+PASS taking the line out leaves exactly the ledger's own message
+PASS the reminder in the Customers list has the line
+PASS a customer with no delivery by item gets no line
+PASS every other reminder link is untouched
+PASS Remind on Today's round has the line
+PASS two items of the latest day are both named, the older delivery is not | Last delivery: Grain 3 kg on 5 Dec 2026
+PASS the receipt of a payment names the last delivery too
+PASS in Kannada the line is in Kannada | ಕೊನೆಯ ಡೆಲಿವರಿ: Grain 3 ಕೆಜಿ, Dust 2 ಕೆಜಿ, 5 Dec 2026
+PASS with the switch off again the reminder has no line
+PASS the shop file has the town, the route, the customer's route and type, and the item and quantity of an entry
+PASS after loading the file the place and the last delivery line are back
+PASS no page errors | 
+LASTLINE OK 20/20

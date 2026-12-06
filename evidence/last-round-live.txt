@@ -1,0 +1,37 @@
+PASS with the switch off the ledger is the same as without the add-ons
+PASS with the switch off there is no menu item and no round view
+PASS the round address with the switch off goes to the home screen | #/
+PASS the side menu has Today's round
+PASS the round is its own view
+PASS and its menu item is the current one
+PASS with several routes nothing is listed until one is chosen
+PASS Market Road lists its four owing outlets | 64,62,47,41
+PASS longest unpaid first
+PASS each row shows exactly what the outlet owes
+PASS "Collect before delivering" is on the rows at 30 days or more, and only those | 64!,62!,47!,41!
+PASS the route total counts 4 outlets and sums what they owe | Market Road: 4 outlets owe ₹8,210
+PASS each owing row has Collect, Deliver and Remind
+PASS Remind is the ledger's own WhatsApp link | https://wa.me/919000000104?text=Na
+PASS an outlet that owes nothing is listed under "Nothing due" with Deliver only | 9111111111:deliver
+PASS with the days set to 365 no row says collect first
+PASS Collect opens the outlet
+PASS with a payment of the full balance ready | 1260
+PASS and a way back to the round
+PASS saving comes back to the round
+PASS with a line saying it was saved | Saved for Anjali Reddy. On to the next outlet.
+PASS the paid outlet has left the owing list
+PASS the shop total fell by exactly that amount | 1260
+PASS and the route is still chosen
+PASS the route total dropped too | Market Road: 3 outlets owe ₹6,950
+PASS Deliver opens a credit entry with the amount empty
+PASS Back to today's round returns without saving anything
+PASS another menu item leaves the round
+PASS a route with no outlets says so
+PASS with no routes it points to Shop settings | Add towns and routes in Settings to plan a round.
+PASS the round speaks Kannada | ಇಂದಿನ ರೌಂಡ್
+PASS no sideways scroll at 375 px in Kannada | 0
+PASS every button on the round is at least 44 px high | 0
+PASS the phone's More sheet has Today's round
+PASS no sideways scroll at 320 px | 0
+PASS no page errors | 
+ROUND OK 36/36

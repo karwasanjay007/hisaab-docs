@@ -1,15 +1,15 @@
-PASS 375 light: Overview: the empty-shop line is above the fold with a 44 px button and link | top 209, bottom 352, side 0
+PASS 375 light: Overview: the empty-shop line is above the fold with a 44 px button and link | top 209, bottom 537, side 0
 PASS 375 light: Overview: one filled "Load sample shop" | load-sample-home
 PASS 375 light: Overview: the home card's Load sample shop is filled and Add your first customer outlined | load-sample-home
-PASS 375 light: Customers: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 light: Customers: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 light: Customers: one filled "Load sample shop" | load-sample-home
-PASS 375 light: Record: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 light: Record: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 light: Record: one filled "Load sample shop" | reach-load-sample
-PASS 375 light: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 light: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 light: Overdue: one filled "Load sample shop" | reach-load-sample
-PASS 375 light: Recent: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 light: Recent: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 light: Recent: one filled "Load sample shop" | reach-load-sample
-PASS 375 light: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 light: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 light: Shop file: one filled "Load sample shop" | reach-load-sample
 PASS 375 light: the line, its button and link, and the paste-box label are in hi | यह दुकान ख़ाली है। 8 ग्राहकों वाला खाता देखने के लिए नमूना दुकान लोड करें, या अपने ग्राहक जोड़ें। | नमूना दुकान लोड करें
 PASS 375 light: the line, its button and link, and the paste-box label are in te | ఈ షాప్ ఖాళీగా ఉంది. 8 మంది కస్టమర్లతో ఖాతాను చూడటానికి నమూనా షాప్‌ను లోడ్ చేయండి, లేదా మీ స్వంత కస్టమర్లను జోడించండి. | 
@@ -29,18 +29,18 @@ PASS 375 light: quick entry, empty shop: the message is unchanged and in view | 
 PASS 375 light: quick entry, empty shop: "Load sample shop and fill" beside "Add a customer: Sunita"
 PASS 375 light: quick entry, empty shop: the button loads the sample and fills Sunita, 500, credit | {"n":8,"cust":"9000000102","amt":"500","type":"credit","msg":"Filled: Sunita Devi, gave ₹500. Check it, then press Save entry."}
 PASS 375 light: no page error | 
-PASS 375 dark: Overview: the empty-shop line is above the fold with a 44 px button and link | top 209, bottom 352, side 0
+PASS 375 dark: Overview: the empty-shop line is above the fold with a 44 px button and link | top 209, bottom 537, side 0
 PASS 375 dark: Overview: one filled "Load sample shop" | load-sample-home
 PASS 375 dark: Overview: the home card's Load sample shop is filled and Add your first customer outlined | load-sample-home
-PASS 375 dark: Customers: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 dark: Customers: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 dark: Customers: one filled "Load sample shop" | load-sample-home
-PASS 375 dark: Record: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 dark: Record: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 dark: Record: one filled "Load sample shop" | reach-load-sample
-PASS 375 dark: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 dark: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 dark: Overdue: one filled "Load sample shop" | reach-load-sample
-PASS 375 dark: Recent: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 dark: Recent: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 dark: Recent: one filled "Load sample shop" | reach-load-sample
-PASS 375 dark: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 210, side 0
+PASS 375 dark: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 66, bottom 394, side 0
 PASS 375 dark: Shop file: one filled "Load sample shop" | reach-load-sample
 PASS 375 dark: the line, its button and link, and the paste-box label are in hi | यह दुकान ख़ाली है। 8 ग्राहकों वाला खाता देखने के लिए नमूना दुकान लोड करें, या अपने ग्राहक जोड़ें। | नमूना दुकान लोड करें
 PASS 375 dark: the line, its button and link, and the paste-box label are in te | ఈ షాప్ ఖాళీగా ఉంది. 8 మంది కస్టమర్లతో ఖాతాను చూడటానికి నమూనా షాప్‌ను లోడ్ చేయండి, లేదా మీ స్వంత కస్టమర్లను జోడించండి. | 
@@ -60,18 +60,18 @@ PASS 375 dark: quick entry, empty shop: the message is unchanged and in view | {
 PASS 375 dark: quick entry, empty shop: "Load sample shop and fill" beside "Add a customer: Sunita"
 PASS 375 dark: quick entry, empty shop: the button loads the sample and fills Sunita, 500, credit | {"n":8,"cust":"9000000102","amt":"500","type":"credit","msg":"Filled: Sunita Devi, gave ₹500. Check it, then press Save entry."}
 PASS 375 dark: no page error | 
-PASS 1280 light: Overview: the empty-shop line is above the fold with a 44 px button and link | top 333, bottom 401, side 0
+PASS 1280 light: Overview: the empty-shop line is above the fold with a 44 px button and link | top 333, bottom 505, side 0
 PASS 1280 light: Overview: one filled "Load sample shop" | load-sample-home
 PASS 1280 light: Overview: the home card's Load sample shop is filled and Add your first customer outlined | load-sample-home
-PASS 1280 light: Customers: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 light: Customers: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 light: Customers: one filled "Load sample shop" | load-sample-home
-PASS 1280 light: Record: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 light: Record: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 light: Record: one filled "Load sample shop" | reach-load-sample
-PASS 1280 light: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 light: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 light: Overdue: one filled "Load sample shop" | load-sample-home
-PASS 1280 light: Recent: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 light: Recent: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 light: Recent: one filled "Load sample shop" | reach-load-sample
-PASS 1280 light: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 light: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 light: Shop file: one filled "Load sample shop" | reach-load-sample
 PASS 1280 light: the line, its button and link, and the paste-box label are in hi | यह दुकान ख़ाली है। 8 ग्राहकों वाला खाता देखने के लिए नमूना दुकान लोड करें, या अपने ग्राहक जोड़ें। | नमूना दुकान लोड करें
 PASS 1280 light: the line, its button and link, and the paste-box label are in te | ఈ షాప్ ఖాళీగా ఉంది. 8 మంది కస్టమర్లతో ఖాతాను చూడటానికి నమూనా షాప్‌ను లోడ్ చేయండి, లేదా మీ స్వంత కస్టమర్లను జోడించండి. | 
@@ -86,22 +86,22 @@ PASS 1280 light: Shop file: #import-box has the visible label | Paste a shop fil
 PASS 1280 light: Shop file: #import-box keeps the name "Load a shop"
 PASS 1280 light: Shop file: the shop name field is #shop-name-input, #shop-input is gone
 PASS 1280 light: Shop settings: the renamed field still saves the shop name
-PASS 1280 light: quick entry, empty shop: the message is unchanged and in view | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","top":341,"bottom":363,"h":800,"add":true,"fill":"Load sample shop an
+PASS 1280 light: quick entry, empty shop: the message is unchanged and in view | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","top":445,"bottom":467,"h":800,"add":true,"fill":"Load sample shop an
 PASS 1280 light: quick entry, empty shop: "Load sample shop and fill" beside "Add a customer: Sunita"
 PASS 1280 light: quick entry, empty shop: the button loads the sample and fills Sunita, 500, credit | {"n":8,"cust":"9000000102","amt":"500","type":"credit","msg":"Filled: Sunita Devi, gave ₹500. Check it, then press Save entry."}
 PASS 1280 light: no page error | 
-PASS 1280 dark: Overview: the empty-shop line is above the fold with a 44 px button and link | top 333, bottom 401, side 0
+PASS 1280 dark: Overview: the empty-shop line is above the fold with a 44 px button and link | top 333, bottom 505, side 0
 PASS 1280 dark: Overview: one filled "Load sample shop" | load-sample-home
 PASS 1280 dark: Overview: the home card's Load sample shop is filled and Add your first customer outlined | load-sample-home
-PASS 1280 dark: Customers: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 dark: Customers: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 dark: Customers: one filled "Load sample shop" | load-sample-home
-PASS 1280 dark: Record: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 dark: Record: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 dark: Record: one filled "Load sample shop" | reach-load-sample
-PASS 1280 dark: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 dark: Overdue: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 dark: Overdue: one filled "Load sample shop" | load-sample-home
-PASS 1280 dark: Recent: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 dark: Recent: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 dark: Recent: one filled "Load sample shop" | reach-load-sample
-PASS 1280 dark: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 152, side 0
+PASS 1280 dark: Shop file: the empty-shop line is above the fold with a 44 px button and link | top 84, bottom 256, side 0
 PASS 1280 dark: Shop file: one filled "Load sample shop" | reach-load-sample
 PASS 1280 dark: the line, its button and link, and the paste-box label are in hi | यह दुकान ख़ाली है। 8 ग्राहकों वाला खाता देखने के लिए नमूना दुकान लोड करें, या अपने ग्राहक जोड़ें। | नमूना दुकान लोड करें
 PASS 1280 dark: the line, its button and link, and the paste-box label are in te | ఈ షాప్ ఖాళీగా ఉంది. 8 మంది కస్టమర్లతో ఖాతాను చూడటానికి నమూనా షాప్‌ను లోడ్ చేయండి, లేదా మీ స్వంత కస్టమర్లను జోడించండి. | 
@@ -116,7 +116,7 @@ PASS 1280 dark: Shop file: #import-box has the visible label | Paste a shop file
 PASS 1280 dark: Shop file: #import-box keeps the name "Load a shop"
 PASS 1280 dark: Shop file: the shop name field is #shop-name-input, #shop-input is gone
 PASS 1280 dark: Shop settings: the renamed field still saves the shop name
-PASS 1280 dark: quick entry, empty shop: the message is unchanged and in view | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","top":341,"bottom":363,"h":800,"add":true,"fill":"Load sample shop an
+PASS 1280 dark: quick entry, empty shop: the message is unchanged and in view | {"msg":"Which customer? Say the name, for example: Sunita 500 udhaar.","top":445,"bottom":467,"h":800,"add":true,"fill":"Load sample shop an
 PASS 1280 dark: quick entry, empty shop: "Load sample shop and fill" beside "Add a customer: Sunita"
 PASS 1280 dark: quick entry, empty shop: the button loads the sample and fills Sunita, 500, credit | {"n":8,"cust":"9000000102","amt":"500","type":"credit","msg":"Filled: Sunita Devi, gave ₹500. Check it, then press Save entry."}
 PASS 1280 dark: no page error | 
