@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). On 6 December 2026, 51 runs of the suites below on the live link all passed; the
+[evidence/](evidence/). On 6 December 2026, 53 runs of the suites below on the live link all passed; the
 `check` estimate read 100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
 off until a shop switches them on, so the older suites ran on the live link with the switch off; the same
 suites were also run once with the switch on for every shop, on a copy of the same files, and all passed.
@@ -68,6 +68,8 @@ suites were also run once with the switch on for every shop, on a copy of the sa
 | `deliver` | A credit by item and quantity at the price of the day; "Save and add another"; Cash or UPI on a payment; a payment above the balance asked once; the shop file carries it | All pass, 38 checks |
 | `changes` | Change notes: what an edited or deleted entry was, under the entry and in the Changes list; Undo removes the note; balances untouched | All pass, 24 checks |
 | `lastline` | The last delivery line in the WhatsApp reminder, the receipt, SMS, pick a contact and Copy | All pass, 20 checks |
+| `rounds-edges` | Delivery rounds beside the older features: quick entry after an item was chosen; a payment read from a picture with Paid by; change notes after a phone number change, a customer deleted and brought back, and a second shop; an item price with paise in the shop file | All pass, 26 checks |
+| `try-rounds` | The README's "Try delivery rounds" steps, walked on the screen only in a fresh browser | All pass, 28 checks |
 | `rounds-contrast` | Every text of the delivery rounds screens readable in light and dark, at 1280 and 375 px | All pass, 28 checks |
 
 ### Layout and look
@@ -226,8 +228,8 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 - Step 7 of the README's "Try it" (opening the app with no connection) was not tried again by hand on the
   live link; steps 1 to 6 were.
 - Other browsers than the one the tests drive.
-- The Hindi, Telugu and Kannada words of the delivery rounds screens were not read by a native speaker.
-- WhatsApp itself was not opened for the last delivery line; the message was read from the link the button
-  opens.
-- Quick entry and the screenshot reader used together with an item chosen on a delivery.
-- A whole customer deleted, or entries moved between shops, with change notes present.
+- The reminder with its last delivery line as it arrives in a chat. WhatsApp Web opened the link and offered
+  its "Send message to" list, so the link is accepted; the message was not sent.
+- A native speaker's read of the Hindi, Telugu and Kannada words of the delivery rounds screens. They were
+  checked by translating them back into English, 105 lines in each language, and six were corrected; no native
+  speaker has read them yet.

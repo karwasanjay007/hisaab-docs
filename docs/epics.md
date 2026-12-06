@@ -30,10 +30,10 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
-| [E15 Delivery rounds and change notes](#e15-delivery-rounds-and-change-notes) | 9 | 63 |
-| **Total** | **90** | **412** |
+| [E15 Delivery rounds and change notes](#e15-delivery-rounds-and-change-notes) | 9 | 72 |
+| **Total** | **90** | **421** |
 
-71 of the 412 criteria are checked by hand; the rest name the script that checks them.
+71 of the 421 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -843,7 +843,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v31`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v32`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline
@@ -1013,6 +1013,7 @@ As the owner of a shop that delivers on credit along routes, I want to switch de
 | AC-E15.F1.6 | A town has two routes, and an item is used in an entry | "Remove" is pressed on the town or on the item | Neither is removed and the block says why. A renamed route keeps its id | `tests/rounds.mjs` |
 | AC-E15.F1.7 | Towns, routes, items and prices are set | The page is loaded again | The switch, the lists and the prices are still there, and the total and the customer rows are unchanged | `tests/rounds.mjs` |
 | AC-E15.F1.8 | A phone 375 px or 320 px wide, in Telugu or Hindi | The block is shown | It speaks that language, nothing scrolls sideways and every button and box is at least 44 px high | `tests/rounds.mjs` |
+| AC-E15.F1.9 | A fresh browser with the sample shop loaded | The steps of "Try delivery rounds" in the README are followed on the screen only: the switch, a starting set-up, a town and a route, two customers on the route, Today's round, Collect, Deliver and Remind | Every label the steps quote is on the screen and every step ends as the README says, with no page error and no failed request | `tests/try-rounds.mjs` |
 
 ### E15.F2 A route and a type on a customer, and the filter
 
@@ -1022,13 +1023,14 @@ As a shop owner, I want each customer on a route with a type, so that I can see 
 | --- | --- | --- | --- | --- |
 | AC-E15.F2.1 | The switch is off | "Add a customer", Customers and Overdue are shown | There is no Route or Type box, no filter and no place line under a row | `tests/outlets.mjs` |
 | AC-E15.F2.2 | The switch is on, with towns, routes and types | The owner adds a customer and chooses a route and a type | "Add a customer" shows Route, grouped by town, and Type. The new customer keeps both. A customer added with no route stores nothing extra | `tests/outlets.mjs` |
-| AC-E15.F2.3 | A customer with a route and a type | The customer page is opened | It shows the town, the route and the type on one line, and the details form shows the saved route | `tests/outlets.mjs` |
+| AC-E15.F2.3 | A customer with a route and a type | The customer page is opened | It shows the town, the route and the type on one line, for example "Riverside · Market Road · Hotel", and the details form shows the saved route. The customer's row in the Customers list shows the same line | `tests/outlets.mjs` |
 | AC-E15.F2.4 | Customers on several routes | A town, then a route, is chosen in the filter above the Customers list | Only the customers of that town, then of that route, are listed. A line names the route, counts its outlets and sums what they owe, for example "Market Road: 2 outlets, ₹4,600 owed". The total outstanding of the shop does not change | `tests/outlets.mjs` |
 | AC-E15.F2.5 | A route is chosen on Customers | Overdue is opened | Its filter holds the same choice and lists only that route | `tests/outlets.mjs` |
 | AC-E15.F2.6 | The switch is on | The overview is opened | No filter shows and no customer row is hidden | `tests/outlets.mjs` |
-| AC-E15.F2.7 | A route with no customers is chosen | The Customers list is drawn | It reads "No outlets on this route yet" and lists nobody; "All towns" shows everyone again | `tests/outlets.mjs` |
+| AC-E15.F2.7 | A route with no customers is chosen | The Customers list is drawn | It reads "No outlets on this route yet. Add one." with the button "Add a customer", and lists nobody; "All towns" shows everyone again | `tests/outlets.mjs` |
 | AC-E15.F2.8 | A route and a type that customers use | "Remove" is pressed on either in Shop settings | It is not removed and the block says why | `tests/outlets.mjs` |
 | AC-E15.F2.9 | Customers have routes | The switch is turned off | The filter and the place lines go, and each customer keeps its route for when the switch is on again | `tests/outlets.mjs` |
+| AC-E15.F2.10 | A phone 375 px or 320 px wide, in Kannada or Telugu | Customers with the filter and "Add a customer" are shown | The filter, the line with the route total and the Route box speak that language, nothing scrolls sideways and the filter boxes are at least 44 px high | `tests/outlets.mjs` |
 
 ### E15.F3 Today's round
 
@@ -1039,11 +1041,11 @@ As a shop owner out on a route, I want the customers of that route who owe, in t
 | AC-E15.F3.1 | The switch is off | The navigation is read, or the address `#/s/round` is opened | There is no "Today's round" item and no round view, and the address opens the overview | `tests/round.mjs` |
 | AC-E15.F3.2 | The switch is on and the shop has several routes | "Today's round" is pressed in the navigation | The round opens as its own view, its item is marked as the current one, and nothing is listed until a route is chosen | `tests/round.mjs` |
 | AC-E15.F3.3 | A route with four customers who owe | The route is chosen | The four are listed, longest unpaid first, each with exactly what it owes. A line counts the outlets and sums what they owe. "Collect before delivering" is on the rows at 30 days or more and on no other | `tests/round.mjs` |
-| AC-E15.F3.4 | The days before collecting are set to 365 | The route is listed | No row says "Collect before delivering" | `tests/round.mjs` |
+| AC-E15.F3.4 | The shop's stored number of days before collecting is 365. Each set-up gives 30, and Shop settings has no box for it | The route is listed | No row says "Collect before delivering" | `tests/round.mjs` |
 | AC-E15.F3.5 | A route is listed | The rows are read | Each owing row has Collect, Deliver and Remind, and Remind is the ledger's own WhatsApp link. A customer who owes nothing is under "Nothing due" with Deliver only | `tests/round.mjs` |
 | AC-E15.F3.6 | A route is listed | "Collect" is pressed on a row and the entry is saved | The customer opens with a payment of the full balance ready and a way back to the round. After the save the round shows again with the route still chosen and a line saying it was saved; the customer has left the owing list, and the route total and the shop total fell by exactly that amount | `tests/round.mjs` |
 | AC-E15.F3.7 | A route is listed | "Deliver" is pressed on a row, then "Back to today's round" | A credit entry opens with the amount empty, and the link returns to the round with nothing saved | `tests/round.mjs` |
-| AC-E15.F3.8 | A route with no customers, or a shop with no routes | The round is opened | It says the route has no outlets, or points to Shop settings | `tests/round.mjs` |
+| AC-E15.F3.8 | A route with no customers, or a shop with no routes | The round is opened | It reads "No outlets on this route yet. Add one." with the button "Add a customer", or "Add towns and routes in Settings to plan a round." with the button "Open Shop settings" | `tests/round.mjs` |
 | AC-E15.F3.9 | A phone 375 px or 320 px wide | The "More" sheet and the round are opened | The sheet has "Today's round", nothing scrolls sideways, every button is at least 44 px high, and in Kannada the round speaks Kannada | `tests/round.mjs` |
 
 ### E15.F4 A delivery by item and quantity
@@ -1053,7 +1055,7 @@ As a shop owner, I want to record what I delivered and how much, so that the amo
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E15.F4.1 | The switch is off | The entry form is shown | It has no item, no quantity and no "Paid by" choice | `tests/deliver.mjs` |
-| AC-E15.F4.2 | The switch is on and Grain costs ₹240 for 1 kg | On a credit the owner chooses Grain and types the quantity 5 | The item list starts with "No item, only an amount". The amount fills with 1200 and the line under it reads "5 kg × ₹240 = ₹1,200" | `tests/deliver.mjs` |
+| AC-E15.F4.2 | The switch is on and Grain costs ₹240 for 1 kg | On a credit the owner chooses Grain and types the quantity 5 | The item list starts with "No item, only an amount". The quantity box shows once an item is chosen. The amount fills with 1200 and cannot be typed over, and the line under the item reads "5 kg × ₹240 = ₹1,200" | `tests/deliver.mjs` |
 | AC-E15.F4.3 | That entry is on the form | "Save entry" is pressed | The balance rises by exactly ₹1,200, the entry's note is "Grain 5 kg", and the entry keeps the item, the unit, the quantity and the price | `tests/deliver.mjs` |
 | AC-E15.F4.4 | An item priced ₹85 for 1 packet | The quantity 2.5 is typed | The amount is 213, a whole number of rupees | `tests/deliver.mjs` |
 | AC-E15.F4.5 | An item with no price, or an item chosen with no quantity | "Save entry" is pressed | Nothing is saved and the form reads "Set the price for Dust in Settings first." or "Enter how much was delivered." | `tests/deliver.mjs` |
@@ -1061,6 +1063,8 @@ As a shop owner, I want to record what I delivered and how much, so that the amo
 | AC-E15.F4.7 | The switch is on | A credit is saved with "No item, only an amount", or with an item and a note the owner typed | The first saves as a plain credit. The second keeps the typed note and still holds the item | `tests/deliver.mjs` |
 | AC-E15.F4.8 | A delivery was saved at ₹240 for 1 kg | The item's price is changed, then the entry is edited to 6 kg | The saved entry does not change with the new price, and the edit uses the price of that day: ₹1,440 | `tests/deliver.mjs` |
 | AC-E15.F4.9 | A phone 375 px or 320 px wide | The entry form is shown | Nothing scrolls sideways, the new boxes and the button are at least 44 px high, and in Kannada the form speaks Kannada | `tests/deliver.mjs` |
+| AC-E15.F4.10 | An item and a quantity are chosen on the entry form | Quick entry is used with another amount, such as "Sunita 300 udhaar" | The item and the quantity are cleared, Amount holds 300 and can be typed over, and the entry is saved for that customer as 300 with no item | `tests/rounds-edges.mjs` |
+| AC-E15.F4.11 | An item and a quantity are chosen on a credit | A picture is attached | The entry becomes a payment, as with any picture: the item boxes go, Paid by shows, and what is saved is the payment with nothing of the item | `tests/rounds-edges.mjs` |
 
 ### E15.F5 Cash or UPI, and a payment above the balance
 
@@ -1081,13 +1085,17 @@ As a shop owner, I want the ledger to keep what an entry was before it was chang
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
 | AC-E15.F6.1 | Any shop, with or without delivery rounds, where nothing was edited | A customer page is opened | There is no Changes card and no "Changed from" line, and loading a shop writes no change note | `tests/changes.mjs` |
-| AC-E15.F6.2 | An entry of a customer | Its amount is edited and saved | The entry shows "Changed from" with the old amount and date, the Changes card on the customer page lists the edit, and the balance moves by the edit only | `tests/changes.mjs` |
+| AC-E15.F6.2 | An entry of a customer | Its amount is edited and saved | Under the entry a line reads "Changed from", the old amount, then "on" and the day of the change. The card "Changes" shows on the customer page, below the entries, with a line marked "Edited" that reads "was" and the old amount. The balance moves by the edit only. After a second edit the line under the entry shows the amount just before, and the card keeps both lines | `tests/changes.mjs` |
 | AC-E15.F6.3 | An entry was just edited | "Undo" is pressed | The entry is as it was and its change note is gone | `tests/changes.mjs` |
 | AC-E15.F6.4 | An entry of a customer | Only its note is edited, or a new entry is added | No change note is written | `tests/changes.mjs` |
-| AC-E15.F6.5 | An entry of a customer | It is deleted | The Changes card lists the deleted entry with what it was, and the balance changes by its amount. "Undo" brings the entry back and removes the note | `tests/changes.mjs` |
-| AC-E15.F6.6 | One customer has change notes | Another customer's page is opened | It shows none of them | `tests/changes.mjs` |
-| AC-E15.F6.7 | A shop with more than 500 changes | The stored shop is read | It keeps at most 500 change notes | `tests/changes.mjs` |
+| AC-E15.F6.5 | An entry of a customer | It is deleted | The entry leaves the list of entries. The Changes card lists it as "Deleted" with its amount, and the balance changes by that amount. "Undo" brings the entry back and removes the note | `tests/changes.mjs` |
+| AC-E15.F6.6 | One customer has change notes | The page is loaded again, then another customer's page is opened | The notes are still on the first customer's page, and the other page shows none of them | `tests/changes.mjs` |
+| AC-E15.F6.7 | A shop with 499 change notes | Two more entries are edited | The shop keeps 500 notes, the newest, and drops the oldest | `tests/changes.mjs` |
 | AC-E15.F6.8 | A phone 375 px or 320 px wide | A customer page with changes is shown | Nothing scrolls sideways, and in Kannada the notes are in Kannada | `tests/changes.mjs` |
+| AC-E15.F6.9 | An entry of a customer | Only its date is edited and saved | The line under the entry says in full what the entry was: "Changed from", the old amount, "credit of" or "payment of" with the old date, then "on" and the day of the change | `tests/changes.mjs` |
+| AC-E15.F6.10 | A customer with a change note | The customer's phone number is changed | The note belongs to the new number: the line under the entry and the Changes card show on the customer page under the new number, and the total is the same | `tests/rounds-edges.mjs` |
+| AC-E15.F6.11 | A customer with a change note | The customer is deleted, then Undo is pressed | The customer and the entries are back and the change notes are what they were, with no "Deleted" note left | `tests/rounds-edges.mjs` |
+| AC-E15.F6.12 | A shop with change notes and delivery rounds on | A second shop is added, then the first is opened again | The new shop starts with no change notes and with delivery rounds off; the first shop has its notes, its total and its rounds as they were | `tests/rounds-edges.mjs` |
 
 ### E15.F7 The last delivery in a reminder and a receipt
 
@@ -1113,9 +1121,10 @@ As a shop owner, I want the backup file to hold all of it, so that another phone
 | AC-E15.F8.2 | A shop with its own lists | A shop file without any lists is loaded | The shop's own lists stay in place | `tests/rounds.mjs` |
 | AC-E15.F8.3 | Customers with a route and a type | The backup file is loaded on a clean device, or a plain file of the same shop is loaded | Each customer is back on its route; a customer the shop already knows keeps its route | `tests/outlets.mjs` |
 | AC-E15.F8.4 | A file whose customer names a route or a type the file's set-up does not have | It is loaded | That route or type is dropped and the customer is kept | `tests/outlets.mjs` |
-| AC-E15.F8.5 | Entries saved as deliveries | The backup file is made and loaded into another shop | The file carries the item, the quantity and the price of each entry, and every entry comes back the same | `tests/deliver.mjs` |
-| AC-E15.F8.6 | A shop with change notes | The backup file is made, another shop is loaded, then the file is loaded back | The file carries the notes; the other shop shows none; after loading the file back the notes and the "Changed from" line are there again | `tests/changes.mjs` |
+| AC-E15.F8.5 | Entries saved as deliveries | The backup file is made and loaded into another shop | The file carries the item, the unit, the quantity and the price of each entry, and every entry comes back the same, with its cash or UPI mark. A price with paise, such as 62.50, is written to the file and comes back as it was. A plain copy of the same shop, loaded after that, keeps what the entries were made of | `tests/deliver.mjs` |
+| AC-E15.F8.6 | A shop with change notes | The backup file is made, a shop file with no notes is loaded, then the backup file is loaded back | The file carries the notes. After the file with no notes is loaded the shop has none: unlike the lists, the notes are not kept. After the backup file is loaded back the notes and the "Changed from" line are there again | `tests/changes.mjs` |
 | AC-E15.F8.7 | A shop with a route, a customer on it and a delivery | The backup file is made and loaded | The file carries the town, the route, the customer's route and type, and the reminder has the last delivery line again | `tests/lastline.mjs` |
+| AC-E15.F8.8 | A shop file whose lists are damaged: a town id used twice, a town with no id, a route in a town the file does not have, an unknown unit, a price below zero | It is loaded | The repeated and the incomplete rows are dropped, the unknown unit becomes "piece", the price shows "Not set", the switch stays off and the days before collecting are 30 | `tests/rounds.mjs` |
 
 ### E15.F9 Light and dark
 

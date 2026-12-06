@@ -74,6 +74,8 @@ Delivery rounds and change notes have seven test files, run the same way:
 | `changes.mjs` | Change notes after an edit and a delete, and their removal on Undo |
 | `lastline.mjs` | The last delivery line in the reminder and the receipt |
 | `rounds-contrast.mjs` | Text contrast of these screens in light and dark, at 1280 and 375 px |
+| `rounds-edges.mjs` | Delivery rounds beside quick entry, the screenshot reader, a phone number change, a customer delete and a second shop; an item price with paise |
+| `try-rounds.mjs` | The steps of "Try delivery rounds" in the README, on the screen only |
 
 The older tests are also run once with delivery rounds switched on, so a shop that uses them keeps everything
 the ledger did before.
@@ -85,7 +87,7 @@ change pass.
 ## Release it
 
 1. **Raise the offline cache name.** In `sw.js`, raise the number in the cache name with every release (today
-   `hisaab-v31`). Without it a returning visitor can keep old files. A new file of the app is also added to the
+   `hisaab-v32`). Without it a returning visitor can keep old files. A new file of the app is also added to the
    list the worker keeps ([offline](ARCHITECTURE.md#offline)).
 2. **Set the version.** Put the new number on the first line of `VERSION`.
 3. **Run every test locally**, the two Node scripts first. All must pass.

@@ -23,7 +23,7 @@ PASS a price not yet given shows "Not set"
 PASS using the set-up twice adds nothing twice
 PASS Grain is priced at 420 for 1 kg
 PASS a price below zero is refused and the old price stays | Enter a price of zero or more, in rupees.
-PASS another item with its own unit and price is added | {"id":"imxb914pj2mfoc","name":"Green Tea","unit":"packet","price":62.5}
+PASS another item with its own unit and price is added | {"id":"imxbacgrko6qi2","name":"Green Tea","unit":"packet","price":62.5}
 PASS a renamed route keeps its id
 PASS an item used in an entry is not removed | Grain is used in 1 entries, so it stays in the list.
 PASS after a reload the switch, towns, routes and items are still there

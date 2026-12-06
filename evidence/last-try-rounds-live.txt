@@ -1,0 +1,29 @@
+PASS the sample shop is loaded | ₹11,820 11820
+PASS step 1: Shop settings has "Delivery rounds"
+PASS step 1: the message reads "Delivery rounds are on for this shop." | Delivery rounds are on for this shop.
+PASS step 1: the lists for towns, routes, items and customer types appear
+PASS step 2: "Start from a set-up" is there
+PASS step 2: the choices are Tea agency, Milk round and General delivery | Tea agency, Milk round, General delivery
+PASS step 2: the message says how many were added | Set-up added: 3 items and 4 customer types.
+PASS step 2: "Items and prices" is there
+PASS step 2: each item took its price | 3 items
+PASS step 3: the town is added with "New town" and Add | Riverside
+PASS step 3: the route is added with "New route", its town and Add | Market Road
+PASS step 3: both buttons read "Add"
+PASS step 4: Customer details has Route and Type (customer 1)
+PASS step 4: the customer page shows the town, the route and the type | Riverside · Market Road · Home
+PASS step 4: Customer details has Route and Type (customer 2)
+PASS step 4: the customer page shows the town, the route and the type | Riverside · Market Road · Home
+PASS step 4: Add a customer has the same two boxes
+PASS step 5: "Today's round" is in the side menu right after Overdue | Overview / Record / Customers / Overdue / Today's round / Recent entries / Add a customer / Shop file / Shop settings / Smart AI for Business
+PASS step 5: "Route for this round" is there
+PASS step 5: the line reads like "Market Road: 2 outlets owe ₹4,600" | Market Road: 2 outlets owe ₹6,300
+PASS step 5: the customers who owe are listed longest unpaid first | 63, 48
+PASS step 6: each row has Collect, Deliver and Remind
+PASS step 6: Collect opens the customer with a payment of the full balance ready | 3470 of 3470
+PASS step 6: Deliver opens a credit entry with "Item delivered"
+PASS step 6: the amount is worked out, like "5 kg × ₹240 = ₹1,200" | 5 kg × ₹220 = ₹1,100
+PASS step 6: after the save the app is back on the round with "Saved for <name>. On to the next outlet." | Saved for Sunita Devi. On to the next outlet.
+PASS step 6: Remind opens the WhatsApp reminder
+PASS no page error and no failed request on the way | 
+TRY-ROUNDS OK 28/28

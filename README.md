@@ -15,7 +15,7 @@ collect from on today's round. Every shop also keeps a note of what an entry was
 | Built by | Sanjay Karwa, Smart AI for Business |
 | Made with | Plain HTML, CSS and JavaScript. No server of its own: the ledger is kept in the browser of the device, and the app works offline after one visit |
 | Versions | 1.7.0.0 is live; the first release is kept for comparison. See [what changed in each version](CHANGELOG.md) |
-| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 56 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
+| Status | Live. Every requirement of the specification is met ([the specification check](SPEC-CHECK.md)) and all 58 test records from the live link end in a pass ([latest results](REPORT.md#latest-results-on-the-live-link)) |
 | Test results | [Each requirement done on the live link](TEST-RESULTS.md), with the figures the page showed and a screen of each |
 
 ## Try it in two minutes

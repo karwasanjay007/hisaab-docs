@@ -6,7 +6,7 @@ PASS the list holds the shop's items | No item, only an amount|Grain|Dust|Packet
 PASS 5 kg of Grain at 240 fills the amount with 1200 | 1200
 PASS and shows the sum | 5 kg × ₹240 = ₹1,200
 PASS saving raises the balance by exactly 5 times the price
-PASS the entry reads "Grain 5 kg" and keeps item, unit, quantity and price | {"id":"emxb8yftubos2a","type":"credit","amount":1200,"note":"Grain 5 kg","itemId":"i1","item":"Grain","unit":"kg","qty":5,"price":240}
+PASS the entry reads "Grain 5 kg" and keeps item, unit, quantity and price | {"id":"emxbac8nwm6p7m","type":"credit","amount":1200,"note":"Grain 5 kg","itemId":"i1","item":"Grain","unit":"kg","qty":5,"price":240}
 PASS the customer page shows "Grain 5 kg"
 PASS after saving the form is clear and the amount can be typed again
 PASS 2.5 packets at 85 is 213, a whole rupee amount | 213
@@ -22,7 +22,7 @@ PASS editing the entry opens its item and quantity | editing true
 PASS and 6 kg uses the price of that day, 240 | 1440
 PASS the edited entry reads "Grain 6 kg" at 1440
 PASS Collect opens a payment of the full balance with Cash chosen
-PASS the second tap saves it: the balance is 0 and the entry says Cash | {"id":"emxb8yjz781c5a","type":"payment","amount":3470,"note":"Cash","mode":"cash"}
+PASS the second tap saves it: the balance is 0 and the entry says Cash | {"id":"emxbaccq6vv8mw","type":"payment","amount":3470,"note":"Cash","mode":"cash"}
 PASS back on the round, and the route total dropped by that amount | 3470
 PASS a payment larger than the balance asks first and saves nothing | This is more than the ₹3,245 owed. Press Save again to record it.
 PASS the second press saves it, marked UPI

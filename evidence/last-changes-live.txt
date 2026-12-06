@@ -1,7 +1,7 @@
 PASS a shop with no edits looks the same as without the add-on
 PASS loading a shop writes no change note
 PASS a customer with nothing changed has no Changes list and no note
-PASS the edit keeps the old amount, the old date and when it changed | {"kind":"edit","entryId":"emxb8ywv0wxj3y2","phone":"9000000101","amount":180,"type":"payment","date":"2026-10-10","at":"2026-12-05T02:53"}
+PASS the edit keeps the old amount, the old date and when it changed | {"kind":"edit","entryId":"emxbab9ftybnt52","phone":"9000000101","amount":180,"type":"payment","date":"2026-10-10","at":"2026-12-05T03:31"}
 PASS the balance moved by the edit only
 PASS the entry shows "Changed from ₹180 on 5 Dec 2026" | Changed from ₹180 on 5 Dec 2026
 PASS the Changes list has the edit with the old amount
@@ -9,7 +9,7 @@ PASS a second edit adds a second note; the entry shows the amount just before
 PASS Undo puts the entry back and removes that note | 1
 PASS a changed date says what the entry was in full | Changed from ₹130 payment of 10 Oct 2026 · paid on UPI on 5 Dec 2026
 PASS editing only the note, or adding a new entry, writes no change note
-PASS a deleted entry is kept as a change with its amount | {"kind":"delete","entryId":"emxb8ywv0ys9ag0","phone":"9000000101","amount":250,"type":"credit","date":"2026-09-27","at":"2026-12-05T02:53"}
+PASS a deleted entry is kept as a change with its amount | {"kind":"delete","entryId":"emxbab9ft1taib0","phone":"9000000101","amount":250,"type":"credit","date":"2026-09-27","at":"2026-12-05T03:31"}
 PASS it is gone from the entries and listed under Changes as Deleted
 PASS Undo brings the entry back and removes the Deleted line
 PASS after a reload the three notes are still there

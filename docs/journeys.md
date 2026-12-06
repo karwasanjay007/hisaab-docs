@@ -413,7 +413,7 @@ A shop that does not deliver leaves the switch off and sees none of this.
 6. For "Tea agency" the block says "Set-up added: 3 items and 4 customer types.": Dust, Grain and Hotel Mix by
    the kg, and the types Home, Tea stall, Hotel and Canteen.
 7. Type a "New town" and press "Add". Type a "New route", choose the "Town of the route" and press "Add". For
-   each item type the "Price for 1 kg, in rupees". Prices are in whole rupees. A name in any list can be
+   each item type the "Price for 1 kg, in rupees". A price may have paise, such as 62.50. A name in any list can be
    changed where it stands.
 8. Each list is saved in the browser as it changes.
 9. Press "Remove" on a row of any list.

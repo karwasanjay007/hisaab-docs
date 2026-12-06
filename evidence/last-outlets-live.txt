@@ -7,7 +7,7 @@ PASS a customer type can be added
 PASS and renamed, keeping its id
 PASS Add a customer shows Route and Type with the switch on
 PASS routes are grouped by town in the box
-PASS the new customer has the route and the type | {"name":"Ravi Tea Stall","phone":"9000000001","routeId":"rmxb8xip50igkv","kindId":"kmxb8xip7bf6zl"}
+PASS the new customer has the route and the type | {"name":"Ravi Tea Stall","phone":"9000000001","routeId":"rmxbadij6i6ldi","kindId":"kmxbadij9gt0bp"}
 PASS a customer added with no route stores nothing extra
 PASS the customer page shows town, route and type | Riverside · Market Road · Hotel
 PASS and the details form shows the saved route

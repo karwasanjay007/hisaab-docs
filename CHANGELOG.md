@@ -33,6 +33,17 @@ What today's version has that the first release did not:
 
 The entries below are newest first.
 
+## Version 1.7.0.1 (6 December 2026)
+
+- Quick entry used after an item was chosen on a delivery saves the amount of the sentence. The item chosen
+  earlier is cleared, so "Sunita 300 udhaar" is saved as 300 and not as the item's amount.
+- Change notes follow a customer whose phone number is changed: the note under the entry and the Changes card
+  show under the new number.
+- An item price with paise, such as 62.50, comes back from the shop file as it was.
+- The unit "piece" in Telugu and Kannada, and four Kannada lines, corrected after the Hindi, Telugu and Kannada
+  words of the delivery rounds screens were checked by translating them back into English.
+- Two new tests: `rounds-edges` and `try-rounds`. Offline copy `hisaab-v32`.
+
 ## Version 1.7.0.0 (6 December 2026)
 
 - Delivery rounds, for a shop that delivers on credit along routes, such as a tea agency, a milk round or a

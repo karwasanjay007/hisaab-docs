@@ -37,7 +37,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
 }
 
 Container(i18nfiles, "Language files", "i18n/*.json", "One file per language; groups core, profile, shops, customer, extras, compact, backup; 261 text keys")
-Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v31 as the fallback; the reader in hisaab-reader-v1")
+Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v32 as the fallback; the reader in hisaab-reader-v1")
 ContainerDb(ls, "localStorage", "Web Storage", "hisaab.v1, hisaab.shops, hisaab.wa, hisaab.backup, hisaab.guard")
 
 Lay_R(profile, extras)
