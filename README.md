@@ -1,6 +1,6 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.7.0.0, the version on the live link.
+This page describes version 1.7.1.0, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
 reminder with a pay link in one tap. A shop that delivers on credit along routes, such as a tea agency, a milk
@@ -112,6 +112,7 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Overview figures beyond the total | Owes the most, collected and given in the last 30 days, longest without paying, total unpaid for 30 days or more |
 | N/A | Note shortcuts | Six words to tap into the note |
 | N/A | Backup file and a sample shop | A JSON backup to download; a sample shop in one tap, offered at the top of every view while the shop is empty |
+| N/A | A check of the app in one press | Yes, on an empty shop: "Check this app against the brief" runs nine checks of the specification with the app's own controls on a copy, lists PASS or FAIL for each at the top of the page, then puts the shop and every box back as they were |
 | N/A | Chat-style layout | Quick entry as one bar at the bottom with a "+" menu of every action; a right panel on wide screens |
 | N/A | Works offline after one visit | Yes; fonts and the QR library come from the site itself |
 | N/A | Backup reminder | After 7 days with entries and no backup, a notice on the home screen with "Backup now"; "Last backup: {date}" in Shop settings |

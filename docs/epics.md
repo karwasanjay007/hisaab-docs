@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.7.0.0, the version on the live link.
+This page describes version 1.7.1.0, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -23,7 +23,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
 | [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 8 | 37 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 8 | 42 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 9 | 47 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 30 |
@@ -31,9 +31,9 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
 | [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
 | [E15 Delivery rounds and change notes](#e15-delivery-rounds-and-change-notes) | 9 | 72 |
-| **Total** | **90** | **421** |
+| **Total** | **91** | **426** |
 
-71 of the 421 criteria are checked by hand; the rest name the script that checks them.
+71 of the 426 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -642,6 +642,18 @@ As a shop owner, I want to be reminded to make a backup, so that my ledger is no
 | AC-E8.F8.5 | A backup was made with "Backup file (JSON)" | Six days pass, then seven | The date is kept the same way; after six days there is no notice, after seven it is back | `tests/backup.mjs` |
 | AC-E8.F8.6 | The notice shows, at 375 px, in each language | The page is measured | The notice sits in the page and covers nothing; the total and the customer rows are the same as without it; nothing scrolls sideways; in Urdu the notice is in Urdu | `tests/backup.mjs` |
 
+### E8.F9 Check the app in one press
+
+As someone trying Hisaab for the first time, I want one press to show the main requirements working, so that I can trust the app before I put my own shop in it.
+
+| ID | Given | When | Then | Test |
+| --- | --- | --- | --- | --- |
+| AC-E8.F9.1 | The shop has no customers | Any view is shown | "Check this app against the brief" is right after "Load sample shop": in the line at the top from 768 px, and on a phone in the Customers card, so that nothing above it moves; it is at least 44 px high, and the results list after the skip link takes no room yet | `tests/briefcheck.mjs` |
+| AC-E8.F9.2 | That line is showing | The owner presses "Check this app against the brief" | On a copy of the shop, with the app's own boxes and buttons, it loads the sample shop (8 customers, total outstanding 11820, Ravi Kumar 670), makes Ravi's WhatsApp link (`https://wa.me/919000000101`, naming Ravi and Rs 670), loads a second shop of 3 customers with one who has no entries (total 1300), tries a 9 digit phone, adds a customer, gives Rs 250 on credit, saves a payment of Rs 100 with a picture and reads it back from the browser's storage | `tests/briefcheck.mjs` |
+| AC-E8.F9.3 | The check is running | Each step ends | One line is written at the top of the page, "PASS - " or "FAIL - " and what was seen, ending with "Done: 9 passed, 0 failed." | `tests/briefcheck.mjs` |
+| AC-E8.F9.4 | The check has ended | The browser storage and the boxes are read | Both are exactly as they were before the press: the owner's shop is untouched and the paste box, name, phone and amount boxes hold what they held | `tests/briefcheck.mjs` |
+| AC-E8.F9.5 | The shop has a customer | Any view is shown | The button is not shown: it goes with the empty-shop line and with the Customers card's empty-state buttons | `tests/briefcheck.mjs` |
+
 ## E9 Several shops and the shop profile
 
 Goal: one device can hold more than one shop, each with its own ledger, and each shop can carry its owner's name, address and logo.
@@ -843,7 +855,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v32`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v36`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline

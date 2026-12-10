@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.7.0.0, the version on the live link.
+This page describes version 1.7.1.0, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -72,10 +72,10 @@ to, and which of them touch `localStorage` or the language files.
 
 `index.html` loads the style sheets in this order: `fonts/fonts.css`, `styles.css`, `profile.css`,
 `shops.css`, `extras.css`, `customer.css`, `polish.css`, `brand.css`, `compact.css`, `backup.css`, `reach.css`,
-`seen.css`, `rounds.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
+`seen.css`, `rounds.css`, `briefcheck.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
 `shops.js`, `langs.js`, `extras.js`, `customer.js`, `names.js`, `sendways.js`, `wacheck.js`, `assist.js`,
 `guard.js`, `compact.js`, `reach.js`, `seen.js`, `shotdate.js`, `shotread.js`, `answer.js`, `rounds.js`, `outlets.js`, `round.js`, `deliver.js`, `changes.js`, `lastline.js`,
-`backup.js`.
+`backup.js`, `briefcheck.js`.
 
 | File | Job |
 | --- | --- |
@@ -107,6 +107,7 @@ to, and which of them touch `localStorage` or the language files.
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, typed amounts in whole rupees, the one-tap offer to round stored amounts with paise (a shop file keeps its exact amounts). Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
 | `backup.js`, `backup.css` | The backup reminder: the notice at the end of the Customers card, "Last backup" under the export buttons, the key `hisaab.backup`. Hooks: `render`, `export` |
+| `briefcheck.js`, `briefcheck.css` | "Check this app against the brief", placed right after "Load sample shop": in the empty-shop line from 768 px, and below 768 px after the Customers card's `#load-sample-home`, so that on a phone nothing above it moves; and its results list (`#brief-check`), the first thing after the skip link, hidden until a press. One press keeps a copy of the browser storage and of the boxes it will type into, then drives the app's own controls: the paste box and "Load shop" with the sample shop and with a second shop, "Add customer" with a 9 digit phone and then a right one, a credit, a payment with a picture made in the page (`#shot-input`); it reads the rows, the total, the WhatsApp link and the stored shop (`hisaab.v1`) and writes one PASS or FAIL line per step. At the end it writes the copy back with `Hisaab.replace` and the storage, and checks that the storage is exactly what it was before the press. Hooks: none; it uses `window.Hisaab` |
 | `styles.css` | Base styles, light and dark, print |
 | `polish.css` | Layout fixes for long labels at every width |
 | `brand.css` | Brand colours and fonts: Fraunces for headings, Inter for body text |
@@ -130,7 +131,7 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v32`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v36`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and

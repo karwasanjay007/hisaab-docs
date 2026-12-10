@@ -6,7 +6,7 @@ PASS Kept after a reload | After the reload, Ravi: ₹250
 PASS The sample shop, in one click | Customers: 8. Total outstanding: ₹11,820. Ravi: ₹670
 PASS Newest entry first | The ₹1,500 payment is entry 1 and the ₹180 credit is entry 2 of 6
 PASS A payment with its screenshot | After the reload, Ravi: ₹570. The picture is shown with the entry
-PASS The amount read from a payment screenshot | The amount box reads 500. The page says: "Read Rs 500 from the screenshot. Check it before saving."
+PASS The amount read from a payment screenshot | The amount box reads 500. The page says: "Read from the picture: a payment of Rs 500 to Lakshmi Provision Store. Check it before saving. Reading the picture mor
 PASS WhatsApp reminder | https://wa.me/919000000101 with the message: Namaste Ravi Kumar, this is a reminder from Lakshmi Provision Store (fictional). Your balance is Rs 670. UPI pay li
 PASS A UPI pay link in the reminder | 8 of 8 reminders carry a UPI link with the right amount: ₹3470, ₹2830, ₹2810, ₹1260, ₹670, ₹300, ₹250, ₹230
 PASS Another shop | Customers: 2. Total outstanding: ₹300. Kiran Das: ₹0
@@ -25,7 +25,7 @@ PASS From any screen to the sample shop | Record: offered, Customers: offered, O
 PASS The Overview button | Shop file showed 0 customers. After the press: 8 customers, and the total reads ₹11,820
 PASS The skip link | Tab landed on "Skip to the ledger", shown on screen. After Enter the Customers card had the focus: yes. After a click: yes
 PASS The note about the UPI ID | Outside the Shop settings card: 0 on the overview, 0 on a customer page. Inside the card: "Demo UPI ID in use. Put your shop's own UPI ID here before sending re
-PASS No failed request | 43 requests, 0 failed or logged as errors
+PASS No failed request | 54 requests, 0 failed or logged as errors
 PASS A press says what it did: the skip link | Status line, first on the page and still there after 3 seconds: "Skip to the ledger ✓ Customers". The keyboard focus is on the Customers card
 PASS A press says what it did: light and dark | Status line, first on the page and still there after 3 seconds: "Dark theme on". Page colour rgb(246, 241, 231) became rgb(15, 28, 42); the button reads as pres
 PASS A press says what it did: Overview, already open | Status line, first on the page and still there after 3 seconds: "Overview"
@@ -35,6 +35,11 @@ PASS The ids of the specification | #total-outstanding 1, customer rows 8 each w
 PASS Words typed into the paste box on an empty shop | Status line: "This shop is empty: total outstanding ₹0, 0 customers. The sample shop has 8 customers and a total outstanding of ₹11,820; Ravi Kumar owes ₹670. P
 PASS A question typed into quick entry | Status line: "Ravi Kumar owes ₹670 (9000000101). Total outstanding ₹11,820, 8 customers.". The total is still ₹11,820
 PASS A shop file with paise keeps its exact amounts | Customers: 1. Anil Shah: ₹1,075.5. Total outstanding: ₹1,075.5
+PASS Today's round lists who to visit | The round shows 3 customers, among them Ravi Kumar, Sunita Devi, Mohd Irfan. Market Road: 3 outlets owe ₹6,950
+PASS A delivery by item works out its amount | Amount box: 1200 (worked out). Ravi Kumar: ₹670 before, ₹1870 after. Saved as 5 kg at ₹240, note "Grain 5 kg"
+PASS Quick entry after an item was chosen | Before: 1200. After quick entry the form reads Sunita Devi · 9000000102, amount 300, item none
+PASS A change note follows a new phone number | The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries10 Dec 2026, 12:52"). Note under the entry: 1
+PASS An item price with paise is kept | Amount box: 125. Saved: ₹125 for 2 packets at ₹62.5
 PASS en | Record, Save entry, Shop settings | Total ₹11,820, Ravi ₹670, 8 customers
 PASS hi | लिखें, एंट्री सेव करें, दुकान की सेटिंग | Total ₹11,820, Ravi ₹670, 8 customers
 PASS te | రాయండి, ఎంట్రీ సేవ్ చేయండి, షాప్ సెట్టింగ్‌లు | Total ₹11,820, Ravi ₹670, 8 customers
@@ -48,4 +53,4 @@ PASS pa | ਲਿਖੋ, ਐਂਟਰੀ ਸੇਵ ਕਰੋ, ਦੁਕਾਨ ਦ
 PASS or | ଲେଖନ୍ତୁ, ଏଣ୍ଟ୍ରି ସେଭ୍ କରନ୍ତୁ, ଦୋକାନ ସେଟିଂ | Total ₹11,820, Ravi ₹670, 8 customers
 PASS ur | لکھیں, اندراج محفوظ کریں, دکان کی سیٹنگ | Total ₹11,820, Ravi ₹670, 8 customers
 wrote TEST-RESULTS.md
-RESULTS OK 49 of 49
+RESULTS OK 54 of 54

@@ -1,0 +1,39 @@
+PASS 1280 light: the button is shown right after "Load sample shop" on an empty shop (the empty-shop line)
+PASS 1280 light: the button is at least 44 px high | 44
+PASS 1280 light: the results list follows the skip link and takes no room before a press
+PASS 1280 light: nine PASS lines, no FAIL | 9 
+PASS 1280 light: a line reads PASS - Import: 8 customers, total outstanding 11820, Ravi Ku
+PASS 1280 light: a line reads PASS - WhatsApp link: https:\/\/wa\.me\/919000000101
+PASS 1280 light: a line reads PASS - Second shop: 3 customers
+PASS 1280 light: a line reads PASS - Wrong phone: .*refused
+PASS 1280 light: a line reads PASS - Add customer
+PASS 1280 light: a line reads PASS - Credit: Rs 250
+PASS 1280 light: a line reads PASS - Screenshot: payment of Rs 100 saved with a picture
+PASS 1280 light: a line reads PASS - Saved: 
+PASS 1280 light: a line reads PASS - Your data: the browser storage is back exactly as bef
+PASS 1280 light: a line reads Done: 9 passed, 0 failed\.
+PASS 1280 light: the results are among the first words of the page | Skip to the ledger / Running the checks on a copy; your own shop is put back at the end. /
+PASS 1280 light: the browser storage is exactly as before the press
+PASS 1280 light: the boxes the check typed into are as before | |||
+PASS 1280 light: once a shop is loaded the button is no longer shown
+PASS 1280 light: no page error | 
+PASS 375 dark: the button is shown right after "Load sample shop" on an empty shop (the Customers card)
+PASS 375 dark: the button is at least 44 px high | 44
+PASS 375 dark: the results list follows the skip link and takes no room before a press
+PASS 375 dark: nine PASS lines, no FAIL | 9 
+PASS 375 dark: a line reads PASS - Import: 8 customers, total outstanding 11820, Ravi Ku
+PASS 375 dark: a line reads PASS - WhatsApp link: https:\/\/wa\.me\/919000000101
+PASS 375 dark: a line reads PASS - Second shop: 3 customers
+PASS 375 dark: a line reads PASS - Wrong phone: .*refused
+PASS 375 dark: a line reads PASS - Add customer
+PASS 375 dark: a line reads PASS - Credit: Rs 250
+PASS 375 dark: a line reads PASS - Screenshot: payment of Rs 100 saved with a picture
+PASS 375 dark: a line reads PASS - Saved: 
+PASS 375 dark: a line reads PASS - Your data: the browser storage is back exactly as bef
+PASS 375 dark: a line reads Done: 9 passed, 0 failed\.
+PASS 375 dark: the results are among the first words of the page | Skip to the ledger / Running the checks on a copy; your own shop is put back at the end. /
+PASS 375 dark: the browser storage is exactly as before the press
+PASS 375 dark: the boxes the check typed into are as before | |||
+PASS 375 dark: once a shop is loaded the button is no longer shown
+PASS 375 dark: no page error | 
+ALL PASS (38 checks)

@@ -1,6 +1,6 @@
 # Test results
 
-Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 6 December 2026. **54 of 54 checks hold.**
+Hisaab, checked at [hisaab-hazel.vercel.app](https://hisaab-hazel.vercel.app/) on 10 December 2026. **54 of 54 checks hold.**
 
 Each check was done in a fresh browser on the live link. "What the page showed" is read from the page at that moment, and the screen was taken then.
 
@@ -338,7 +338,7 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** A visit that loads the sample, saves an entry, opens five screens and changes the language, with every request and the browser log watched
 - **Expected:** No request answered 400 or above, and no error in the log
-- **What the page showed:** 52 requests, 0 failed or logged as errors
+- **What the page showed:** 54 requests, 0 failed or logged as errors
 - **Result:** holds
 
 ![No failed request](evidence/results/s28.png)
@@ -455,7 +455,7 @@ The sample shop, with each language chosen in turn from the list in the top bar.
 
 - **Done:** Edit an entry of a customer, then change that customer's phone number
 - **Expected:** The customer page under the new number still shows the Changes list and the note under the entry
-- **What the page showed:** The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries6 Dec 2026, 07:10"). Note under the entry: 1
+- **What the page showed:** The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries10 Dec 2026, 12:52"). Note under the entry: 1
 - **Result:** holds
 
 ![A change note follows a new phone number](evidence/results/s41.png)

@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.7.0.0, the version on the live link.
+This page describes version 1.7.1.0, the version on the live link.
 
 ## Status
 
@@ -18,8 +18,9 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). On 6 December 2026, 53 runs of the suites below on the live link all passed; the
-`check` estimate read 100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
+[evidence/](evidence/). On 10 December 2026, for version 1.7.1.0, 52 suites, the four phones, the robot visit at
+1280 and 375 px and the results page (54 of 54) ran on the live link and all passed; the `check` estimate read
+100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
 off until a shop switches them on, so the older suites ran on the live link with the switch off; the same
 suites were also run once with the switch on for every shop, on a copy of the same files, and all passed.
 
@@ -48,6 +49,7 @@ suites were also run once with the switch on for every shop, on a copy of the sa
 | `voice` | Voice quick entry; each failure has its message | All pass, 15 checks |
 | `voice-quiet` | Voice never ends in silence | All pass, 11 checks |
 | `pay` | The tappable pay link in the reminder, and the pay page | All pass, 15 checks |
+| `briefcheck` | "Check this app against the brief" on an empty shop: its place, nine PASS lines, the storage and the boxes put back, at 1280 px light and 375 px dark | All pass, 38 checks |
 | `sendways` | SMS, pick a contact, copy the message | All pass, 16 checks |
 | `wacheck` | The WhatsApp check of a new number | All pass, 19 checks |
 | `customer` | Totals, call and chat links, change phone, delete with Undo | All pass, 36 checks |
@@ -186,6 +188,7 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 | N/A | A delivery by item and quantity at the price of the day | Pass |
 | N/A | Cash or UPI on a payment; a payment above the balance asked once | Pass |
 | N/A | The last delivery in the reminder and the receipt | Pass |
+| N/A | A check of the app in one press, on an empty shop | Pass |
 
 ## Known limits
 

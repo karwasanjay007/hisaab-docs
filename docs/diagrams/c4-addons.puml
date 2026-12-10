@@ -28,6 +28,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
   Component(round, "Today's round", "round.js", "The view #/s/round: a route's customers who owe, with Collect, Deliver and Remind. Hooks: render")
   Component(deliver, "Delivery and paid by", "deliver.js", "Item and quantity on a credit; Cash or UPI on a payment; a payment above the balance asks once. Hooks: render, imported, export")
   Component(changes, "Change notes", "changes.js", "Keeps what an edited or deleted entry was, in every shop; the Changes card. Hooks: render, imported, export")
+  Component(briefcheck, "One-press check", "briefcheck.js, briefcheck.css", "Empty shop: runs nine checks on a copy with the app's own controls, then puts it back. Uses Hisaab.replace")
   Component(lastline, "Last delivery line", "lastline.js", "Adds the last delivery to the reminder and the receipt. Hooks: render")
 
   Component(langs, "More languages", "langs.js", "Nine more languages, each fetched when chosen. Adds a language and its quick entry words")
@@ -37,7 +38,7 @@ Container_Boundary(addons, "Add-on scripts, loaded after app.js") {
 }
 
 Container(i18nfiles, "Language files", "i18n/*.json", "One file per language; groups core, profile, shops, customer, extras, compact, backup; 261 text keys")
-Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v32 as the fallback; the reader in hisaab-reader-v1")
+Container(swc, "Service worker", "sw.js", "Network first, the cache hisaab-v36 as the fallback; the reader in hisaab-reader-v1")
 ContainerDb(ls, "localStorage", "Web Storage", "hisaab.v1, hisaab.shops, hisaab.wa, hisaab.backup, hisaab.guard")
 
 Lay_R(profile, extras)
@@ -59,6 +60,7 @@ Lay_R(outlets, round)
 Lay_R(round, deliver)
 Lay_D(rounds, changes)
 Lay_R(changes, lastline)
+Lay_R(lastline, briefcheck)
 
 Rel(app, profile, "window.Hisaab: every add-on starts only if it exists")
 Rel(langs, i18nfiles, "Fetches the chosen language", "fetch")
@@ -67,6 +69,7 @@ Rel(shops, ls, "Parks the other shops", "hisaab.shops")
 Rel(wacheck, ls, "The owner's answer", "hisaab.wa")
 Rel(guard, ls, "Tests that storage works", "hisaab.guard")
 Rel(backup, ls, "The date of the last backup", "hisaab.backup")
+Rel(briefcheck, ls, "Copies, checks and writes back", "hisaab.v1")
 
 SHOW_LEGEND()
 @enduml

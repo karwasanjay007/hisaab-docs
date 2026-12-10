@@ -1,4 +1,4 @@
-Hisaab checker  base=https://hisaab-hazel.vercel.app/  seed=4242  today=2026-11-15
+Hisaab checker  base=https://hisaab-hazel.vercel.app/  seed=905064609  today=2026-11-15
 
 PASS [1-sample total] #total-outstanding "₹11,820
 11820" contains 11820
@@ -14,9 +14,9 @@ PASS [9-bonus search] name "Sunita" -> 9000000102 only; phone 9000000105 -> that
 PASS [9-bonus CSV] hisaab-lakshmi-provision-store-fictional-entries.csv: entry CSV: 38 rows, credit sum 18280, payment sum 6460 match; header "date,name,phone,type,amount,note,has_screenshot"
 PASS [9-bonus language] selected "हिंदी": Indic characters 16 -> 2075
 INFO [4-customer page order] Sunita Devi entries appear newest first (950, 1500, 340, 120, 1200, 1500)
-INFO [2-hidden data] 12 customers, 80 entries; overpaid 7164508469 = -450, no entries 8045128664 = 0; sum all 31000, sum positive 33045
-PASS [2-hidden total] #total-outstanding "₹31,000
-31000" contains 31000
+INFO [2-hidden data] 12 customers, 48 entries; overpaid 8802318559 = -450, no entries 8591939407 = 0; sum all 12565, sum positive 15150
+PASS [2-hidden total] #total-outstanding "₹12,565
+12565" contains 12565
 INFO [2-hidden total] app shows the SUM OF ALL balances (advances netted off)
 PASS [2-hidden balances] all 12 customer balances correct
 PASS [2-hidden replace] import replaced the shop: no sample customer remains
@@ -26,7 +26,7 @@ PASS [5-shot img] img[data-shot] shown (visible on load; customer via select, ty
 PASS [5-shot balance] balance 3470 -> 3000 after payment of 470; total "₹11,350
 11350" (expect 11350)
 PASS [5-shot reload] img[data-shot] survives reload (loaded true, src data:image/jpeg;base64,/9j/4AA...)
-PASS [9-bonus OCR] amount field filled with 750 after 1 s
+PASS [9-bonus OCR] amount field filled with 750 after 2 s
 PASS [9-bonus edit/delete] deleting newest entry (payment 950) gave 4420; editing next (credit 1500 -> 1000) gave 3920
 PASS [7-phone] scrollWidth home 375, customer page 375
 PASS [8-contrast light home] 229 text elements, all meet 4.5:1 / 3:1

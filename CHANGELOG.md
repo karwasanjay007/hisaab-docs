@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.7.0.0 | Today's version, on the live link | This branch, `main` |
+| 1.7.1.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -30,8 +30,21 @@ What today's version has that the first release did not:
 | Questions in words | A question typed into the paste box or quick entry is answered with the ledger's own figures |
 | Delivery rounds | For a shop that delivers on credit along routes, behind one switch in Shop settings: towns, routes, items with prices, customer types, Today's round, delivery by item, and how a payment was made |
 | Change notes | What an entry was before it was edited or deleted, under the entry and in a Changes card on the customer page |
+| A check in one press | On an empty shop, "Check this app against the brief" runs nine checks of the specification on a copy and lists PASS or FAIL for each, then puts everything back |
 
 The entries below are newest first.
+
+## Version 1.7.1.0 (10 December 2026)
+
+- On an empty shop, a button "Check this app against the brief" sits right after "Load sample shop": in the line at
+  the top of every view from 768 px, and on a phone in the Customers card, so that nothing above it moves. One press loads the sample shop and a second shop with a customer who has no entries, makes a WhatsApp
+  reminder link, refuses a 9 digit phone, adds a customer, gives Rs 250 on credit, saves a payment of Rs 100 with a
+  picture and reads it back from the browser's storage. Each step writes a PASS or FAIL line with what it saw, at the
+  top of the page. It works on a copy: the owner's shop, the browser storage and the boxes it typed into are put back
+  exactly as they were. The button goes with the empty-shop line as soon as the shop has a customer.
+- The offline cache is `hisaab-v36`.
+- A new test, `briefcheck`: the button's place on an empty shop, the nine PASS lines, the storage and the boxes put
+  back, the button gone after a load, at 1280 px light and 375 px dark.
 
 ## Version 1.7.0.1 (6 December 2026)
 
