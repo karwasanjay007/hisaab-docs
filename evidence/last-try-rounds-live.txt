@@ -18,7 +18,7 @@ PASS step 4: Add a customer has the same two boxes
 PASS step 5: "Today's round" is in the side menu right after Overdue | Overview / Record / Customers / Overdue / Today's round / Recent entries / Add a customer / Shop file / Shop settings / Smart AI for Business
 PASS step 5: "Route for this round" is there
 PASS step 5: the line reads like "Market Road: 2 outlets owe ₹4,600" | Market Road: 2 outlets owe ₹6,300
-PASS step 5: the customers who owe are listed longest unpaid first | 67, 52
+PASS step 5: the customers who owe are listed longest unpaid first | 77, 62
 PASS step 6: each row has Collect, Deliver and Remind
 PASS step 6: Collect opens the customer with a payment of the full balance ready | 3470 of 3470
 PASS step 6: Deliver opens a credit entry with "Item delivered"

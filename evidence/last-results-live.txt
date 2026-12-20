@@ -38,7 +38,7 @@ PASS A shop file with paise keeps its exact amounts | Customers: 1. Anil Shah: �
 PASS Today's round lists who to visit | The round shows 3 customers, among them Ravi Kumar, Sunita Devi, Mohd Irfan. Market Road: 3 outlets owe ₹6,950
 PASS A delivery by item works out its amount | Amount box: 1200 (worked out). Ravi Kumar: ₹670 before, ₹1870 after. Saved as 5 kg at ₹240, note "Grain 5 kg"
 PASS Quick entry after an item was chosen | Before: 1200. After quick entry the form reads Sunita Devi · 9000000102, amount 300, item none
-PASS A change note follows a new phone number | The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries10 Dec 2026, 12:52"). Note under the entry: 1
+PASS A change note follows a new phone number | The page is #/c/9111111111. Changes list: 1 line ("Editedwas ₹250 credit of 27 Sept 2026 · groceries20 Dec 2026, 11:50"). Note under the entry: 1
 PASS An item price with paise is kept | Amount box: 125. Saved: ₹125 for 2 packets at ₹62.5
 PASS en | Record, Save entry, Shop settings | Total ₹11,820, Ravi ₹670, 8 customers
 PASS hi | लिखें, एंट्री सेव करें, दुकान की सेटिंग | Total ₹11,820, Ravi ₹670, 8 customers

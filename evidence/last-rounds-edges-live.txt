@@ -3,26 +3,26 @@ STATE after quick entry: {"amount":"300","item":"","qty":"","type":"credit","cus
 PASS quick entry "300 udhaar" puts 300 in Amount, not the 1200 of the item chosen before | 300
 PASS the item of the entry before is cleared, and Amount can be typed | ["","",false]
 PASS the form names the customer of the quick entry | 9000000102
-PASS the quick entry is saved for Sunita Devi as a credit of 300 with no item | {"id":"emxhjcrfmzpv1z","type":"credit","amount":300,"note":"","date":"2026-12-05","shot":false}
+PASS the quick entry is saved for Sunita Devi as a credit of 300 with no item | {"id":"emxvsq6jt1m6wd","type":"credit","amount":300,"note":"","date":"2026-12-05","shot":false}
 PASS nothing was saved for the customer chosen before
-PASS a quick payment of 100 is saved as paid in cash | {"id":"emxhjcsg436kux","type":"payment","amount":100,"note":"Cash","mode":"cash","date":"2026-12-05","shot":false}
+PASS a quick payment of 100 is saved as paid in cash | {"id":"emxvsq7kt4uf9b","type":"payment","amount":100,"note":"Cash","mode":"cash","date":"2026-12-05","shot":false}
 PASS the amount read from the picture, 450, is in Amount | 450
-PASS the payment is saved with its picture, 450, paid by UPI | {"id":"emxhjcuq6bw2ho","type":"payment","amount":450,"note":"UPI","mode":"upi","date":"2026-12-05","shot":true}
+PASS the payment is saved with its picture, 450, paid by UPI | {"id":"emxvsqa0fguc1q","type":"payment","amount":450,"note":"UPI","mode":"upi","date":"2026-12-05","shot":true}
 PASS a picture turns the entry into a payment: the item boxes are gone, Paid by shows, Amount can be typed | ["payment",true,false]
-PASS what is saved is the payment the form showed, with nothing of the item chosen before | {"id":"emxhjd37fsezkg","type":"payment","amount":999,"note":"Cash","mode":"cash","date":"2026-12-05","shot":true}
-PASS an edit for Ravi Kumar writes one change note | [{"kind":"edit","entryId":"emxhjcpuxvs9jp0","phone":"9000000101","amount":250}]
-PASS after the phone number changes, the note is still one edit and belongs to the new number | [{"kind":"edit","entryId":"emxhjcpuxvs9jp0","phone":"9000000123","amount":250}]
+PASS what is saved is the payment the form showed, with nothing of the item chosen before | {"id":"emxvsqigyuhgso","type":"payment","amount":999,"note":"Cash","mode":"cash","date":"2026-12-05","shot":true}
+PASS an edit for Ravi Kumar writes one change note | [{"kind":"edit","entryId":"emxvsq4ylmtdjs0","phone":"9000000101","amount":250}]
+PASS after the phone number changes, the note is still one edit and belongs to the new number | [{"kind":"edit","entryId":"emxvsq4ylmtdjs0","phone":"9000000123","amount":250}]
 PASS the customer page under the new number still shows the note and the Changes list
 PASS the total is the same after the phone change
-STATE notes while the customer is deleted: [{"kind":"edit","entryId":"emxhjcpuxvs9jp0","phone":"9000000123","amount":250},{"kind":"delete","entryId":"emxhjcpuxvs9jp0","phone":"9000000123","amount":260},{"kind":"delete","entryId":"emxhjcpuxod2i41","phone":"9000000123","amount":1500},{"kind":"delete","entryId":"emxhjcpux8ken02","phone":"9000000123","amount":180},{"kind":"delete","entryId":"emxhjcpux1i5qa3","phone":"9000000123","amount":420},{"kind":"delete","entryId":"emxhjcpuxt5o274","phone":"9000000123","amount":180},{"kind":"delete","entryId":"emxhjcpuxdp7ok5","phone":"9000000123","amount":1500}]
+STATE notes while the customer is deleted: [{"kind":"edit","entryId":"emxvsq4ylmtdjs0","phone":"9000000123","amount":250},{"kind":"delete","entryId":"emxvsq4ylmtdjs0","phone":"9000000123","amount":260},{"kind":"delete","entryId":"emxvsq4yl9eh8q1","phone":"9000000123","amount":1500},{"kind":"delete","entryId":"emxvsq4ylh736t2","phone":"9000000123","amount":180},{"kind":"delete","entryId":"emxvsq4ylbcdlh3","phone":"9000000123","amount":420},{"kind":"delete","entryId":"emxvsq4yl9n9nl4","phone":"9000000123","amount":180},{"kind":"delete","entryId":"emxvsq4ylodzsi5","phone":"9000000123","amount":1500}]
 PASS the customer and the entries are gone, with no error | 0  #/
 PASS Undo brings back the customer, the entries and the total
-PASS after Undo the change notes are what they were: the one edit, and no "deleted" notes | [{"kind":"edit","entryId":"emxhjcpuxvs9jp0","phone":"9000000123","amount":250}]
+PASS after Undo the change notes are what they were: the one edit, and no "deleted" notes | [{"kind":"edit","entryId":"emxvsq4ylmtdjs0","phone":"9000000123","amount":250}]
 PASS a new shop starts with no change notes | {"changes":"none","rounds":false,"customers":0}
 PASS a new shop starts with delivery rounds off
-PASS back in the first shop its change notes and total are as they were | [{"kind":"edit","entryId":"emxhjcpuxvs9jp0","phone":"9000000123","amount":250}]
+PASS back in the first shop its change notes and total are as they were | [{"kind":"edit","entryId":"emxvsq4ylmtdjs0","phone":"9000000123","amount":250}]
 PASS and its delivery rounds are still on
-PASS 2 packets at 62.50 are saved as 125 with the price 62.5 | {"id":"emxhjdaet95x2m","type":"credit","amount":125,"note":"Green Tea 2 packet","itemId":"i9","qty":2,"price":62.5,"date":"2026-12-05","shot":false}
+PASS 2 packets at 62.50 are saved as 125 with the price 62.5 | {"id":"emxvsqpr9gx2v9","type":"credit","amount":125,"note":"Green Tea 2 packet","itemId":"i9","qty":2,"price":62.5,"date":"2026-12-05","shot":false}
 PASS the shop file carries the price 62.5, not 63 | [62.5,2,125]
 PASS and loading that file gives the entry its price 62.5 again | [62.5]
 PASS no page error in the whole run | 

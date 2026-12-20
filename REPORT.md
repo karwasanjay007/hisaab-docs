@@ -18,7 +18,7 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 ## Latest results on the live link
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). On 10 December 2026, for version 1.7.1.0, 52 suites, the four phones, the robot visit at
+[evidence/](evidence/). On 20 December 2026, for version 1.7.1.0, 52 suites, the four phones, the robot visit at
 1280 and 375 px and the results page (54 of 54) ran on the live link and all passed; the `check` estimate read
 100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
 off until a shop switches them on, so the older suites ran on the live link with the switch off; the same

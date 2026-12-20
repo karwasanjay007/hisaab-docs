@@ -1,18 +1,18 @@
-Live regression of 1.5.9.0 on https://hisaab-hazel.vercel.app, 5 December 2026
-brief: exit 0 | ALL PASS
+Live regression of 1.7.1.0 on https://hisaab-hazel.vercel.app, 20 December 2026
 phone-import: exit 0 | ALL PASS (12 checks)
-check:4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
-critic: exit 0 | ALL PASS (14 checks)
+brief: exit 0 | ALL PASS
+check|4242: exit 0 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/delete] + pho
 nav: exit 0 | ALL PASS
 final: exit 0 | ALL PASS
-gaps: exit 0 | ALL PASS
+critic: exit 0 | ALL PASS (14 checks)
 quick: exit 0 | ALL PASS
+gaps: exit 0 | ALL PASS
 voice: exit 0 | ALL PASS (15 checks)
 offline: exit 0 | ALL PASS
-profile: exit 0 | ALL PASS (36 checks)
 shops: exit 0 | ALL PASS (25 checks)
-addons-width: exit 0 | ALL PASS (54 checks)
+profile: exit 0 | ALL PASS (36 checks)
 customer: exit 0 | ALL PASS (36 checks)
+addons-width: exit 0 | ALL PASS (54 checks)
 contrast: exit 0 | ALL PASS
 names: exit 0 | ALL PASS (33 checks)
 layout: exit 0 | ALL PASS (7 checks)
@@ -23,14 +23,36 @@ wacheck: exit 0 | ALL PASS (19 checks)
 voice-quiet: exit 0 | ALL PASS (11 checks)
 assist: exit 0 | ALL PASS (38 checks)
 guard: exit 0 | ALL PASS (48 checks)
-backup: exit 0 | ALL PASS (29 checks)
 review-dec3: exit 0 | ALL PASS 24
-review-dec4: exit 0 | ALL PASS (92 checks)
-sweep::0:31: exit 0 | ALL PASS (31 shops)
+backup: exit 0 | ALL PASS (29 checks)
+review-dec2: exit 0 | ALL PASS (120 checks)
 rupees: exit 0 | ALL PASS (28 checks)
-sweep::31:61: exit 0 | ALL PASS (30 shops)
+review-fixes: exit 0 | ALL PASS (94 checks)
+review-dec4: exit 0 | ALL PASS (92 checks)
+spec-strict: exit 0 | STRICT OK 75 of 75
+shotdate: exit 0 | SHOTDATE 24 of 24 pass
 negative: exit 0 | ALL PASS (60 checks)
-shotdate: SHOTDATE 24 of 24 pass
-spec-strict: STRICT OK 75 of 75
-robot 1280: ROBOT OK | robot 375: ROBOT OK
+single: exit 0 | ALL PASS (14 checks)
+briefcheck: exit 0 | ALL PASS (38 checks)
+first-controls: exit 0 | ALL PASS (76 checks)
+local-assets: exit 0 | ALL PASS (13 checks)
+round: exit 0 | ROUND OK 36/36
+rounds: exit 0 | ROUNDS OK 42/42
+outlets: exit 0 | OUTLETS OK 45/45
+lastline: exit 0 | LASTLINE OK 20/20
+changes: exit 0 | CHANGES OK 24/24
+deliver: exit 0 | DELIVER OK 38/38
+try-rounds: exit 0 | TRY-ROUNDS OK 28/28
+rounds-edges: exit 0 | ROUNDS-EDGES OK 26/26
+rounds-contrast: exit 0 | ROUNDS-CONTRAST OK 28/28
+brand: exit 0 | ALL PASS (184 checks)
+phone-ledger: exit 0 | ALL PASS (147 checks)
+desk-ledger: exit 0 | ALL PASS (151 checks)
+offline-all: exit 0 | ALL PASS (21 checks)
+shotread: exit 0 | SHOTREAD 23 of 23 pass
+sweep||31|61: exit 0 | ALL PASS (30 shops)
+sweep||0|31: exit 0 | ALL PASS (31 shops)
 phones-live: exit 0 | ALL PASS (28 checks)
+robot 1280: ROBOT OK | robot 375: ROBOT OK
+ledger: ALL PASS | i18n-check: ALL PASS (11 languages)
+results: RESULTS OK 54 of 54

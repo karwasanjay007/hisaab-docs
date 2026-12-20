@@ -29,34 +29,4 @@ PASS a27 Customers but an empty entries list (everything is zero)
 PASS a28 Mixed states in one shop: owing, settled, advance, no entries, never p | INFO overdue order differs only among ties or customers who never paid: 9033000005,9033000001,9033000006,9033000007 vs 9033000005,9033000006,9033000001,9033000007
 PASS a29 Balances and day counts that sort wrongly as text (900 vs 1000 vs 1000
 PASS a30 60 customers, 300 entries with paise, spanning two year ends, sparse ( | INFO overdue order differs only among ties or customers who never paid: 6000106998,8000106776,9000107072,8000105703,7000105592 vs 9000107072,9000105666,6000106665,8000105407,9000106702
-PASS b01 phone written as a JSON number, not a string (customers and entries)
-PASS b02 phone with +91 prefix and with a bare 91 prefix; entries use the plain
-PASS b03 phone with spaces inside and around it
-PASS b04 phone with dashes
-PASS b05 phone with a leading 0 (trunk prefix), 11 characters
-PASS b06 amount written as a string of digits ("500")
-PASS b07 amount as a string with thousands commas ("1,200", Indian "1,20,000")
-PASS b08 amount with a currency mark: "Rs 500", "Rs. 1,250", "₹750", "450/-"
-PASS b09 amounts with paise (decimals), as numbers and as a string (5 Dec 2026 
-PASS b10 entries with amount 0
-PASS b11 negative amounts on a credit and on a payment
-PASS b12 amount missing on one entry and null on another
-PASS b13 type in capitals, mixed case and with surrounding spaces
-PASS b14 type words other than credit/payment: debit, udhar, paid, received
-PASS b15 dates as DD-MM-YYYY and DD/MM/YYYY
-PASS b16 date as a full ISO timestamp with time and zone
-PASS b17 date missing, null, empty and impossible (2026-02-30)
-PASS b18 note missing, null, empty, and very long with markup characters
-PASS b19 entries for a phone that is not in the customers list
-PASS b20 the same customer (same phone) listed twice, the second time with a di
-PASS b21 customers with name missing, empty and null
-PASS b22 extra unknown fields on the shop, the customers and the entries
-PASS b23 customers present, "entries" an empty list
-PASS b24 "entries" key missing altogether
-PASS b25 "shop" name missing
-PASS b26 keys in another order: entries before customers before shop, and field
-PASS b27 the whole pasted text starts with a byte-order mark and has leading an
-PASS b28 a second shop imported after a first; one phone (9000000481) is in bot
-PASS b29 text that is not valid JSON (trailing comma, single quotes, a comment,
-PASS b30 "customers" is an object keyed by phone instead of a list (valid JSON,
-ALL PASS (61 shops)
+ALL PASS (31 shops)
