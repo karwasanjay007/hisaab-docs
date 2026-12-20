@@ -50,7 +50,7 @@ same keys, the same placeholders, nothing empty, the right script.
 node tests/brief.mjs
 ```
 
-`local-assets.mjs` and `contrast.mjs` have other defaults, so give them the address:
+`local-assets.mjs` has another default, so give it the address:
 `node tests/local-assets.mjs http://localhost:4173/`.
 
 **Against the live link.** Give the live address as the first argument and keep the output:
@@ -80,8 +80,9 @@ Delivery rounds and change notes have seven test files, run the same way:
 The older tests are also run once with delivery rounds switched on, so a shop that uses them keeps everything
 the ledger did before.
 
-After a change, run the tests of what the change touches and `brief.mjs`. Run every test before a release and
-again on the live link after it. A new feature brings its own test file; an earlier test is not edited to make a
+After a change, run the tests of what the change touches and `brief.mjs`. Run every test on a local copy
+before a release (`tests/full-suites.txt` lists them), and after it only the six tests of `tests/live-suites.txt` on the live
+link: each test opens the page many times, and the hosting counts every request. A new feature brings its own test file; an earlier test is not edited to make a
 change pass.
 
 ## Release it
@@ -97,8 +98,8 @@ change pass.
 6. **Deploy.** Publish the code folder to the hosting. The code names no deploy command; for example
    `vercel deploy --prod` from the code folder. There is no build step. The file `.vercelignore`
    keeps the specification, the tests and the notes off the site.
-7. **Check the live link.** Open `VERSION` on the live address and read the new number. Run every test against
-   the live link and keep each result as `tests/last-<name>-live.txt`.
+7. **Check the live link.** Open `VERSION` on the live address and read the new number. Run the tests listed
+   in `tests/live-suites.txt` against the live link and keep each result as `tests/last-<name>-live.txt`.
 8. **Look at it.** On a phone width and a desktop width, in light and in dark, and once offline after one visit.
 9. **Write it down.** One entry in [the changelog](CHANGELOG.md), the new results in
    [the report](REPORT.md#latest-results-on-the-live-link), and every other page changed where the product
