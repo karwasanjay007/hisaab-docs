@@ -24,6 +24,9 @@ Each test runs in a fresh browser against the live link and writes its result to
 off until a shop switches them on, so the older suites ran on the live link with the switch off; the same
 suites were also run once with the switch on for every shop, on a copy of the same files, and all passed.
 
+The same day the full test, 56 suites, also ran on a local copy of version 1.7.1.0, and all passed. The last line of each
+suite is in [the record](evidence/last-full-local.txt).
+
 ### The specification
 
 | Test | What it covers | Result |
