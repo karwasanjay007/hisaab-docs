@@ -1,6 +1,6 @@
 # Hisaab: implementation plan
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 How a developer runs Hisaab, tests it and releases it, and the order it was built in. What each file does is in
 [the architecture](ARCHITECTURE.md#the-files).
@@ -75,6 +75,7 @@ Delivery rounds and change notes have seven test files, run the same way:
 | `lastline.mjs` | The last delivery line in the reminder and the receipt |
 | `rounds-contrast.mjs` | Text contrast of these screens in light and dark, at 1280 and 375 px |
 | `rounds-edges.mjs` | Delivery rounds beside quick entry, the screenshot reader, a phone number change, a customer delete and a second shop; an item price with paise |
+| `careful.mjs` | Quick entry that asks: quantities, dates, two amounts, who gave, and the arrow after an answer; a stored ledger that cannot be read; "Backup with pictures"; the date after midnight; the request to keep the ledger; a changed or stalled screenshot reader |
 | `try-rounds.mjs` | The steps of "Try delivery rounds" in the README, on the screen only |
 
 The older tests are also run once with delivery rounds switched on, so a shop that uses them keeps everything
@@ -88,7 +89,7 @@ change pass.
 ## Release it
 
 1. **Raise the offline cache name.** In `sw.js`, raise the number in the cache name with every release (today
-   `hisaab-v37`). Without it a returning visitor can keep old files. A new file of the app is also added to the
+   `hisaab-v38`). Without it a returning visitor can keep old files. A new file of the app is also added to the
    list the worker keeps ([offline](ARCHITECTURE.md#offline)).
 2. **Set the version.** Put the new number on the first line of `VERSION`.
 3. **Run every test locally**, the two Node scripts first. All must pass.
@@ -132,5 +133,7 @@ A release that fails on the live link is rolled back by promoting the earlier de
 19. Delivery rounds behind one switch: the set-up in Shop settings, route and type on a customer, Today's round,
     delivery by item, and how a payment was made.
 20. Change notes for every shop, and the last delivery in a reminder and a receipt.
+21. Questions when a typed line can be read two ways, and care for the ledger on the device: an unread ledger kept, a backup
+    with pictures, and the right date after a night left open.
 
 The dated history, version by version, is in [the changelog](CHANGELOG.md).

@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -54,7 +54,8 @@ there, so the ledger works without any of them.
   set-up through it. Delivery rounds and change notes use only the `render`, `imported` and `export` events,
   and `app.js` holds no line about them.
 - `window.hisaabParseQuick(text)` returns what quick entry understood from a sentence
-  ([its shape](docs/schema/quick-entry-result.schema.json)).
+  ([its shape](docs/schema/quick-entry-result.schema.json)). `app.js` hands the sentence to `window.HisaabCareful.read()`
+  first; without `careful.js` its own reader answers alone.
 
 The routes are hash routes: `#/` for the overview, `#/s/<section>` for one section (`record`, `customers`,
 `overdue`, `recent`, `add`, `data`, `settings`) and `#/c/<10 digits>` for one customer. `round.js` adds
@@ -75,7 +76,7 @@ to, and which of them touch `localStorage` or the language files.
 `seen.css`, `rounds.css`, `briefcheck.css`. It loads the scripts at the end of the body in this order: `sample.js`, `app.js`, `profile.js`,
 `shops.js`, `langs.js`, `extras.js`, `customer.js`, `names.js`, `sendways.js`, `wacheck.js`, `assist.js`,
 `guard.js`, `compact.js`, `reach.js`, `seen.js`, `shotdate.js`, `shotread.js`, `answer.js`, `rounds.js`, `outlets.js`, `round.js`, `deliver.js`, `changes.js`, `lastline.js`,
-`backup.js`, `briefcheck.js`.
+`careful.js`, `backup.js`, `briefcheck.js`.
 
 | File | Job |
 | --- | --- |
@@ -107,6 +108,7 @@ to, and which of them touch `localStorage` or the language files.
 | `guard.js`, `guard.css` | Storage full or blocked notices, the imported picture limit, the date kept on an edit, typed amounts in whole rupees, the one-tap offer to round stored amounts with paise (a shop file keeps its exact amounts). Hooks: `render`, `imported`, the entry form's submit. `guard.js` adds the link to `guard.css` itself |
 | `compact.js`, `compact.css` | The compact chat layout: quick entry pill, the "+" menu, the summary strip on a phone, the right panel on a desktop, right to left for Urdu. Hook: `render` |
 | `backup.js`, `backup.css` | The backup reminder: the notice at the end of the Customers card, "Last backup" under the export buttons, the key `hisaab.backup`. Hooks: `render`, `export` |
+| `careful.js` | Quick entry: keeps quantities and dates out of the amount, adds up "2 hazar 500", and marks a line that needs a question (two amounts, or who gave). The notice and download for a stored ledger that could not be read (`app.js` keeps its text under `hisaab.v1.unread`), "Backup with pictures", the new day in an untouched entry form, and the one request to the browser to keep the ledger. Its notice is styled in `guard.css`. Hooks: `render`, the entry form's submit; it sends the `export` event |
 | `briefcheck.js`, `briefcheck.css` | "Check this app against the brief", placed right after "Load sample shop": in the empty-shop line from 768 px, and below 768 px after the Customers card's `#load-sample-home`, so that on a phone nothing above it moves; and its results list (`#brief-check`), the first thing after the skip link, hidden until a press. One press keeps a copy of the browser storage and of the boxes it will type into, then drives the app's own controls: the paste box and "Load shop" with the sample shop and with a second shop, "Add customer" with a 9 digit phone and then a right one, a credit, a payment with a picture made in the page (`#shot-input`); it reads the rows, the total, the WhatsApp link and the stored shop (`hisaab.v1`) and writes one PASS or FAIL line per step. At the end it writes the copy back with `Hisaab.replace` and the storage, and checks that the storage is exactly what it was before the press. Hooks: none; it uses `window.Hisaab` |
 | `styles.css` | Base styles, light and dark, print |
 | `polish.css` | Layout fixes for long labels at every width |
@@ -131,12 +133,12 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v37`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v38`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
   uses the last copy when the network fails. A page request with no copy gets `index.html`.
-- On install it precaches 70 entries: the page, `pay.html`, every script and style sheet in the table above,
+- On install it precaches 78 entries: the page, `pay.html`, every script and style sheet in the table above,
   `sample-data.json`, the manifest, the two SVG files, `vendor/qrcode.min.js`, `fonts/fonts.css`, the 16
   font files and the 12 `i18n/` files, so every language works offline from the first visit.
 - The screenshot reader (Tesseract.js, its worker, its core and its language data, from `cdn.jsdelivr.net`)
@@ -157,7 +159,8 @@ caches are deleted when a new worker takes over, except the reader's cache `hisa
 - What leaves the device, and when:
   1. When a screenshot is chosen, the browser fetches the screenshot reader (Tesseract.js 5.1.1) from
      `cdn.jsdelivr.net`, and the reader fetches its own engine and language data; the service worker keeps a
-     copy for use offline. The picture itself is read in the browser.
+     copy for use offline. The browser checks the reader's script against a fixed fingerprint (`integrity`) and
+     does not run a changed one. The picture itself is read in the browser.
   2. When the microphone button is pressed, the browser's speech service is used. In most browsers this sends
      the spoken audio to the browser maker.
   3. When the owner taps a link, another app or tab opens: WhatsApp (`https://wa.me/...`), SMS (`sms:`), the
@@ -187,8 +190,8 @@ The app follows the device's light or dark setting until the owner chooses, and 
 
 Twelve languages. English, Hindi and Telugu are inside `app.js`; Bengali, Marathi, Tamil, Gujarati, Kannada,
 Malayalam, Punjabi, Odia and Urdu are each one file in `i18n/`, fetched when chosen. Each language file has
-263 text keys in seven groups: `core` 161, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
-A missing key falls back to English. The messages of `guard.js` exist in English, Hindi and Telugu only. The
+265 text keys in seven groups: `core` 163, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
+A missing key falls back to English. The messages of `guard.js` and `careful.js` exist in English, Hindi and Telugu only. The
 words of delivery rounds and change notes are in a table inside `rounds.js`, in English, Hindi, Telugu and
 Kannada; the other eight languages show them in English.
 

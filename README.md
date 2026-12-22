@@ -1,6 +1,6 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
 reminder with a pay link in one tap. A shop that delivers on credit along routes, such as a tea agency, a milk
@@ -112,12 +112,14 @@ features and M its quality requirement. N/A is a feature beyond the specificatio
 | N/A | Overview figures beyond the total | Owes the most, collected and given in the last 30 days, longest without paying, total unpaid for 30 days or more |
 | N/A | Note shortcuts | Six words to tap into the note |
 | N/A | Backup file and a sample shop | A JSON backup to download; a sample shop in one tap, offered at the top of every view while the shop is empty |
+| N/A | Backup with pictures | Yes; the button shows when the shop holds payment pictures |
 | N/A | A check of the app in one press | Yes, on an empty shop: "Check this app against the brief" runs nine checks of the specification with the app's own controls on a copy, lists PASS or FAIL for each at the top of the page, then puts the shop and every box back as they were |
 | N/A | Chat-style layout | Quick entry as one bar at the bottom with a "+" menu of every action; a right panel on wide screens |
 | N/A | Works offline after one visit | Yes; fonts and the QR library come from the site itself |
 | N/A | Backup reminder | After 7 days with entries and no backup, a notice on the home screen with "Backup now"; "Last backup: {date}" in Shop settings |
 | N/A | Every language and the screenshot reader offline | All twelve languages from the first visit; the screenshot reader after its first use with a signal |
-| N/A | Says so when a change could not be kept | Notices for a full or blocked browser store, with a backup button |
+| N/A | Asks when a typed line can be read two ways | Who gave, or which of two amounts; a quantity or a date goes into the note |
+| N/A | Says so when a change could not be kept | Notices for a full or blocked browser store, with a backup button; a stored ledger that cannot be read is kept, with a download |
 | N/A | Change notes | Yes, in every shop; an edited entry shows "Changed from ₹500 on 6 Dec 2026", and a Changes card on the customer page lists edits and deleted entries, newest first. Undo removes the note |
 
 ### With delivery rounds switched on
@@ -171,7 +173,8 @@ Each feature with its acceptance criteria and the test that proves it is in [the
 - **Voice uses the browser's speech service.** When you press the microphone, the browser handles the audio,
   and in most browsers that means it goes to the browser maker's service.
 - **Clearing the browser's data removes the ledger.** So does removing the site's data on that device. Download
-  the **Backup file (JSON)** first; it holds everything except the screenshots. The home screen reminds you
+  the **Backup file (JSON)** first; it holds everything except the screenshots, which
+  **Backup with pictures** adds when there are any. The home screen reminds you
   when no backup was made in 7 days.
 - **The pay page keeps nothing.** The shop, the amount and the UPI ID travel in the part of the link after `#`,
   which a browser does not send to a server.

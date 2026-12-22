@@ -18,7 +18,7 @@
         "null"
       ],
       "minimum": 0,
-      "description": "The first token that is a plain number (digits with an optional decimal part, after Devanagari and Telugu digits are turned into 0-9, commas between digits removed, the rupee sign removed, and a leading \"rs\"/\"rs.\" or a trailing \"/-\" stripped), times a multiplier when the next token is one: hazar, hazaar, thousand, k (also \"5k\"), the Hindi and Telugu words for thousand = 1000; sau, hundred and the Hindi and Telugu words = 100; lakh and its Hindi and Telugu words = 100000. A 10-digit number is treated as a phone, not an amount. null when no number was found."
+      "description": "null when the line holds more than one amount (see amounts). A number before a unit (kg, litre, packet, dozen and similar) or beside a month name goes to the note, and \"2 hazar 500\" is added up to 2500. Otherwise the first token that is a plain number (digits with an optional decimal part, after Devanagari and Telugu digits are turned into 0-9, commas between digits removed, the rupee sign removed, and a leading \"rs\"/\"rs.\" or a trailing \"/-\" stripped), times a multiplier when the next token is one: hazar, hazaar, thousand, k (also \"5k\"), the Hindi and Telugu words for thousand = 1000; sau, hundred and the Hindi and Telugu words = 100; lakh and its Hindi and Telugu words = 100000. A 10-digit number is treated as a phone, not an amount. null when no number was found."
     },
     "type": {
       "enum": [
@@ -38,7 +38,18 @@
     },
     "note": {
       "type": "string",
-      "description": "The payment app words (upi written as UPI, gpay, phonepe, paytm, cash and their Hindi and Telugu forms) followed by the leftover words that are not amounts, type words, filler words (rs, rupees, ne, ko, ka, the, for and similar) or close to any customer's name, joined by spaces, lower case. \"\" when nothing is left."
+      "description": "The payment app words (upi written as UPI, gpay, phonepe, paytm, cash and their Hindi and Telugu forms) followed by the leftover words that are not amounts, type words, filler words (rs, rupees, ne, ko, ka, the, for and similar) or close to any customer's name, joined by spaces, lower case. A quantity or a date stands here as it was typed. \"\" when nothing is left."
+    },
+    "ask": {
+      "const": true,
+      "description": "Present when the line leaves open who gave (for example \"Ravi gave 500\", \"Ravi ne 500 diya\", \"Ravi did not pay 500\"): the form is filled with type and the app asks."
+    },
+    "amounts": {
+      "type": "array",
+      "items": { "type": "number", "exclusiveMinimum": 0 },
+      "minItems": 2,
+      "maxItems": 4,
+      "description": "Present when the line holds more than one amount: the app shows a button for each, and amount is null."
     }
   }
 }

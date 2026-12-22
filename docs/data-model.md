@@ -1,6 +1,6 @@
 # Hisaab: data model
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 ## Where data is kept
 
@@ -13,8 +13,10 @@ database, no account, no IndexedDB, no session storage and no cookie.
 | The other shops, when the owner keeps more than one | `localStorage` key `hisaab.shops` | The same | Until the shop is removed | Lost |
 | The owner's answer to the WhatsApp check, per phone number | `localStorage` key `hisaab.wa` | The same | Until the browser is cleared | Lost; numbers show as not checked |
 | When the last backup file was made, and the backup notice | `localStorage` key `hisaab.backup` | The same | Until the browser is cleared | Lost; "No backup yet" shows and the 7 days count again |
+| The text of a ledger that could not be read | `localStorage` key `hisaab.v1.unread` | The same | Until the owner has downloaded it and closes the notice | Lost |
+| Whether the browser agreed to keep the ledger | `localStorage` key `hisaab.keep` | The same | Until the browser is cleared | Asked again after the next entry |
 | The chosen language and theme | `localStorage` keys `hisaab.lang`, `hisaab.theme` | The same | Until changed | Back to English and the device's theme |
-| Copies of the site's files, for offline use | The browser cache `hisaab-v37`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
+| Copies of the site's files, for offline use | The browser cache `hisaab-v38`, written by the service worker | The same; it holds no ledger data | Until a newer cache replaces it | Fetched again on the next visit online |
 | The screenshot reader's files, after its first use | The browser cache `hisaab-reader-v1`, written by the service worker | The same; it holds no ledger data | A new release keeps it | Fetched again the next time the reader is used online |
 | Exported files | The device's downloads folder, where the browser saves them | Whoever has the file | Until deleted | Not touched |
 
@@ -125,15 +127,17 @@ Money is rounded to two decimals in the sums and shown with Indian grouping (1,0
 | `hisaab.wa` | `wacheck.js` | `{ "<10 digits>": { s: "ok" or "no", d: "YYYY-MM-DD" } }`. Keyed by number, outside the ledger, so it is in no shop file and no backup |
 | `hisaab.backup` | `backup.js` | `{ last, since, snooze }`, each `YYYY-MM-DD` and left out when not set: `last` is the day the last backup file was made, `since` the first day this device held entries, `snooze` the day "Not now" hides the notice until. Outside the ledger, so it is in no shop file |
 | `hisaab.guard` | `guard.js` | A test write of `1` when the page opens, removed at once, to find out whether storage works |
+| `hisaab.v1.unread` | `app.js` | The stored text as it was, when it could not be read as a ledger. When two such texts turn up, the longer one stays. Removed by "I have it, close this" (`careful.js`) |
+| `hisaab.keep` | `careful.js` | `yes` or `no`: what the browser answered when it was asked to keep this site's data |
 
-The service worker's caches are named `hisaab-v37` (the site's files) and `hisaab-reader-v1` (the screenshot
+The service worker's caches are named `hisaab-v38` (the site's files) and `hisaab-reader-v1` (the screenshot
 reader). They are in the browser's Cache API, not in `localStorage`
 ([what it holds](../ARCHITECTURE.md#offline)).
 
 ## Storage limits and screenshots
 
 - The code sets no total size. The limit is what the browser allows for `localStorage`. When a write is
-  refused, a notice at the top of the page says the change was not kept and offers "Backup file (JSON)".
+  refused, a notice at the top of the page says the change was not kept and offers "Backup file (JSON)", and "Backup with pictures" when there are any.
 - A screenshot is drawn on a canvas with its longest side at most 600 px, on white, and stored inside its
   entry as a JPEG data URL at quality 0.72. Screenshots are the largest thing in storage.
 - A picture in an imported file is left out when it is not an image or is longer than 400,000 characters;
@@ -147,7 +151,8 @@ reader). They are in the browser's Cache API, not in `localStorage`
 - [The shop file](schema/shop-file.schema.json): the JSON that "Load shop" reads, and the rules for what is
   skipped.
 - [The exports](schema/export-entries.csv.md): the two CSV files, the backup file and reading a CSV. The
-  backup file holds no screenshots, no `hisaab.wa` answers and no other shop.
+  backup file holds no screenshots, no `hisaab.wa` answers and no other shop. `hisaab-<shop>-with-pictures.json` is the
+  same file with each entry's `shot`.
 - `hisaab-<shop>.json`, the backup file: `shop`, `upi`, `customers` (`name`, `phone`, `name_hi`, `name_te`),
   `entries` (`phone`, `type`, `amount`, `date`, `note`), and `owner`, `address`, `logo` when set. "Load shop"
   also reads `shop_name` or `name` for the shop, `upi_id` for the UPI ID, and `shot` and `name` in an entry.
@@ -155,6 +160,7 @@ reader). They are in the browser's Cache API, not in `localStorage`
   `unit`, `qty`, `price` and `mode`, and `changes`, where an edited entry is named by its place in the file.
   "Load shop" reads them back. A route or type that the file's set-up does not have is dropped. A file without
   a set-up leaves the shop's own set-up in place, and customers the shop already knows keep their route.
+- `hisaab-unread-<date>.txt`: the text of a stored ledger that could not be read, exactly as it was.
 - `hisaab-<shop>-entries.csv`: `date`, `name`, `phone`, `type`, `amount`, `note`, `has_screenshot` (`yes` or
   `no`), one row per entry.
 - `hisaab-<shop>-balances.csv`: `name`, `phone`, `total_credit`, `total_payment`, `balance`, `last_payment`,

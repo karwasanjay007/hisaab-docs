@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -17,23 +17,23 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | Epic | Features | Criteria |
 | --- | --- | --- |
 | [E1 Customers](#e1-customers) | 5 | 24 |
-| [E2 Entries](#e2-entries) | 6 | 26 |
-| [E3 Payment screenshot](#e3-payment-screenshot) | 5 | 26 |
+| [E2 Entries](#e2-entries) | 6 | 28 |
+| [E3 Payment screenshot](#e3-payment-screenshot) | 5 | 28 |
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
 | [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 33 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
-| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 8 | 37 |
-| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 9 | 47 |
+| [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 8 | 44 |
+| [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 9 | 49 |
 | [E9 Several shops and the shop profile](#e9-several-shops-and-the-shop-profile) | 4 | 16 |
 | [E10 Languages and names](#e10-languages-and-names) | 6 | 21 |
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 30 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 29 |
+| [E14 Links and robustness](#e14-links-and-robustness) | 8 | 33 |
 | [E15 Delivery rounds and change notes](#e15-delivery-rounds-and-change-notes) | 9 | 72 |
-| **Total** | **91** | **429** |
+| **Total** | **92** | **446** |
 
-71 of the 429 criteria are checked by hand; the rest name the script that checks them.
+71 of the 446 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -121,6 +121,8 @@ As a shop owner I am told at once when an entry cannot be right, so that the led
 | AC-E2.F2.3 | The entry form is open | I clear the date and save | Nothing is saved and the message reads "Enter a date." | checked by hand |
 | AC-E2.F2.4 | The entry form is open | I open the date picker | Today is filled in and the picker offers no day after today | checked by hand |
 | AC-E2.F2.5 | The entry form is open | I type a note | The box takes at most 80 characters | checked by hand |
+| AC-E2.F2.6 | The app was opened yesterday and nothing is typed in the entry form | Midnight passes, or the app is brought back to the front | The date box shows today and the picker offers today | `tests/careful.mjs` |
+| AC-E2.F2.7 | An amount was typed before midnight | Midnight passes | The date stays as it was, and today can be chosen | `tests/careful.mjs` |
 
 ### E2.F3 Whole rupees
 
@@ -201,6 +203,8 @@ As a shop owner I know what the screenshot reader needs, so that I am not surpri
 | AC-E3.F3.2 | I choose a screenshot for the first time | The message "Reading the amount from the screenshot..." shows | The reader is fetched from `cdn.jsdelivr.net` and kept in the browser cache `hisaab-reader-v1`; the picture itself is read in the browser | `tests/offline-all.mjs` |
 | AC-E3.F3.3 | The phone is offline and the reader was never used with a signal | I choose a screenshot | The picture is attached and I type the amount myself | checked by hand |
 | AC-E3.F3.4 | The language is not English, Hindi or Telugu | I choose a screenshot | The reader looks for English text only | checked by hand |
+| AC-E3.F3.5 | The reader's script that arrives is not the very file that was tested | I choose a screenshot | The browser does not run it; the message reads "Could not read an amount from this picture. Type it in." | `tests/careful.mjs` |
+| AC-E3.F3.6 | The download of the reader stalls | A minute passes | The same message takes the place of "Reading the amount from the screenshot..." | `tests/careful.mjs` |
 
 ### E3.F4 Read the date from the screenshot
 
@@ -472,6 +476,9 @@ As a shop owner I write the line the way I speak, so that I do not learn a forma
 | AC-E7.F2.3 | The sample shop is loaded | I type "fatima ₹2.5 hazar jama" | The amount is 2,500 and the type is payment | `tests/quick.mjs` |
 | AC-E7.F2.4 | The sample shop is loaded | I type "9000000105 750 paid" | The customer with that phone is chosen | `tests/quick.mjs` |
 | AC-E7.F2.5 | The sample shop is loaded | I type "Anjli 120", one letter off and with no word for the type | Anjali is chosen, the entry is taken as credit, and the message adds "(no word for paid, so taken as gave)" | `tests/quick.mjs` |
+| AC-E7.F2.6 | The sample shop is loaded | I type "Ravi 2 kg rice 500" | The amount is 500 and the note is "2 kg rice" | `tests/careful.mjs` |
+| AC-E7.F2.7 | The sample shop is loaded | I type "Ravi 2 hazar 500 udhaar" or "Sunita 1 lakh 20 hazar credit" | The amount is 2,500, or 1,20,000 | `tests/careful.mjs` |
+| AC-E7.F2.8 | The sample shop is loaded | I type "15 nov Ravi 500 paid" | The amount is 500 and "15 nov" goes into the note; the date box is not changed | `tests/careful.mjs` |
 
 ### E7.F3 Words in other languages
 
@@ -494,6 +501,10 @@ As a shop owner I am asked when a line is not clear, so that nothing wrong is re
 | AC-E7.F4.2 | The sample shop is loaded | I send a line with no customer name | The message reads "Which customer? Say the name, for example: Sunita 500 udhaar." | `tests/quick.mjs` |
 | AC-E7.F4.3 | Two customers match the name equally | I send the line | The message reads "More than one customer matches. Pick one:" with a button for each, up to six | checked by hand |
 | AC-E7.F4.4 | A line has filled the form on a desktop | I look at the ledger | Nothing is saved until I press "Save entry" | `tests/quick.mjs` |
+| AC-E7.F4.5 | The sample shop is loaded | I send a line with two amounts, such as "Sunita 500 300 udhaar" | The amount stays empty and the message reads "Which is the amount? Press one." with a button for each | `tests/careful.mjs` |
+| AC-E7.F4.6 | The sample shop is loaded | I send a line that leaves open who gave, such as "Ravi gave 500", "Ravi ne 500 diya" or "Ravi did not pay 500" | The form is filled and the message ends "Which is it? Press one." with the buttons "You gave (credit)" and "You got (payment)" | `tests/careful.mjs` |
+| AC-E7.F4.7 | The app has asked such a question, at 375 or 1280 px | I look at the pill | The question can be read above or below its buttons and does not fade while they show | `tests/careful.mjs` |
+| AC-E7.F4.8 | I pressed the send arrow and the app asked | I press an answer | The entry is saved once, and nothing was saved before the answer | `tests/careful.mjs` |
 
 ### E7.F5 A customer it does not know
 
@@ -615,6 +626,8 @@ As the shop owner, I want my ledger as files so that I have a copy outside the b
 | AC-E8.F6.2 | Any shop | The owner presses "Export balances (CSV)" | A file `hisaab-<shop>-balances.csv` is saved with name, phone, total_credit, total_payment, balance, last_payment for each customer and a last row TOTAL OUTSTANDING | checked by hand |
 | AC-E8.F6.3 | Any shop | The owner presses "Backup file (JSON)" | A file `hisaab-<shop>.json` is saved with the shop name, the UPI ID if one is set, the customers and the entries; it loads back as a shop file. Screenshots are not in it | `tests/profile.mjs` |
 | AC-E8.F6.4 | A name or note that starts with =, +, -, @, a tab or a return | It is exported to CSV | The cell gets a leading apostrophe, so a spreadsheet shows it as text and does not run it | checked by hand |
+| AC-E8.F6.5 | The shop holds a payment picture | Shop file is opened | Under the export buttons a line says "Backup file (JSON): Pictures are not in this file.", and a button "Backup with pictures" shows; a shop with no picture has neither | `tests/careful.mjs` |
+| AC-E8.F6.6 | The shop holds a payment picture | "Backup with pictures" is pressed and the file is loaded in another browser | The entries and the picture are there, and the first press counts as a backup | `tests/careful.mjs` |
 
 ### E8.F7 The sample shop and shop settings
 
@@ -1009,6 +1022,17 @@ As a visitor, I want to know who built the app.
 | AC-E14.F7.2 | The name "Hisaab" beside the mark | It is pressed | The overview opens | checked by hand |
 | AC-E14.F7.3 | The foot of the left navigation on a desktop | It is read | It shows "Built by Smart AI for Business" as a link to the same site | checked by hand |
 | AC-E14.F7.4 | The foot of the left navigation, and of the page on a phone, in each of the twelve languages | It is read | "Your ledger stays on this phone. Voice entry uses your browser's speech service.", whole and in that language | `tests/own-upi.mjs` |
+
+### E14.F8 A ledger that is not lost in silence
+
+As a shop owner, I want to be told when my ledger is at risk, and to have a way to save it.
+
+| ID | Given | When | Then | Test |
+| --- | --- | --- | --- | --- |
+| AC-E14.F8.1 | The ledger stored in the browser cannot be read | The app opens | An empty shop opens, the unread text is kept, and a notice at the top offers "Download the unread text"; the notice is there again after a reload | `tests/careful.mjs` |
+| AC-E14.F8.2 | That notice shows | The text is downloaded | The file holds the whole text as it was, and only then "I have it, close this" shows, which lets the kept text go | `tests/careful.mjs` |
+| AC-E14.F8.3 | A shop where the browser was never asked | The first entry is saved | The browser is asked once to keep the ledger when space is short, and Shop file says what it answered | `tests/careful.mjs` |
+| AC-E14.F8.4 | The browser's storage is full and the shop holds pictures | A change cannot be kept | The notice offers "Backup with pictures" beside the plain backup | `tests/careful.mjs` |
 
 ## E15 Delivery rounds and change notes
 

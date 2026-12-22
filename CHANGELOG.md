@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.7.2.0 | Today's version, on the live link | This branch, `main` |
+| 1.8.0.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -22,8 +22,8 @@ What today's version has that the first release did not:
 | Layout | A chat-style layout on phone and desktop: quick entry bar, "+" menu, right panel |
 | Look | The brand colours and fonts |
 | Offline | All twelve languages, the fonts and the QR library kept from the first visit, and the screenshot reader after its first use |
-| Backup | A reminder on the home screen when no backup was made in 7 days, and the date of the last backup in Shop settings |
-| Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name |
+| Backup | A reminder on the home screen when no backup was made in 7 days, the date of the last backup in Shop settings, a backup with pictures, and a stored ledger that cannot be read is kept for download |
+| Voice and quick entry | Voice always says why it failed; quick entry offers to add an unknown name, and asks who gave or which amount when a line can be read two ways |
 | The skip link | Also a transparent 44 px square over the ledger's corner, so a pointer or an automated test can click it; it lands on the Customers card with a focus ring |
 | An empty shop | A line at the top of every view says the shop is empty, with "Load sample shop" as the main action and the paste box for a shop file; on a wide screen the same button is in the top bar |
 | What a press did | Said in words in a status line that stays until the next press, with the figures after a shop is loaded |
@@ -33,6 +33,24 @@ What today's version has that the first release did not:
 | A check in one press | On an empty shop, "Check this app against the brief" runs nine checks of the specification on a copy and lists PASS or FAIL for each, then puts everything back |
 
 The entries below are newest first.
+
+## Version 1.8.0.0 (22 December 2026)
+
+- Quick entry asks when a line can be read two ways. "Ravi gave 500", "Ravi ne 500 diya" and "Ravi did not pay 500" fill the
+  form and ask who gave (before, all were taken as credit). Two amounts in a line get a button each.
+- A quantity or a date is no longer taken for the money: "Ravi 2 kg rice 500" is ₹500 with the note "2 kg rice" (it was ₹2).
+  "2 hazar 500" is 2,500 and "1 lakh 20 hazar" is 1,20,000.
+- A question of quick entry stands clear of its buttons and stays while they show; on a phone it was hidden behind them,
+  also for "More than one customer matches". After the send arrow, the answer saves the entry.
+- A stored ledger that cannot be read is kept, with a notice and a download. Before, an empty shop was written over it.
+- "Backup with pictures" stands beside "Backup file (JSON)" when the shop holds payment pictures, and a line says that the
+  plain file has none. The notice of a full browser store offers it too.
+- Left open past midnight, an untouched entry form moves to the new day.
+- After the first saved entry the browser is asked once to keep the ledger when space is short; Shop file says what it answered.
+- The screenshot reader's script is checked against a fixed fingerprint, and a download that stalls ends in a plain message
+  after a minute.
+- The new questions are in the twelve languages; the new notices are in English, Hindi and Telugu.
+- The offline cache is `hisaab-v38`. A new test, `careful`: 71 checks.
 
 ## Version 1.7.2.0 (22 December 2026)
 

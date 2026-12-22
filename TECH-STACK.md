@@ -1,6 +1,6 @@
 # Hisaab: tech stack
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Hisaab is plain HTML, CSS and JavaScript served as static files. There is no server of its own and no database.
 A shop's notebook belongs to one owner and sits in one pocket: it has to open at once on a cheap phone, work
@@ -20,13 +20,23 @@ does not follow the owner to a second device by itself; the backup file does tha
 | Fonts | Fraunces, Inter, Baloo 2, Noto Sans, Noto Sans Devanagari and Noto Sans Telugu, served from the site: `fonts/fonts.css` and sixteen `.woff2` files, each family with its OFL licence text. Other scripts use the fonts of the device | Hindi and Telugu draw properly, and a visit asks no font host | Nothing |
 | Languages | English, Hindi and Telugu inside the main script; nine more as one JSON file each in `i18n/`, fetched from the site when chosen and kept offline from the first visit. The words of delivery rounds and change notes are in their own script file in English, Hindi, Telugu and Kannada, and show in English in the other eight | A visit in a built-in language fetches nothing extra, and every language works with no signal | Nothing |
 | Screenshot | Shrunk in the browser on a canvas and kept as a JPEG inside the entry | A full-size picture would fill the browser's storage quickly | Nothing |
-| Screenshot reader | Tesseract.js 5.1.1, fetched from `https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js` only when a screenshot is chosen. It then fetches its own engine and language files; the service worker keeps them, so it works offline after one use. The picture is read in the browser | No key and no server; too large to carry on every visit | Nothing |
+| Screenshot reader | Tesseract.js 5.1.1, fetched from `https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js` only when a screenshot is chosen. It then fetches its own engine and language files; the service worker keeps them, so it works offline after one use. The browser checks the script against a fixed fingerprint and refuses a changed one. The picture is read in the browser | No key and no server; too large to carry on every visit | Nothing |
 | Voice entry | The browser's own speech recognition. In most browsers the audio goes to the browser maker's service. The microphone button is hidden where the browser has none | No key and no server; typing always works | Nothing |
 | Statement as PDF | The browser's print, which saves the page as a PDF | No PDF library to load | Nothing |
 | Offline and install | A service worker, `sw.js`, and a web app manifest ([offline](ARCHITECTURE.md#offline)) | The app opens without signal after one visit and can be put on the home screen | Nothing |
 | Reminders and payment | Links only: `https://wa.me/` for WhatsApp, `sms:` and `tel:` for the phone's own apps, `upi://pay` for any UPI app. The pay page `pay.html` is one more static page | No messaging or payment account; the owner presses Send and the customer pays in their own app | Nothing |
 | Hosting | Vercel, static files, on a `vercel.app` address with HTTPS ([hosting](ARCHITECTURE.md#hosting)) | Static hosting is all the product needs | Free plan |
 | Tests | Playwright 1.62.0 driving a real browser, and two Node scripts for the ledger maths and the language files ([test it](IMPLEMENTATION-PLAN.md#test-it)) | The same checks run locally and against the live link | Nothing |
+
+## How far it stretches
+
+- **Users.** Each owner's browser does the work, so more shops add only downloads of the site's files. The limit is the free
+  hosting plan's monthly requests, shared by everything on the same account.
+- **One ledger.** The browser's limit for this kind of storage, about five million characters in most browsers, sets the
+  size. The 38 entries of the sample shop take about 4,700 characters, so entries are not what fills it; payment pictures are.
+- **What would force a change.** The same ledger on two phones, or a shop that must keep hundreds of pictures. Both need a
+  store outside the page, and the first needs sign-in.
+- **Hardest to reverse.** Keeping the ledger on the device only. The backup file, which loads anywhere, is the way out.
 
 ## Monthly cost
 

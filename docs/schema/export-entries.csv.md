@@ -135,6 +135,8 @@ date set to today and counted, repeated phones dropped, bad rows skipped and lis
 - Each entry keeps only `phone`, `type`, `amount`, `date` and `note`. The `id`, `seq` and **`shot`
   (screenshot) are not exported**, so a backup restored through `#import-box` comes back without its
   screenshots, with new ids, and with `seq` reset to the position in the file.
+- `#export-pictures`, "Backup with pictures", shows when an entry has a screenshot. It saves
+  `hisaab-<slug>-with-pictures.json`: the same fields, plus `shot` on the entries that have one.
 - `nativeDigits` is not exported.
 - `profile.js` adds `owner`, `address` and `logo` to the file, each only when it is set.
 - The file is a valid shop file ([shop-file.schema.json](shop-file.schema.json)), so it can be imported

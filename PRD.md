@@ -1,9 +1,19 @@
 # Hisaab: product requirements
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Hisaab is a shop credit ledger, the khata a small shop keeps for who owes what. This page says what it must do
 and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the tech stack](TECH-STACK.md).
+
+## In five lines
+
+- **Problem.** The owner of a small shop does not know at a glance who owes what, so asking for money is put off.
+- **Root cause.** The notebook holds every entry but no sums. Each balance has to be added by hand, and each message
+  written by hand, while a customer waits.
+- **Who.** The owner of a small shop in India, on a phone, alone.
+- **What the product does, and what the owner does.** The product adds up, sorts, and writes the message. The owner says
+  what was given and got, checks it, presses Save, and presses Send.
+- **Done when.** Every line under [success measures](#success-measures) holds.
 
 ## Who it is for
 
@@ -85,6 +95,7 @@ optional features are marked "Optional", and its one rule about the date is mark
 | I can type an entry as one sentence, such as "Sunita 500 udhaar", and the form is filled for me to check | Quick entry, typed and by voice |
 | I can speak the same sentence, and when voice does not work I am told why and what to do instead | Quick entry, typed and by voice |
 | A name the app does not know is offered as a new customer | Quick entry, typed and by voice |
+| When my line does not say who gave, or holds two amounts, I am asked, and a quantity such as "2 kg" is never taken for the money | Quick entry, typed and by voice |
 | When I change an entry's type, amount or date, or delete an entry, I can see what it was, under the entry and in a list on the customer's page; a change I undo leaves no note, and no balance is touched | Change notes |
 
 ### Beyond the specification: delivery rounds
@@ -127,7 +138,22 @@ off, nothing of them shows and the ledger is the same.
 | I can type a question in plain words, such as "How much does Ravi owe?", and the answer comes back with the ledger's own figures | Quick entry, typed and by voice |
 | I am told at once when an amount, a date, a phone number or a UPI ID is wrong, and nothing is saved until it is right | Checks on what is typed |
 | I am told when a change could not be kept because the storage of the device is full or blocked | Links and robustness |
+| If my saved ledger cannot be read, it is kept and I can download it; it is never written over in silence | Links and robustness |
+| I can make a backup that holds the payment pictures too, and I am told that the plain one does not | Shop data: load, export and the sample shop |
+| When the app is left open overnight, a new entry is dated today | Entries |
 | A wrong or incomplete link, to a customer or to the pay page, does not leave me on a broken screen | Links and robustness |
+
+## Where AI is used, and where it is not
+
+| Question | Answer |
+| --- | --- |
+| Is the answer fixed? | Yes. A balance is a sum of entries, so code works it out. |
+| Does a wrong answer harm someone? | Yes. A wrong balance asks a customer for money that is not owed. So nothing that guesses writes to the ledger. |
+| Does what comes in vary? | Yes. A line is typed or spoken in many ways, and a payment picture has no fixed layout. |
+| Can a person check it? | Yes, before it counts. A line and a picture only fill the form, and the owner presses Save. |
+
+The verdict: no language model. Fixed rules read a typed line. Two recognisers help to fill the form, the browser's own
+speech service and a text reader that runs on the device. When a line can be read two ways, the app asks.
 
 ## Out of scope
 
@@ -173,5 +199,11 @@ requirement is checked in [the specification check](SPEC-CHECK.md).
 - The owner sets the shop's own UPI ID to be paid by link or QR code. Until then reminders carry the balance
   only. The demo UPI ID is used for the made-up customers of the sample shop and for no one else.
 - Voice entry and reading an amount from a screenshot need the internet. Everything else works without it.
-- The browser keeps what the app stores. An owner who clears the browser's data, or uses a private window, loses
+- The browser keeps what the app stores, and is asked once to keep it when space is short; it may refuse. An owner who clears the browser's data, or uses a private window, loses
   the ledger unless a backup file was exported.
+
+## Open questions
+
+- Do shop owners type "Ravi gave 500" to mean a sale or a payment? Until this is watched in a real shop, the app asks.
+- What is the credit unpaid, and the time spent on the notebook, before a shop starts using the app? Nobody has measured
+  it yet, so no saving is claimed.

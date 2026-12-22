@@ -1,0 +1,72 @@
+PASS a shop with no picture shows one backup button, as before
+PASS the amount: Ravi 2 kg rice 500 -> {"amount":500,"type":null,"phones":["9000000101"],"note":"2 kg rice"}
+PASS the amount: 5 kilo chawal Ravi 300 udhaar -> {"amount":300,"type":"credit","phones":["9000000101"],"note":"5 kilo chawal"}
+PASS the amount: Sunita 3 packets biscuits 90 credit -> {"amount":90,"type":"credit","phones":["9000000102"],"note":"3 packets biscuits"}
+PASS the amount: रवि 2 किलो चावल 500 उधार -> {"amount":500,"type":"credit","phones":["9000000101"],"note":"2 किलो चावल"}
+PASS the amount: రవి 2 కిలోలు 300 అప్పు -> {"amount":300,"type":"credit","phones":["9000000101"],"note":"2 కిలోలు"}
+PASS the amount: Ravi 500 udhaar 2 kg rice -> {"amount":500,"type":"credit","phones":["9000000101"],"note":"2 kg rice"}
+PASS the amount: Ravi 2 hazar 500 udhaar -> {"amount":2500,"type":"credit","phones":["9000000101"],"note":""}
+PASS the amount: Sunita 1 lakh 20 hazar credit -> {"amount":120000,"type":"credit","phones":["9000000102"],"note":""}
+PASS the amount: Ravi 2k 500 paid -> {"amount":2500,"type":"payment","phones":["9000000101"],"note":""}
+PASS the amount: Ravi 2.5 hazar jama -> {"amount":2500,"type":"payment","phones":["9000000101"],"note":""}
+PASS the amount: 15 nov Ravi 500 paid -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"15 nov"}
+PASS the amount: Ravi paid 500 on nov 12 -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"nov 12"}
+PASS the amount: Sunita 2 kg rice -> {"amount":null,"type":null,"phones":["9000000102"],"note":"2 kg rice"}
+PASS who gave is asked: Ravi ne 500 diya -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"","ask":true}
+PASS who gave is asked: Ravi gave me 500 -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"","ask":true}
+PASS who gave is asked: Ravi gave 500 -> {"amount":500,"type":"credit","phones":["9000000101"],"note":"","ask":true}
+PASS who gave is asked: रवि ने 500 दिए -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"","ask":true}
+PASS who gave is asked: Ravi se 500 liya -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"","ask":true}
+PASS who gave is asked: Ravi did not pay 500 -> {"amount":500,"type":"credit","phones":["9000000101"],"note":"did not","ask":true}
+PASS who gave is asked: Ravi ne 500 baki diya -> {"amount":500,"type":"payment","phones":["9000000101"],"note":"","ask":true}
+PASS clear, nothing asked: Ravi ko 500 diya -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: maine Ravi ko 500 diya -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: I gave Ravi 500 -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: gave Ravi 500 -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: Ravi 500 udhaar diya -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: Ravi 500 liya -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: Ravi ne 500 jama kiya -> {"amount":500,"type":"payment","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: Ravi paid 500 -> {"amount":500,"type":"payment","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: Ravi ne 500 ka saman liya -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS clear, nothing asked: रवि को 500 दिया -> {"amount":500,"type":"credit","phones":["9000000101"],"note":""}
+PASS two amounts are not guessed: {"amount":null,"type":null,"phones":["9000000101"],"note":"","amounts":[500,300]}
+PASS the last four digits of a phone are not an amount: {"amount":500,"type":null,"phones":["9000000101"],"note":""}
+PASS the form is filled as a payment and two buttons ask | You gave (credit) / You got (payment)
+PASS left open past midnight, the untouched form is dated today | 2026-12-22 -> 2026-12-23
+PASS saved without an answer it is a payment, not a credit | 670 -> 170
+PASS pressing "You got" makes it a payment and the question goes | Filled: Ravi Kumar, got ₹300. Check it, then press Save entry.
+PASS the browser is asked once to keep the ledger, after the first saved entry | 0, 1
+PASS Backup says what it answered | The browser has agreed to keep this ledger on this device.
+PASS a ledger that cannot be read is still on the device after the app has opened
+PASS and a notice says so
+PASS it cannot be let go before it is downloaded
+PASS the download is the whole text, as it was
+PASS with a picture, the backup says that it holds none and offers one that does
+PASS a changed copy of the picture reader is refused, and the amount can be typed
+PASS an amount typed before midnight keeps its date, and today can be chosen | 2026-12-22, up to 2026-12-23
+PASS the notice is still there after a reload
+PASS the plain backup file is as before, with no picture
+PASS the second one holds the picture and the same entries
+PASS it counts as a backup
+PASS closed after the download
+PASS the browser is asked once to keep the ledger, after the first saved entry | 0, 1
+PASS Backup says what it answered | The browser may clear this ledger when the device is short of space. Keep a backup file.
+PASS a first visit shows no such notice
+PASS a download that stalls ends in a plain message after a minute | Reading the amount from the screenshot... -> Could not read an amount from this picture. Type it in.
+PASS loaded in a fresh browser, the picture is there
+PASS the notice of a full store offers the backup with pictures beside the plain one
+PASS two amounts: nothing is filled until one is pressed | ₹500 / ₹300
+PASS the one pressed fills the form
+PASS on a phone in Hindi: two buttons a finger can press, no sideways scroll
+PASS at 375 px the question can be read with its buttons: Ravi ne 500 diya | {"top":true,"op":"1","y":571}
+PASS at 375 px the question can be read with its buttons: Ravi 500 300 udhaar | {"top":true,"op":"1","y":592}
+PASS at 1280 px the question can be read with its buttons: Ravi ne 500 diya | {"top":true,"op":"1","y":810}
+PASS at 1280 px the question can be read with its buttons: Ravi 500 300 udhaar | {"top":true,"op":"1","y":810}
+PASS at 375 px the arrow saves nothing before the answer, and the answer saves it once | 670, 670, 170
+PASS at 375 px two questions in a row (which amount, who gave) end in one entry | 3470 -> 3170
+PASS at 375 px after Fill the answer only fills, as before
+PASS at 1280 px the arrow saves nothing before the answer, and the answer saves it once | 670, 670, 170
+PASS at 1280 px two questions in a row (which amount, who gave) end in one entry | 3470 -> 3170
+PASS at 1280 px after Fill the answer only fills, as before
+PASS no page errors | 
+ALL PASS (71 checks)

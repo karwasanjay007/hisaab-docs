@@ -1,10 +1,10 @@
-Full test on a local copy, 20 December 2026, version 1.7.1.0. One line a suite: its last line.
-ledger | ALL PASS
+Full test on a local copy, 22 December 2026, version 1.8.0.0. One line a suite: its last line.
 i18n-check | ALL PASS (11 languages)
+ledger | ALL PASS
 brief | ALL PASS
 phone-import | ALL PASS (12 checks)
-check:4242 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/delete] + phone 5/5 + light/dark 
-check:777 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/delete] + phone 5/5 + light/dark 
+check:4242 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
+check:777 | Score estimate: 100/100  = hidden data 60/60 + bonus 30/30 [UPI, overdue, search, CSV, language, OCR, edit/del
 critic | ALL PASS (14 checks)
 nav | ALL PASS
 final | ALL PASS
@@ -27,17 +27,17 @@ voice-quiet | ALL PASS (11 checks)
 assist | ALL PASS (38 checks)
 guard | ALL PASS (48 checks)
 backup | ALL PASS (29 checks)
-review-dec2 | ALL PASS (120 checks)
 review-dec3 | ALL PASS 24
-review-dec4 | ALL PASS (92 checks)
+review-dec2 | ALL PASS (120 checks)
 review-fixes | ALL PASS (94 checks)
 rupees | ALL PASS (28 checks)
-negative | ALL PASS (60 checks)
+review-dec4 | ALL PASS (92 checks)
 shotdate | SHOTDATE 24 of 24 pass
 spec-strict | STRICT OK 75 of 75
+negative | ALL PASS (60 checks)
 briefcheck | ALL PASS (38 checks)
-first-controls | ALL PASS (76 checks)
 single | ALL PASS (14 checks)
+first-controls | ALL PASS (76 checks)
 local-assets | ALL PASS (13 checks)
 rounds | ROUNDS OK 42/42
 outlets | OUTLETS OK 45/45
@@ -45,8 +45,8 @@ round | ROUND OK 36/36
 deliver | DELIVER OK 38/38
 changes | CHANGES OK 24/24
 lastline | LASTLINE OK 20/20
-rounds-edges | ROUNDS-EDGES OK 26/26
 try-rounds | TRY-ROUNDS OK 28/28
+rounds-edges | ROUNDS-EDGES OK 26/26
 rounds-contrast | ROUNDS-CONTRAST OK 28/28
 phone-ledger | ALL PASS (147 checks)
 desk-ledger | ALL PASS (151 checks)
@@ -55,3 +55,5 @@ offline-all | ALL PASS (21 checks)
 shotread | SHOTREAD 23 of 23 pass
 sweep::0:31 | ALL PASS (31 shops)
 sweep::31:61 | ALL PASS (30 shops)
+own-upi | ALL PASS 74
+careful | ALL PASS (71 checks)

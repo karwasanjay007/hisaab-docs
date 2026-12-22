@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 ## Status
 
@@ -17,19 +17,16 @@ How each requirement is met is in [the specification check](SPEC-CHECK.md).
 
 ## Latest results on the live link
 
-Version 1.7.2.0 was released on 22 December 2026. The suites its change touches passed on a local copy first, and the
-short check of six suites (`spec-strict`, `brief`, `check`, `phone-import`, `offline`, `briefcheck`) then passed on the
-live link. The full test was not repeated for it; the full results below are those of version 1.7.1.0.
+Version 1.8.0.0 was released on 22 December 2026. The full test, 58 suites, ran on a local copy first and all passed; the
+last line of each is in [the record](evidence/last-full-local.txt). The short check of seven suites (`spec-strict`, `brief`,
+`check`, `phone-import`, `offline`, `briefcheck`, `careful`) and the robot visit then passed on the live link. The `check`
+estimate read 100 of 100. The full test was not run on the live link for this version.
 
-Each test runs in a fresh browser against the live link and writes its result to a file in
-[evidence/](evidence/). On 20 December 2026, for version 1.7.1.0, 52 suites, the four phones, the robot visit at
-1280 and 375 px and the results page (54 of 54) ran on the live link and all passed; the `check` estimate read
-100 of 100, with 61 hidden shops loaded and every figure matching. Delivery rounds are
-off until a shop switches them on, so the older suites ran on the live link with the switch off; the same
-suites were also run once with the switch on for every shop, on a copy of the same files, and all passed.
-
-The same day the full test, 56 suites, also ran on a local copy of version 1.7.1.0, and all passed. The last line of each
-suite is in [the record](evidence/last-full-local.txt).
+Each test runs in a fresh browser and writes its result to a file in [evidence/](evidence/). The live results of the other
+suites are from 20 December 2026, when 52 suites, the four phones, the robot visit at 1280 and 375 px and the results page
+(54 of 54) ran on the live link and all passed. Delivery rounds are off until a shop switches them on, so the older suites
+run with the switch off; they were also run once with the switch on for every shop, on a copy of the same files, and all
+passed.
 
 ### The specification
 
@@ -57,6 +54,7 @@ suite is in [the record](evidence/last-full-local.txt).
 | `voice-quiet` | Voice never ends in silence | All pass, 11 checks |
 | `pay` | The tappable pay link in the reminder, and the pay page | All pass, 15 checks |
 | `own-upi` | A shop with no UPI ID: no demo ID in any link, SMS, copied text, QR card or statement of its own customers; the button to the UPI ID box; both pay links back once an ID is saved; the line about privacy; twelve languages, 375 and 1280 px | All pass, 74 checks, on a local copy |
+| `careful` | Quick entry that asks: quantities, dates, two amounts, who gave, the question readable at 375 and 1280 px, one save after the answer; a stored ledger that cannot be read; "Backup with pictures"; the date after midnight; the request to keep the ledger; a changed or stalled screenshot reader | All pass, 71 checks |
 | `briefcheck` | "Check this app against the brief" on an empty shop: its place, nine PASS lines, the storage and the boxes put back, at 1280 px light and 375 px dark | All pass, 38 checks |
 | `sendways` | SMS, pick a contact, copy the message | All pass, 16 checks |
 | `wacheck` | The WhatsApp check of a new number | All pass, 19 checks |
@@ -163,6 +161,7 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 | N/A | Undo after a delete, an edit or an import | Pass |
 | N/A | Works without signal after the first visit | Pass |
 | N/A | Backup file (JSON) | Yes |
+| N/A | Backup with pictures; an unread ledger kept for download | Yes |
 | N/A | Import by choosing a file | Yes |
 | N/A | Sample or demo shop in one tap | Yes |
 | N/A | Overview figures beyond the total | Yes |
@@ -183,6 +182,7 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 | N/A | WhatsApp check when a customer is added | Pass |
 | N/A | A voice failure says why and offers another way to speak | Pass |
 | N/A | Quick entry offers to add a name no customer has | Pass |
+| N/A | Quick entry asks who gave, or which of two amounts | Yes |
 | N/A | Typed money in whole rupees; a shop file's paise kept exactly | Pass |
 | N/A | A question typed in words answered with the ledger's figures | Pass |
 | N/A | A notice when the browser cannot keep a change | Pass |
@@ -209,14 +209,16 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 
 - **One browser, one ledger.** The data is in the browser of one device. It does not follow the owner to
   another phone, and it is lost if that browser's data is cleared, unless a backup file was exported first.
-  The home screen reminds the owner when no backup was made in 7 days. The backup file does not hold the
-  screenshots.
+  The home screen reminds the owner when no backup was made in 7 days. The plain backup file does not hold
+  the screenshots; "Backup with pictures" does. The browser is asked to keep the ledger when space is short, and may refuse.
+- **Quick entry knows common words, not every sentence.** It reads figures, not number words such as "paanch sau", and asks when
+  it cannot tell. The owner sees the filled form before "Save entry"; the send arrow saves a line it can read at once.
 - **The screenshot reader needs one online use.** Until it has been used once with a signal, offline the
   picture is still attached and the amount is typed by hand.
 - **Voice depends on the browser.** The microphone button shows only where the browser has speech
   recognition, and it needs the internet. Typing the same sentence always works.
 - **Some features know three languages only.** Voice and screenshot reading work in English, Hindi and Telugu.
-  Native digits are for Hindi and Telugu. The notices about a full browser store and about whole rupees are
+  Native digits are for Hindi and Telugu. The notices about a full browser store, an unread ledger, backups with pictures and whole rupees are
   in English, Hindi and Telugu, and show in English in the other nine languages.
 - **No pay link without a UPI ID.** Until the shop saves its own UPI ID in Shop settings, reminders go with the
   balance only, and there is no QR code. The app says so and leads to the box.
@@ -229,6 +231,7 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 
 - A real phone in a shop owner's hand; the tests run in a browser set to phone sizes.
 - A real spoken entry. Voice is tested with a stand-in for the browser's speech service.
+- Whether a real browser grants the request to keep the ledger. It is tested with a stand-in for the browser's answer.
 - Reading the amount from a real UPI screenshot. It is tested on generated pictures only.
 - A native speaker's read of the translations. The Hindi and Telugu texts were checked by translating them
   back into English and corrected, but no native speaker has read them yet; the other nine languages, and the

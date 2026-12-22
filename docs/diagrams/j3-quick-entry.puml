@@ -19,7 +19,11 @@ end
 O -> P : tap the arrow, "Send and save the entry"
 P -> H : hand over the sentence
 H -> H : read the amount, the kind (gave or got)\nand the customer; fill the entry form
-note right of H : the sentence only fills the form;\nnothing is saved until "Save entry"
+note right of H : a quantity or a date goes to the note\n(careful.js); nothing is saved until "Save entry"
+opt two amounts in the line, or it does not say who gave
+  H --> O : "Which is the amount? Press one."\nor "Which is it? Press one.", with buttons
+  O -> H : press the answer
+end
 alt one customer matches
   H --> O : "Filled: {name}, {type} {amt}.\nCheck it, then press Save entry."
   P -> H : press "Save entry"

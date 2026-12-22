@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.7.2.0, the version on the live link.
+This page describes version 1.8.0.0, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -123,20 +123,24 @@ The owner is serving and wants to record an entry in one sentence, typed or spok
 6. The pill hands the sentence to the home screen.
 7. The app reads the amount, whether it was given or received, and the customer, and fills the entry form. A
    word such as "paid", "jama" or "upi" means a payment; "udhaar" or "gave" means credit; with no such word it
-   is taken as credit and the message says so.
-8. When one customer matches, the message says "Filled: {name}, {type} {amt}. Check it, then press Save entry."
-9. The arrow then presses "Save entry" for you.
-10. The entry is saved in the browser.
-11. A bar says "Saved."
-12. When several customers match, the app asks "More than one customer matches. Pick one:" with a button for
+   is taken as credit and the message says so. A quantity such as "2 kg" or a date such as "15 nov" goes into the note.
+8. When the line holds two amounts the app asks "Which is the amount? Press one."; when it leaves open who gave, as in
+   "Ravi ne 500 diya", it asks "Which is it? Press one."
+9. Press the answer. It finishes what the arrow began.
+10. When one customer matches, the message says "Filled: {name}, {type} {amt}. Check it, then press Save entry."
+11. The arrow then presses "Save entry" for you.
+12. The entry is saved in the browser.
+13. A bar says "Saved."
+14. When several customers match, the app asks "More than one customer matches. Pick one:" with a button for
     each.
-13. When no customer has that name, a line says "No customer matches "{name}"." with the button "Add a
+15. When no customer has that name, a line says "No customer matches "{name}"." with the button "Add a
     customer: {name}", which opens the add form with the name filled in.
 
 **What to check**
 
 - With the sample shop, "Sunita 500 udhaar" and the arrow add ₹500 to Sunita Devi's balance.
 - "Sunita 200 paid" lowers it by ₹200.
+- "Ravi ne 500 diya" asks who gave, with two buttons.
 - "Zubin 100" shows "Which customer? Say the name, for example: Sunita 500 udhaar.", and under it the line
   "No customer matches "Zubin"." and the button "Add a customer: Zubin".
 
@@ -248,7 +252,8 @@ The owner brings a ledger in from a backup file or a spreadsheet, and takes a co
 8. The earlier shop is put back.
 9. To take data out, press "Export entries (CSV)", "Export balances (CSV)" or "Backup file (JSON)" in the same
    view.
-10. A file named after the shop is downloaded to the device. The backup file leaves out screenshots.
+10. A file named after the shop is downloaded to the device. The backup file leaves out screenshots; when the
+    shop holds any, a line says so and "Backup with pictures" makes a file that has them.
 
 **What to check**
 

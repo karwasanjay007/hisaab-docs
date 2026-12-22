@@ -124,10 +124,22 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     written and removed at once
     when the page opens
   }
+
+  entity "hisaab.v1.unread" as unreadk <<key>> {
+    value : string <<NULL>>
+    a stored ledger that could not
+    be read, kept as it was
+  }
+
+  entity "hisaab.keep" as keepk <<key>> {
+    value : "yes" | "no" <<NULL>>
+    the browser's answer when asked
+    to keep this site's data
+  }
 }
 
 package "Browser cache (service worker)" <<browser>> {
-  entity "hisaab-v37" as cache <<file>> {
+  entity "hisaab-v38" as cache <<file>> {
     the site's own files: pages, scripts, styles,
     fonts, icons, QR library, sample-data.json,
     the twelve language files
@@ -189,7 +201,9 @@ wa -[hidden]down- lang
 lang -[hidden]right- theme
 theme -[hidden]right- guardk
 wa -[hidden]right- backupk
-lang -[hidden]down- cache
+lang -[hidden]down- unreadk
+unreadk -[hidden]right- keepk
+unreadk -[hidden]down- cache
 cache -[hidden]right- shopfile
 shopfile -[hidden]down- csvE
 csvE -[hidden]right- csvB
