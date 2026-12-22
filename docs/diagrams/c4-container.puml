@@ -14,7 +14,7 @@ System_Boundary(browser, "Owner's browser") {
   Container(spa, "Ledger page", "index.html, app.js, sample.js, styles.css", "The one page and the ledger: state, balances, overdue, routes, quick entry, voice, screenshot, import, export, statement, theme; English, Hindi and Telugu text; no framework, no build step")
   Container(addons, "Add-on scripts", "profile.js, shops.js, langs.js, extras.js, customer.js, names.js, sendways.js, wacheck.js, assist.js, guard.js, compact.js", "Loaded after app.js in that order. Each starts only if window.Hisaab exists")
   Container(sheets, "Style sheets and fonts", "profile.css, shops.css, extras.css, customer.css, polish.css, brand.css, compact.css, guard.css, fonts/", "Add-on styles, layout fixes, brand colours, the compact layout, 16 font files")
-  Container(i18nfiles, "Language files", "i18n/, 12 JSON files", "One file per language, 256 text keys each; fetched only when one of the nine newer languages is chosen")
+  Container(i18nfiles, "Language files", "i18n/, 12 JSON files", "One file per language, 263 text keys each; fetched only when one of the nine newer languages is chosen")
   Container(paypage, "Pay page", "pay.html", "A separate small page a reminder links to. Reads shop, UPI ID and amount from the part after #, and opens the upi://pay link")
   Container(qrlib, "QR library", "vendor/qrcode.min.js", "Loaded when a QR code or a statement is first drawn")
   Container(sw, "Service worker", "sw.js, Cache API", "Network first, the cache as the fallback; precaches 47 files of the site")

@@ -1,6 +1,6 @@
 # Hisaab: user journeys
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 Each journey below is something a shop owner does with Hisaab, written as steps you can follow with
 [the live link](https://hisaab-hazel.vercel.app) open in another tab. The diagram under each heading shows the
@@ -149,8 +149,8 @@ the owner sends the same message another way.
 
 1. Tap the WhatsApp button on a customer's row, or "WhatsApp reminder" on the customer's page.
 2. WhatsApp opens a chat with that number and the message typed in: the customer's name, the shop, the balance,
-   a "UPI pay link" and a "Pay by UPI" link. A customer who owes nothing gets a message that says so, with no
-   pay link.
+   a "UPI pay link" and a "Pay by UPI" link. Both need the shop's UPI ID: a shop without one sends the name and
+   the balance only. A customer who owes nothing gets a message that says so, with no pay link.
 3. In a shop that uses delivery rounds, a customer who has a delivery by item gets one more line before the pay
    link: "Last delivery: Grain 5 kg on 5 Dec 2026". It names every item of the latest delivery day, three at
    most. The receipt behind "Send receipt" and the messages under "Other ways to send" carry the same line.
@@ -167,14 +167,15 @@ the owner sends the same message another way.
 13. The answer is kept in the browser for that number.
 14. The page then reads "Checked: this number is on WhatsApp." or "Not on WhatsApp. Send by SMS, or change the
     number."
-15. While the shop has no UPI ID of its own, Shop settings says "Demo UPI ID in use. Put your shop's own UPI ID
-    here before sending real reminders."
+15. While the shop has no UPI ID, the customer's page shows "Set your shop's UPI ID" where "UPI pay link" would
+    be. It opens Shop settings at the UPI ID box. Only the made-up customers of the sample shop use a demo ID.
 
 **What to check**
 
 - The numbers of the sample shop are made up. The customer's page says so and asks you to change the number to
   your own before trying a reminder.
-- After that, the WhatsApp button opens a chat with the balance and the pay link in the message, not yet sent.
+- After that, the WhatsApp button opens a chat with the balance in the message, not yet sent. The pay link is in it
+  once the shop's own UPI ID is saved in Shop settings.
 - Opening the pay link shows the shop name and the same amount.
 
 ## J5 Remind all overdue
@@ -211,12 +212,13 @@ A customer at the counter wants to pay by scanning, or asks for their account on
    entry, and the chart "Balance over time".
 3. Tap "UPI QR code". The button shows only when the customer owes money.
 4. The QR library is loaded from the site itself the first time.
-5. The code appears with the amount, the UPI ID and "Scan with any UPI app to pay {shop}."
+5. The code appears with the amount, the UPI ID and "Scan with any UPI app to pay {shop}." A shop with no UPI ID
+   sees the balance and "Set your shop's UPI ID" instead of a code.
 6. The customer scans it, and their UPI app opens with the amount filled in.
 7. Tap "Statement (PDF)".
 8. The shop's logo, owner name and address are added when the shop profile has them.
 9. The browser's print window opens with the "Account statement": a table of Date, Note, You gave, You got and
-   Balance, the "Totals", and a "Scan to pay" code when money is owed.
+   Balance, the "Totals", and a "Scan to pay" code when money is owed and the shop has a UPI ID.
 10. Choose "Save as PDF" or a printer in that window.
 
 **What to check**

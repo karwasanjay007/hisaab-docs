@@ -1,6 +1,6 @@
 # Hisaab: khata, made simple
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 Hisaab is a shop credit ledger for a small shop owner in India: who owes what, every payment, and a WhatsApp
 reminder with a pay link in one tap. A shop that delivers on credit along routes, such as a tea agency, a milk

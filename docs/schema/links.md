@@ -37,7 +37,7 @@ name, `{amt}` the amount with Indian grouping and Latin digits, written "Rs", no
 
 `{upi}` is, on its own lines, `UPI pay link: <pay page link>`, then ` Pay by UPI: <upi://pay link>`. The pay
 page link is there because WhatsApp makes only https addresses tappable. It is built only when the app runs
-on http or https.
+on http or https. With no UPI ID to pay to, `{upi}` is empty.
 
 ## The receipt and the hello message
 
@@ -51,14 +51,14 @@ on http or https.
 
 | Parameter | Value |
 | --- | --- |
-| `pa` | The shop's UPI ID; when none is saved, the demo ID `hisaab.demo@upi` |
+| `pa` | The shop's UPI ID. When none is saved there is no link, except for the made-up customers of the sample shop (phones 9000000100 to 9000000199), who get the demo ID `hisaab.demo@upi` |
 | `am` | The balance, never below 0, with exactly two decimals (`3470.00`) |
 | `pn` | The shop name |
 | `cu` | Always `INR` |
 | `tn` | `Hisaab ` followed by the customer's name |
 
 A UPI ID must match `^[a-zA-Z0-9._-]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$` before it is saved, for example
-`shopname@okbank`. An empty value is allowed in Shop settings; the demo ID is then used and the app says so.
+`shopname@okbank`. An empty value is allowed in Shop settings; reminders then go without a pay link and the app says so.
 
 ## The pay page
 

@@ -1,6 +1,6 @@
 # Hisaab: report
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 ## Status
 
@@ -16,6 +16,10 @@ This page describes version 1.7.1.0, the version on the live link.
 How each requirement is met is in [the specification check](SPEC-CHECK.md).
 
 ## Latest results on the live link
+
+Version 1.7.2.0 was released on 22 December 2026. The suites its change touches passed on a local copy first, and the
+short check of six suites (`spec-strict`, `brief`, `check`, `phone-import`, `offline`, `briefcheck`) then passed on the
+live link. The full test was not repeated for it; the full results below are those of version 1.7.1.0.
 
 Each test runs in a fresh browser against the live link and writes its result to a file in
 [evidence/](evidence/). On 20 December 2026, for version 1.7.1.0, 52 suites, the four phones, the robot visit at
@@ -52,6 +56,7 @@ suite is in [the record](evidence/last-full-local.txt).
 | `voice` | Voice quick entry; each failure has its message | All pass, 15 checks |
 | `voice-quiet` | Voice never ends in silence | All pass, 11 checks |
 | `pay` | The tappable pay link in the reminder, and the pay page | All pass, 15 checks |
+| `own-upi` | A shop with no UPI ID: no demo ID in any link, SMS, copied text, QR card or statement of its own customers; the button to the UPI ID box; both pay links back once an ID is saved; the line about privacy; twelve languages, 375 and 1280 px | All pass, 74 checks, on a local copy |
 | `briefcheck` | "Check this app against the brief" on an empty shop: its place, nine PASS lines, the storage and the boxes put back, at 1280 px light and 375 px dark | All pass, 38 checks |
 | `sendways` | SMS, pick a contact, copy the message | All pass, 16 checks |
 | `wacheck` | The WhatsApp check of a new number | All pass, 19 checks |
@@ -213,11 +218,8 @@ live link proves it. "Yes" means the feature is there and no live record covers 
 - **Some features know three languages only.** Voice and screenshot reading work in English, Hindi and Telugu.
   Native digits are for Hindi and Telugu. The notices about a full browser store and about whole rupees are
   in English, Hindi and Telugu, and show in English in the other nine languages.
-- **The demo UPI ID.** Until the shop sets its own UPI ID in Shop settings, reminders and QR codes ask
-  customers to pay `hisaab.demo@upi`. Shop settings says so.
-- **A line in the app says more than is true.** The foot of the navigation reads "Your ledger stays on this
-  phone. Nothing is sent anywhere." The ledger does stay, but two features contact another party when used;
-  the exact account is under [Privacy](README.md#privacy).
+- **No pay link without a UPI ID.** Until the shop saves its own UPI ID in Shop settings, reminders go with the
+  balance only, and there is no QR code. The app says so and leads to the box.
 - **The total is net of advances.** "Total outstanding" adds every balance, so a customer in advance lowers
   it; a note under it gives the amount owed and the amount in advance.
 - **A reminder is opened, not sent.** The owner presses Send in WhatsApp for each one, also with "Remind all

@@ -1,6 +1,6 @@
 # Hisaab: product requirements
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 Hisaab is a shop credit ledger, the khata a small shop keeps for who owes what. This page says what it must do
 and for whom. How it is built is in [the architecture](ARCHITECTURE.md) and [the tech stack](TECH-STACK.md).
@@ -79,7 +79,7 @@ optional features are marked "Optional", and its one rule about the date is mark
 | The customer gets a pay link they can tap, and I can show a UPI QR code to scan | Reminders and getting paid |
 | If a number is not on WhatsApp I can send the same message by SMS, to a contact I choose, or copy it | Reminders and getting paid |
 | When I add a customer I can check that the number is on WhatsApp, so reminders reach them | Reminders and getting paid |
-| Shop settings tells me plainly while reminders point at the demo UPI ID and not my shop's own | Reminders and getting paid |
+| No customer of mine is ever asked to pay a UPI ID that is not my shop's; until I set it, reminders go without a pay link and one press takes me to the box | Reminders and getting paid |
 | I can print or save a customer's statement as a PDF, with a QR to pay | Customer page, statement and tools |
 | On a customer's page I see the totals, the days since the last payment and the balance over time, and I can call, open a chat, change the number or delete the customer with undo | Customer page, statement and tools |
 | I can type an entry as one sentence, such as "Sunita 500 udhaar", and the form is filled for me to check | Quick entry, typed and by voice |
@@ -170,8 +170,8 @@ requirement is checked in [the specification check](SPEC-CHECK.md).
 - A customer is identified by the 10 digit phone number. Numbers are Indian mobile numbers, and reminders are
   sent to +91.
 - The owner has WhatsApp on the device, or can send an SMS.
-- The owner sets the shop's own UPI ID before sending real reminders. Until then a demo UPI ID is used and Shop
-  settings says so.
+- The owner sets the shop's own UPI ID to be paid by link or QR code. Until then reminders carry the balance
+  only. The demo UPI ID is used for the made-up customers of the sample shop and for no one else.
 - Voice entry and reading an amount from a screenshot need the internet. Everything else works without it.
 - The browser keeps what the app stores. An owner who clears the browser's data, or uses a private window, loses
   the ledger unless a backup file was exported.

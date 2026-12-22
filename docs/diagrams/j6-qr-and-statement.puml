@@ -14,16 +14,20 @@ O -> C : tap a customer in the list
 C --> O : name, "Balance", "Entries, newest first"\nwith "Balance after" on each,\nand "Balance over time"
 == Scan to pay ==
 O -> C : tap "UPI QR code"
-C -> Q : load the QR library from\nthe site itself, the first time
-note right of Q : served by the site, not a CDN,\nso the code still draws offline
-C --> O : the QR code with the amount,\nthe UPI ID and "Scan with\nany UPI app to pay {shop}."
-K -> U : scan the code;\nthe UPI app opens\nwith the amount filled in
+alt the shop has a UPI ID
+  C -> Q : load the QR library from\nthe site itself, the first time
+  note right of Q : served by the site, not a CDN,\nso the code still draws offline
+  C --> O : the QR code with the amount,\nthe UPI ID and "Scan with\nany UPI app to pay {shop}."
+  K -> U : scan the code;\nthe UPI app opens\nwith the amount filled in
+else no UPI ID yet
+  C --> O : the balance and\n"Set your shop's UPI ID"
+end
 == Statement ==
 O -> C : tap "Statement (PDF)"
 opt the profile has a logo, owner name or address
   F -> C : add the shop logo, owner name\nand address, when the profile has them
 end
-C -> B : "Account statement": Date, Note,\nYou gave, You got, Balance, "Totals"\nand a "Scan to pay" code when money is owed
+C -> B : "Account statement": Date, Note,\nYou gave, You got, Balance, "Totals"\nand a "Scan to pay" code when money is owed\nand the shop has a UPI ID
 O -> B : choose "Save as PDF" or a printer
 note over C, B : the PDF is made by the browser's\nown print window; nothing is uploaded
 @enduml

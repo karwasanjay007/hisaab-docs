@@ -1,6 +1,6 @@
 # Hisaab: architecture
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 Hisaab is a shop credit ledger that runs as one web page in the browser. The site is a set of static files:
 HTML, CSS and plain JavaScript, with no framework and no build step. Hisaab has no server of its own:
@@ -131,7 +131,7 @@ the specification, the brand folder, the tests and the notes out of the deploy. 
 
 ## Offline
 
-`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v36`; older
+`sw.js` is registered when the page loads on https or on localhost. Its cache is named `hisaab-v37`; older
 caches are deleted when a new worker takes over, except the reader's cache `hisaab-reader-v1`.
 
 - It answers every GET for the site's own files from the network first, keeps a copy of each good answer, and
@@ -187,7 +187,7 @@ The app follows the device's light or dark setting until the owner chooses, and 
 
 Twelve languages. English, Hindi and Telugu are inside `app.js`; Bengali, Marathi, Tamil, Gujarati, Kannada,
 Malayalam, Punjabi, Odia and Urdu are each one file in `i18n/`, fetched when chosen. Each language file has
-261 text keys in seven groups: `core` 159, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
+263 text keys in seven groups: `core` 161, `profile` 15, `shops` 15, `customer` 38, `extras` 10, `compact` 19, `backup` 5.
 A missing key falls back to English. The messages of `guard.js` exist in English, Hindi and Telugu only. The
 words of delivery rounds and change notes are in a table inside `rounds.js`, in English, Hindi, Telugu and
 Kannada; the other eight languages show them in English.

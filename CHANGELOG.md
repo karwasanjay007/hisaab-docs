@@ -6,7 +6,7 @@ This is the only page that tells the history. Every other page describes the ver
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| 1.7.1.0 | Today's version, on the live link | This branch, `main` |
+| 1.7.2.0 | Today's version, on the live link | This branch, `main` |
 | 1.0.0.0 | The first release, of 21 November 2026, with its documents as they were | Branch [`first-release-1.0.0.0`](../../tree/first-release-1.0.0.0) |
 
 What today's version has that the first release did not:
@@ -33,6 +33,18 @@ What today's version has that the first release did not:
 | A check in one press | On an empty shop, "Check this app against the brief" runs nine checks of the specification on a copy and lists PASS or FAIL for each, then puts everything back |
 
 The entries below are newest first.
+
+## Version 1.7.2.0 (22 December 2026)
+
+- A customer of the shop's own is never asked to pay the demo UPI ID. While the shop has no UPI ID, the WhatsApp
+  reminder, the SMS and the copied message carry the name and the balance without a pay link, and the QR card and the
+  statement have no code. The made-up customers of the sample shop keep the demo ID, so the sample still shows every link.
+- On a customer's page "Set your shop's UPI ID" stands where "UPI pay link" would be, and in the QR card. It opens Shop
+  settings with the cursor in the UPI ID box. Shop settings says "No UPI ID yet, so reminders go without a pay link."
+- The line at the foot of the navigation is now exact: "Your ledger stays on this phone. Voice entry uses your browser's
+  speech service." (was: "Nothing is sent anywhere."). All the new words are in the twelve languages.
+- The offline cache is `hisaab-v37`.
+- A new test, `own-upi`: 74 checks at 375 and 1280 px, in twelve languages.
 
 ## Version 1.7.1.0 (10 December 2026)
 

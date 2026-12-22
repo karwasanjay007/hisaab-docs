@@ -8,7 +8,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
     top-level fields of hisaab.v1
     --
     * shop : string (name, at most 60 typed; "My shop")
-    * upi : string (UPI ID, or "" for the demo ID)
+    * upi : string (UPI ID, or "": no pay link)
       nativeDigits : boolean <<NULL>> (Hindi or Telugu digits)
   }
 
@@ -127,7 +127,7 @@ package "Browser storage: localStorage (each device)" <<browser>> {
 }
 
 package "Browser cache (service worker)" <<browser>> {
-  entity "hisaab-v36" as cache <<file>> {
+  entity "hisaab-v37" as cache <<file>> {
     the site's own files: pages, scripts, styles,
     fonts, icons, QR library, sample-data.json,
     the twelve language files

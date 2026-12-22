@@ -1,6 +1,6 @@
 # Hisaab: epics, features and acceptance criteria
 
-This page describes version 1.7.1.0, the version on the live link.
+This page describes version 1.7.2.0, the version on the live link.
 
 Everything Hisaab does, as a reader can check it. An epic is one subject. Under it each feature has one
 story (who wants it and why) and a table of acceptance criteria: the starting point (Given), what the person
@@ -20,7 +20,7 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E2 Entries](#e2-entries) | 6 | 26 |
 | [E3 Payment screenshot](#e3-payment-screenshot) | 5 | 26 |
 | [E4 Shop overview](#e4-shop-overview) | 6 | 25 |
-| [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 31 |
+| [E5 Reminders and getting paid](#e5-reminders-and-getting-paid) | 7 | 33 |
 | [E6 Customer page, statement and tools](#e6-customer-page-statement-and-tools) | 6 | 21 |
 | [E7 Quick entry, typed and by voice](#e7-quick-entry-typed-and-by-voice) | 8 | 37 |
 | [E8 Shop data: load, export and the sample shop](#e8-shop-data-load-export-and-the-sample-shop) | 9 | 47 |
@@ -29,11 +29,11 @@ the live link are in [the report](../REPORT.md#latest-results-on-the-live-link).
 | [E11 Layout and themes](#e11-layout-and-themes) | 6 | 30 |
 | [E12 Offline and install](#e12-offline-and-install) | 4 | 11 |
 | [E13 Checks on what is typed](#e13-checks-on-what-is-typed) | 3 | 11 |
-| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 28 |
+| [E14 Links and robustness](#e14-links-and-robustness) | 7 | 29 |
 | [E15 Delivery rounds and change notes](#e15-delivery-rounds-and-change-notes) | 9 | 72 |
-| **Total** | **91** | **426** |
+| **Total** | **91** | **429** |
 
-71 of the 426 criteria are checked by hand; the rest name the script that checks them.
+71 of the 429 criteria are checked by hand; the rest name the script that checks them.
 
 ## E1 Customers
 
@@ -318,11 +318,11 @@ As a customer I tap a link in the reminder and my UPI app opens with the amount 
 
 | ID | Given | When | Then | Test |
 |---|---|---|---|---|
-| AC-E5.F2.1 | A customer owes | I read the reminder | It holds a line "UPI pay link:" with an https link to the pay page, and after it "Pay by UPI:" with a link that starts `upi://pay?pa=<UPI ID>&am=<balance with two decimals>` | `tests/pay.mjs` |
+| AC-E5.F2.1 | A customer owes, and the shop has a UPI ID or the customer is one of the sample shop | I read the reminder | It holds a line "UPI pay link:" with an https link to the pay page, and after it "Pay by UPI:" with a link that starts `upi://pay?pa=<UPI ID>&am=<balance with two decimals>` | `tests/pay.mjs` |
 | AC-E5.F2.2 | The reminder is built | I look at the pay page link | The shop, the customer name, the UPI ID and the amount come after "#", so they are not sent to any server | `tests/pay.mjs` |
 | AC-E5.F2.3 | I open the pay page from the link | The page shows | It shows "Pay to", the shop, the amount, the UPI ID with "Copy", and the button "Open your UPI app", which opens the same UPI link as the message | `tests/pay.mjs` |
 | AC-E5.F2.4 | The pay page link is cut short or changed | I open it | The page reads "This payment link is not complete. Ask the shop to send it again." | `tests/pay.mjs` |
-| AC-E5.F2.5 | A customer page is open and the balance is above zero | I look at the buttons | "UPI pay link" and "UPI QR code" show; with nothing owed they do not | `tests/final.mjs` |
+| AC-E5.F2.5 | A customer page is open, the balance is above zero, and the shop has a UPI ID or the customer is one of the sample shop | I look at the buttons | "UPI pay link" and "UPI QR code" show; with nothing owed they do not | `tests/final.mjs` |
 
 ### E5.F3 The shop's UPI ID
 
@@ -332,9 +332,11 @@ As a shop owner I set my own UPI ID once, so that every pay link pays my shop.
 |---|---|---|---|---|
 | AC-E5.F3.1 | "Shop settings" is open | I type a UPI ID such as shopname@okbank and press "Save settings" | Every reminder and pay link uses that UPI ID | `tests/gaps.mjs` |
 | AC-E5.F3.2 | "Shop settings" is open | I save a UPI ID that is not of the form name@bank | It is not saved and the message reads "Enter a UPI ID like shopname@okbank, or leave it empty." | `tests/gaps.mjs` |
-| AC-E5.F3.3 | No shop UPI ID is set | I read a reminder | The pay links use the demo ID `hisaab.demo@upi` | `tests/critic.mjs` |
-| AC-E5.F3.4 | No shop UPI ID is set | I open Shop settings, or look at the customer list and a customer page | Shop settings reads "Demo UPI ID in use. Put your shop's own UPI ID here before sending real reminders."; no notice is shown beside the reminders | `tests/review-fixes.mjs` |
-| AC-E5.F3.5 | The notice is showing | I save my own UPI ID | The notice is gone and the reminder links are otherwise the same | `tests/review-fixes.mjs` |
+| AC-E5.F3.3 | No shop UPI ID is set | I read a reminder, an SMS or the copied message | For a customer of the shop's own there is no pay link and no demo ID in it; for the made-up customers of the sample shop the pay links use the demo ID `hisaab.demo@upi` | `tests/own-upi.mjs` |
+| AC-E5.F3.4 | No shop UPI ID is set | I open Shop settings, or look at the customer list and a customer page | With only the customers of the sample shop, Shop settings reads "Demo UPI ID in use. Put your shop's own UPI ID here before sending real reminders."; with a customer of the shop's own it reads "No UPI ID yet, so reminders go without a pay link. Put your shop's own UPI ID here."; no notice is shown beside the reminders | `tests/review-fixes.mjs`, `tests/own-upi.mjs` |
+| AC-E5.F3.5 | The notice is showing | I save my own UPI ID | The notice is gone, and every reminder carries both pay links with that ID | `tests/review-fixes.mjs`, `tests/own-upi.mjs` |
+| AC-E5.F3.6 | No shop UPI ID is set and a customer of the shop's own owes | I press the button on their page that reads "Set your shop's UPI ID", in the place of "UPI pay link" | Shop settings opens with the cursor in the UPI ID box | `tests/own-upi.mjs` |
+| AC-E5.F3.7 | No shop UPI ID is set and a customer of the shop's own owes | I press "UPI QR code", then "Statement (PDF)" | The card shows the balance and a link "Set your shop's UPI ID", with no code; the statement has no code to scan | `tests/own-upi.mjs` |
 
 ### E5.F4 The UPI QR code
 
@@ -342,7 +344,7 @@ As a shop owner I show a customer a QR code for exactly what they owe, so that t
 
 | ID | Given | When | Then | Test |
 |---|---|---|---|---|
-| AC-E5.F4.1 | A customer owes | I press "UPI QR code" on their page | A QR code is drawn with the amount, the UPI ID and the line "Scan with any UPI app to pay {shop}." | `tests/final.mjs` |
+| AC-E5.F4.1 | A customer owes, and the shop has a UPI ID or the customer is one of the sample shop | I press "UPI QR code" on their page | A QR code is drawn with the amount, the UPI ID and the line "Scan with any UPI app to pay {shop}." | `tests/final.mjs` |
 | AC-E5.F4.2 | The QR card is open | I open another customer's page | The card is closed | `tests/final.mjs` |
 | AC-E5.F4.3 | I open a customer's QR code | The code is drawn | The QR library comes from the site itself; no other site is asked | `tests/local-assets.mjs` |
 | AC-E5.F4.4 | I visited the app once online | I open a QR code while offline | The code is still drawn | `tests/offline.mjs` |
@@ -411,7 +413,7 @@ As a shop owner I give a customer a statement, so that they have the account on 
 |---|---|---|---|---|
 | AC-E6.F3.1 | A customer page is open | I press "Statement (PDF)" | The browser's print box opens with a page headed by the shop and "Account statement", the customer, the phone and the date | `tests/profile.mjs` |
 | AC-E6.F3.2 | The statement is built | I read its table | It has the columns Date, Note, You gave, You got and Balance, and a totals row | checked by hand |
-| AC-E6.F3.3 | The customer owes | I read the statement | It carries a QR code with "Scan to pay" | `tests/final.mjs` |
+| AC-E6.F3.3 | The customer owes, and the shop has a UPI ID or the customer is one of the sample shop | I read the statement | It carries a QR code with "Scan to pay" | `tests/final.mjs` |
 | AC-E6.F3.4 | A shop profile is saved | I read the statement | The owner, the address and the logo show under the shop name | `tests/profile.mjs` |
 | AC-E6.F3.5 | The print box is open | I choose to save as PDF | The browser saves the statement as a PDF file | checked by hand |
 
@@ -855,7 +857,7 @@ As a shop owner with a weak signal, I want one visit to be enough.
 
 | ID | Given | When | Then | Test |
 | --- | --- | --- | --- | --- |
-| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v36`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
+| AC-E12.F1.1 | A first visit on the live link | The page has loaded | The app's own files, all twelve language files among them, are kept in the browser cache named `hisaab-v37`; the list is under [Offline](../ARCHITECTURE.md#offline) | `tests/offline.mjs` |
 | AC-E12.F1.2 | A new version is released | The owner opens the app with a signal | The new files are used at once, because the network is tried first; caches under an older name are deleted | checked by hand |
 
 ### E12.F2 What works offline
@@ -1006,6 +1008,7 @@ As a visitor, I want to know who built the app.
 | AC-E14.F7.1 | The brand mark in the top bar | It is pressed | `https://sai4b.com` opens in a new tab; the link is named "Smart AI for Business (opens in a new tab)" | checked by hand |
 | AC-E14.F7.2 | The name "Hisaab" beside the mark | It is pressed | The overview opens | checked by hand |
 | AC-E14.F7.3 | The foot of the left navigation on a desktop | It is read | It shows "Built by Smart AI for Business" as a link to the same site | checked by hand |
+| AC-E14.F7.4 | The foot of the left navigation, and of the page on a phone, in each of the twelve languages | It is read | "Your ledger stays on this phone. Voice entry uses your browser's speech service.", whole and in that language | `tests/own-upi.mjs` |
 
 ## E15 Delivery rounds and change notes
 
